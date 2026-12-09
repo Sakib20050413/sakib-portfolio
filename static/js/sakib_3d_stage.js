@@ -1,8 +1,12 @@
 /* ==========================================================================
-   SAKIB.DEV — Dual Three.js WebGL Engine (Canvas #1 + Canvas #2)
-   1) Hero 3D Human-Face Avatar Stage: GLSL Depth-Map Parallax + Cursor Rim-Light
-      + 3D Rotating Orbital Studio Rings + Volumetric Dust + Avatar/Portrait Switch
-   2) Tech Stack Interactive 3D Physics Spheres Arena (18 Studio Tech Orbs)
+   SAKIB.DEV — Dual Three.js WebGL Engine (v4.1 — Zero Deformation + Full-Bleed)
+   1) Canvas #1 (#heroAvatarCanvas): Rigid Non-Deforming 3D Sakib Bust Stage
+      - ZERO UV pixel warping (eyes/face NEVER distort on mouse move!)
+      - Smooth rigid 3D yaw/pitch tilt + parallax slide + dynamic studio rim light
+      - Continuous scroll-scrubbed handoff choreography into #about (GsapScroll style)
+   2) Canvas #2 (#techSpheresCanvas): Full-Bleed Glossy White Porcelain 3D Tech Orbs
+      - 26 bright ceramic spheres with crisp custom vector tech logos (zero clipped text)
+      - Scroll-triggered gentle gather + elastic collision + cursor scatter
    ========================================================================== */
 
 import * as THREE from "three";
@@ -10,20 +14,25 @@ import * as THREE from "three";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ============================================================================
-// CANVAS #1: HERO 3D HUMAN-FACE AVATAR STAGE (GLSL DEPTH PARALLAX + 3D HALO)
+// CANVAS #1: RIGID NON-DEFORMING 3D SAKIB CHARACTER STAGE
 // ============================================================================
 function initHeroAvatarStage() {
   const canvas = document.getElementById("heroAvatarCanvas");
   if (!canvas) return;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance",
+  });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.06;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-  camera.position.set(0, 0, 6.2);
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 6.4);
 
   function resize() {
     const parent = canvas.parentElement;
@@ -39,19 +48,14 @@ function initHeroAvatarStage() {
   const loader = new THREE.TextureLoader();
   const avatarTex = loader.load("/static/img/brand/sakib-3d-avatar.webp");
   avatarTex.colorSpace = THREE.SRGBColorSpace;
-  const depthTex = loader.load("/static/img/brand/sakib-3d-depth.webp");
-  const portraitTex = loader.load("/static/img/brand/sakib-portrait.webp");
-  portraitTex.colorSpace = THREE.SRGBColorSpace;
+  avatarTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-  // GLSL Depth-Displacement + Dynamic Studio Rim-Light + Circular Feather Shader
+  // 100% NON-DEFORMING SHADER: UV is untouched (vUv -> zero face/eye melting!).
+  // Only smooth dynamic edge rim-lighting & clean studio oval feathering.
   const uniforms = {
     uTex: { value: avatarTex },
-    uDepth: { value: depthTex },
     uMouse: { value: new THREE.Vector2(0, 0) },
-    uTime: { value: 0 },
-    uStrength: { value: 0.042 },
     uIsLight: { value: 0.0 },
-    uIsPortrait: { value: 0.0 },
   };
 
   const avatarMat = new THREE.ShaderMaterial({
@@ -66,44 +70,32 @@ function initHeroAvatarStage() {
     `,
     fragmentShader: `
       uniform sampler2D uTex;
-      uniform sampler2D uDepth;
       uniform vec2 uMouse;
-      uniform float uTime;
-      uniform float uStrength;
       uniform float uIsLight;
-      uniform float uIsPortrait;
       varying vec2 vUv;
 
       void main() {
-        // Use anatomical depth map for 3D avatar, smooth volumetric bust dome for real photo (zero ghosting!)
-        float avatarDepth = texture2D(uDepth, vUv).r;
-        float domeDepth = smoothstep(0.54, 0.08, length((vUv - vec2(0.5, 0.54)) * vec2(1.16, 0.94)));
-        float d = mix(avatarDepth, domeDepth, uIsPortrait);
+        // STRICT RIGID SAMPLING: zero UV warping so eyes/face NEVER deform!
+        vec4 col = texture2D(uTex, vUv);
 
-        // True 3D parallax offset driven by depth relief + cursor look vector
-        vec2 parallax = uMouse * (d - 0.35) * uStrength;
-        vec2 uv = clamp(vUv + parallax, 0.005, 0.995);
-
-        vec4 col = texture2D(uTex, uv);
-
-        // Subtle dynamic terracotta + slate studio rim light responding to cursor
-        float rim = smoothstep(0.18, 0.72, d) * (1.0 - smoothstep(0.72, 0.96, d));
-        float lightDir = clamp(dot(normalize(vUv - 0.5), normalize(uMouse + vec2(0.001))) * 0.5 + 0.5, 0.0, 1.0);
-        float rimPower = mix(1.0, 0.45, uIsPortrait);
-        vec3 rimEmber = vec3(0.90, 0.36, 0.20) * rim * lightDir * 0.20 * rimPower;
-        vec3 rimSlate = vec3(0.48, 0.66, 0.84) * rim * (1.0 - lightDir) * 0.14 * rimPower;
-        col.rgb += rimEmber + rimSlate;
-
-        // Tighter clean oval medallion in Light Mode so adjacent dark typography has 100% paper contrast
-        vec2 centered = (vUv - vec2(0.5, 0.50)) * mix(vec2(1.08, 1.02), vec2(1.24, 1.06), uIsLight);
+        // Clean oval feathering so Sakib's 3D bust integrates seamlessly into studio backdrop
+        vec2 centered = (vUv - vec2(0.5, 0.50)) * mix(vec2(1.06, 1.01), vec2(1.30, 1.05), uIsLight);
         float dist = length(centered);
-        float innerEdge = mix(0.36, 0.30, uIsLight);
+        float innerEdge = mix(0.36, 0.31, uIsLight);
         float outerEdge = mix(0.485, 0.435, uIsLight);
         float alpha = 1.0 - smoothstep(innerEdge, outerEdge, dist);
 
-        // Softly key darkest studio backdrop pixels in Dark Mode only; preserve rich jet-black hair/eyes in Light Mode medallion!
+        // Dynamic directional studio rim sheen along the silhouette edge (no pixel warp!)
+        float edgeRim = smoothstep(0.22, 0.44, dist) * alpha;
+        vec2 dir = normalize(vUv - 0.5 + vec2(0.0001));
+        float lightAlign = clamp(dot(dir, normalize(uMouse + vec2(0.35, 0.25))) * 0.5 + 0.5, 0.0, 1.0);
+        vec3 warmRim = vec3(0.90, 0.36, 0.20) * edgeRim * lightAlign * mix(0.22, 0.10, uIsLight);
+        vec3 slateRim = vec3(0.50, 0.65, 0.80) * edgeRim * (1.0 - lightAlign) * mix(0.18, 0.08, uIsLight);
+        col.rgb += warmRim + slateRim;
+
+        // Softly blend darkest corner void pixels in dark theme; keep rich jet-black hair in light theme
         float lum = dot(col.rgb, vec3(0.299, 0.587, 0.114));
-        float darkAlpha = alpha * max(smoothstep(0.012, 0.065, lum), 0.92 * smoothstep(0.42, 0.25, dist));
+        float darkAlpha = alpha * max(smoothstep(0.012, 0.06, lum), 0.94 * smoothstep(0.43, 0.26, dist));
         col.a = mix(darkAlpha, alpha, uIsLight);
 
         gl_FragColor = col;
@@ -111,73 +103,51 @@ function initHeroAvatarStage() {
     `,
   });
 
+  // Rigid slightly curved studio stage mesh (gentle smooth 3D bust volume with zero distortion)
+  const geo = new THREE.PlaneGeometry(3.45, 3.45, 24, 24);
+  const posAttr = geo.attributes.position;
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i);
+    const y = posAttr.getY(i);
+    const nx = x / 1.725;
+    const ny = y / 1.725;
+    const curveZ = Math.max(0, 1 - (nx * nx * 0.65 + ny * ny * 0.45)) * 0.22;
+    posAttr.setZ(i, curveZ);
+  }
+  geo.computeVertexNormals();
+
   const avatarGroup = new THREE.Group();
   scene.add(avatarGroup);
 
-  const bustPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.35, 3.35, 1, 1), avatarMat);
-  bustPlane.position.set(0, -0.05, 0.15);
-  avatarGroup.add(bustPlane);
+  const bustMesh = new THREE.Mesh(geo, avatarMat);
+  bustMesh.position.set(0, -0.06, 0.1);
+  avatarGroup.add(bustMesh);
 
-  // Subtle 3D Architectural Halo Rings Orbiting Behind Sakib's 3D Avatar
-  const ringMat1 = new THREE.MeshBasicMaterial({
-    color: 0x7fa6cc,
-    transparent: true,
-    opacity: 0.22,
-    wireframe: false,
-  });
-  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.92, 0.008, 12, 96), ringMat1);
-  ring1.position.set(0, 0.0, -0.6);
-  ring1.rotation.set(0.35, 0.2, 0);
-  scene.add(ring1);
-
-  const ringMat2 = new THREE.MeshBasicMaterial({
-    color: 0xe55c34,
-    transparent: true,
-    opacity: 0.32,
-  });
-  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.22, 0.006, 12, 96), ringMat2);
-  ring2.position.set(0, 0.0, -0.85);
-  ring2.rotation.set(-0.42, -0.3, 0.2);
-  scene.add(ring2);
-
-  // Floating 3D Studio Embers / Spatial Dust Particles
-  const pCount = window.innerWidth < 768 ? 45 : 95;
+  // Subtle ambient studio depth dust (NO weird orbiting rings!)
+  const pCount = window.innerWidth < 768 ? 36 : 70;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {
     pPos[i * 3] = (Math.random() - 0.5) * 9.5;
-    pPos[i * 3 + 1] = (Math.random() - 0.5) * 6.5;
-    pPos[i * 3 + 2] = (Math.random() - 0.5) * 4.0 - 1.4;
+    pPos[i * 3 + 1] = (Math.random() - 0.5) * 6.0;
+    pPos[i * 3 + 2] = (Math.random() - 0.5) * 3.5 - 1.5;
   }
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
   const pMat = new THREE.PointsMaterial({
-    size: 0.032,
+    size: 0.026,
     color: 0x9bb7d4,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.32,
   });
   const dust = new THREE.Points(pGeo, pMat);
   scene.add(dust);
-
-  // Avatar <-> Real Portrait Live Stage Switcher
-  window.__setHeroStageMode = function (mode) {
-    if (mode === "portrait") {
-      uniforms.uTex.value = portraitTex;
-      uniforms.uStrength.value = 0.022;
-      uniforms.uIsPortrait.value = 1.0;
-    } else {
-      uniforms.uTex.value = avatarTex;
-      uniforms.uStrength.value = 0.044;
-      uniforms.uIsPortrait.value = 0.0;
-    }
-  };
 
   // Sync light/dark theme subtle shader behavior
   function syncThemeUniform() {
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     uniforms.uIsLight.value = isLight ? 1.0 : 0.0;
-    ringMat1.opacity = isLight ? 0.32 : 0.22;
     pMat.color.setHex(isLight ? 0x3a5e82 : 0x9bb7d4);
+    pMat.opacity = isLight ? 0.22 : 0.32;
   }
   syncThemeUniform();
   const obs = new MutationObserver(syncThemeUniform);
@@ -190,35 +160,64 @@ function initHeroAvatarStage() {
     targetMouse.y = -((e.clientY / window.innerHeight) * 2 - 1);
   });
 
+  // Hero scroll choreography elements (GsapScroll.ts style smooth scrub!)
+  const heroLeft = document.getElementById("heroLeftFlank");
+  const heroRight = document.getElementById("heroRightFlank");
+  const heroControls = document.querySelector(".hero-bottom-controls");
+  const heroRim = document.getElementById("characterRimAura");
+
   const clock = new THREE.Clock();
   function animate() {
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
-    uniforms.uTime.value = t;
 
     curMouse.x += (targetMouse.x - curMouse.x) * 0.075;
     curMouse.y += (targetMouse.y - curMouse.y) * 0.075;
     uniforms.uMouse.value.set(curMouse.x, curMouse.y);
 
+    const vh = Math.max(1, window.innerHeight);
+    const scrollProgress = Math.max(0, Math.min(1, window.scrollY / (vh * 0.92)));
+    const isDesktop = window.innerWidth >= 1024;
+    const isMobile = window.innerWidth < 768;
+
     if (!reducedMotion) {
-      // Smooth 3D head-turn plane tilt + subtle breathing
-      avatarGroup.rotation.y = curMouse.x * 0.14;
-      avatarGroup.rotation.x = -curMouse.y * 0.09;
-      avatarGroup.position.y = Math.sin(t * 1.45) * 0.045;
+      // Smooth RIGID 3D turn + gentle parallax slide + scroll-scrubbed handoff
+      const scrollTurnY = isDesktop ? scrollProgress * 0.34 : 0;
+      const scrollSlideX = isDesktop ? -scrollProgress * 0.95 : 0;
 
-      // Responsive base distance + subtle scroll parallax zoom when scrolling past hero
-      const baseZ = window.innerWidth < 768 ? 7.9 : 6.45;
-      const scrollRatio = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
-      camera.position.z = baseZ - scrollRatio * 0.8;
-      avatarGroup.position.y += scrollRatio * 0.45 + (window.innerWidth < 768 ? 0.18 : 0);
+      avatarGroup.rotation.y = curMouse.x * 0.19 + scrollTurnY;
+      avatarGroup.rotation.x = -curMouse.y * 0.10;
+      avatarGroup.rotation.z = -curMouse.x * 0.025;
 
-      ring1.rotation.z = t * 0.14;
-      ring1.rotation.x = 0.35 + curMouse.y * 0.16;
-      ring2.rotation.z = -t * 0.11;
-      ring2.rotation.y = -0.3 + curMouse.x * 0.18;
+      avatarGroup.position.x = curMouse.x * 0.06 + scrollSlideX;
+      avatarGroup.position.y =
+        Math.sin(t * 1.45) * 0.045 +
+        curMouse.y * 0.08 +
+        scrollProgress * 0.35 +
+        (isMobile ? 0.16 : 0);
 
-      dust.rotation.y = t * 0.025 + curMouse.x * 0.06;
-      dust.rotation.x = curMouse.y * 0.04;
+      const baseZ = isMobile ? 7.9 : 6.4;
+      camera.position.z = baseZ - scrollProgress * 0.95;
+
+      dust.rotation.y = t * 0.02 + curMouse.x * 0.05;
+      dust.rotation.x = curMouse.y * 0.03;
+
+      // Scrub hero text flanks smoothly on scroll (matching Moncy tl1!)
+      if (isDesktop && heroLeft && heroRight) {
+        const fade = Math.max(0, 1 - scrollProgress * 1.85);
+        const shiftY = scrollProgress * 72;
+        heroLeft.style.opacity = fade.toFixed(3);
+        heroLeft.style.transform = `translate3d(${(-scrollProgress * 28).toFixed(1)}px, ${shiftY.toFixed(1)}px, 0)`;
+        heroRight.style.opacity = fade.toFixed(3);
+        heroRight.style.transform = `translate3d(${(scrollProgress * 28).toFixed(1)}px, ${shiftY.toFixed(1)}px, 0)`;
+        if (heroControls) {
+          heroControls.style.opacity = Math.max(0, 1 - scrollProgress * 2.2).toFixed(3);
+        }
+      }
+      if (heroRim) {
+        const rimScale = 1 + Math.sin(t * 1.2) * 0.035 - scrollProgress * 0.25;
+        heroRim.style.transform = `translate(-50%, -50%) translate3d(${(curMouse.x * 16).toFixed(1)}px, ${(curMouse.y * -10).toFixed(1)}px, 0) scale(${rimScale.toFixed(3)})`;
+      }
     }
 
     renderer.render(scene, camera);
@@ -227,24 +226,30 @@ function initHeroAvatarStage() {
 }
 
 // ============================================================================
-// CANVAS #2: INTERACTIVE 3D PHYSICS TECH-STACK SPHERES ARENA (Moncy Signature!)
+// CANVAS #2: FULL-BLEED GLOSSY WHITE CERAMIC 3D TECH SPHERES (Moncy Signature!)
 // ============================================================================
 function initTechSpheresArena() {
   const canvas = document.getElementById("techSpheresCanvas");
   if (!canvas) return;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance",
+  });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.22;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(0, 0, 13.5);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 0, 17.5);
 
   function resize() {
-    const w = canvas.parentElement.clientWidth || 900;
-    const h = canvas.parentElement.clientHeight || 460;
+    const parent = canvas.parentElement;
+    const w = parent ? parent.clientWidth : window.innerWidth;
+    const h = parent ? parent.clientHeight : 640;
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();
@@ -252,111 +257,302 @@ function initTechSpheresArena() {
   resize();
   window.addEventListener("resize", resize);
 
-  // 3-Point Studio Lighting for Ceramic/Metallic Spheres
-  scene.add(new THREE.AmbientLight(0xdce6f2, 0.95));
-  const key = new THREE.DirectionalLight(0xfff4ea, 2.1);
-  key.position.set(7, 9, 10);
-  scene.add(key);
+  // Bright Studio Porcelain Lighting (mirrors Moncy TechStack.tsx!)
+  scene.add(new THREE.AmbientLight(0xffffff, 1.15));
 
-  const rimWarm = new THREE.PointLight(0xe55c34, 28, 28);
-  rimWarm.position.set(-7, -4, 6);
-  scene.add(rimWarm);
+  const spotKey = new THREE.DirectionalLight(0xffffff, 1.85);
+  spotKey.position.set(14, 16, 20);
+  scene.add(spotKey);
 
-  const rimSlate = new THREE.PointLight(0x7fa6cc, 24, 28);
-  rimSlate.position.set(7, 4, -4);
-  scene.add(rimSlate);
+  const rimTop = new THREE.DirectionalLight(0xeef4ff, 1.25);
+  rimTop.position.set(0, 8, -8);
+  scene.add(rimTop);
 
-  const TECHS = [
-    { label: "Python", bg: "#17202A", accent: "#E55C34" },
-    { label: "Next.js 16", bg: "#111216", accent: "#F4F2EE" },
-    { label: "Django 5", bg: "#13261F", accent: "#4ADE80" },
-    { label: "TypeScript", bg: "#132338", accent: "#60A5FA" },
-    { label: "PostgreSQL", bg: "#162436", accent: "#7FA6CC" },
-    { label: "ESP32-S3", bg: "#271813", accent: "#E55C34" },
-    { label: "FastAPI", bg: "#122625", accent: "#2DD4BF" },
-    { label: "Three.js", bg: "#141418", accent: "#F4F2EE" },
-    { label: "Blender 5.3", bg: "#2A1B12", accent: "#FB923C" },
-    { label: "Docker", bg: "#122436", accent: "#38BDF8" },
-    { label: "Prisma", bg: "#161B24", accent: "#CBD5E1" },
-    { label: "Supabase", bg: "#12251D", accent: "#34D399" },
-    { label: "React", bg: "#132330", accent: "#67E8F9" },
-    { label: "512-Pt FFT", bg: "#241914", accent: "#E55C34" },
-    { label: "FFmpeg", bg: "#152319", accent: "#4ADE80" },
-    { label: "Tailwind", bg: "#12242E", accent: "#38BDF8" },
-    { label: "PyTorch", bg: "#291815", accent: "#F97316" },
-    { label: "Git / CI", bg: "#231917", accent: "#F87171" },
+  const warmBounce = new THREE.PointLight(0xe55c34, 16, 36);
+  warmBounce.position.set(-10, -6, 8);
+  scene.add(warmBounce);
+
+  const slateBounce = new THREE.PointLight(0x7fa6cc, 14, 36);
+  slateBounce.position.set(10, 5, 6);
+  scene.add(slateBounce);
+
+  // Crisp High-Contrast Vector Tech Icons on Bright White Glossy Porcelain Spheres
+  const TECH_ICONS = [
+    { key: "python", name: "Python", color: "#3776AB", accent: "#FFD43B" },
+    { key: "nextjs", name: "Next.js", color: "#111214", accent: "#111214" },
+    { key: "django", name: "Django", color: "#0C4B33", accent: "#44B78B" },
+    { key: "ts", name: "TS", color: "#3178C6", accent: "#FFFFFF" },
+    { key: "js", name: "JS", color: "#F7DF1E", accent: "#111214" },
+    { key: "react", name: "React", color: "#00B4D8", accent: "#00B4D8" },
+    { key: "postgres", name: "Postgres", color: "#336791", accent: "#7FA6CC" },
+    { key: "three", name: "Three.js", color: "#111214", accent: "#E55C34" },
+    { key: "tailwind", name: "Tailwind", color: "#06B6D4", accent: "#0EA5E9" },
+    { key: "esp32", name: "ESP32", color: "#D94A27", accent: "#1F2937" },
+    { key: "docker", name: "Docker", color: "#2496ED", accent: "#0DB7ED" },
+    { key: "blender", name: "Blender", color: "#EA7600", accent: "#265787" },
+    { key: "fastapi", name: "FastAPI", color: "#009688", accent: "#059669" },
+    { key: "supabase", name: "Supabase", color: "#1F9D69", accent: "#3ECF8E" },
+    { key: "prisma", name: "Prisma", color: "#1E293B", accent: "#475569" },
+    { key: "pytorch", name: "PyTorch", color: "#EE4C2C", accent: "#FF7849" },
+    { key: "ffmpeg", name: "FFmpeg", color: "#007808", accent: "#4ADE80" },
+    { key: "git", name: "Git", color: "#F05032", accent: "#111214" },
   ];
 
-  function makeSphereTexture(label, bgHex, accentHex) {
+  // Draw crisp centered vector icon badge at (cx, cy) on white porcelain canvas
+  function drawTechEmblem(ctx, t, cx, cy) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    if (t.key === "ts" || t.key === "js") {
+      ctx.fillStyle = t.color;
+      ctx.beginPath();
+      ctx.roundRect(-42, -42, 84, 84, 14);
+      ctx.fill();
+      ctx.fillStyle = t.accent;
+      ctx.font = "800 44px 'Geist', 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(t.name, 2, 4);
+    } else if (t.key === "react") {
+      ctx.strokeStyle = t.color;
+      ctx.lineWidth = 4.5;
+      for (let a = 0; a < 3; a++) {
+        ctx.save();
+        ctx.rotate((a * Math.PI) / 3);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 42, 16, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = t.color;
+      ctx.beginPath();
+      ctx.arc(0, 0, 8, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (t.key === "nextjs") {
+      ctx.fillStyle = "#111214";
+      ctx.beginPath();
+      ctx.arc(0, 0, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 42px 'Syne', 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("N", 0, 2);
+    } else if (t.key === "python") {
+      // Iconic dual interlocking Python capsules
+      ctx.fillStyle = "#3776AB";
+      ctx.beginPath();
+      ctx.roundRect(-28, -36, 36, 36, 12);
+      ctx.fill();
+      ctx.fillStyle = "#FFD43B";
+      ctx.beginPath();
+      ctx.roundRect(-8, -8, 36, 36, 12);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(-16, -24, 4, 0, Math.PI * 2);
+      ctx.arc(16, 16, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#111214";
+      ctx.font = "700 20px 'Geist', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Python", 0, 50);
+    } else if (t.key === "django") {
+      ctx.fillStyle = "#0C4B33";
+      ctx.beginPath();
+      ctx.roundRect(-42, -32, 84, 64, 14);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 38px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("dj", 0, 2);
+    } else if (t.key === "three") {
+      ctx.strokeStyle = "#111214";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, -38);
+      ctx.lineTo(36, 26);
+      ctx.lineTo(-36, 26);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -14);
+      ctx.lineTo(18, 16);
+      ctx.lineTo(-18, 16);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.fillStyle = "#E55C34";
+      ctx.beginPath();
+      ctx.arc(0, 6, 5, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (t.key === "tailwind") {
+      ctx.fillStyle = "#06B6D4";
+      ctx.beginPath();
+      ctx.moveTo(-36, -4);
+      ctx.bezierCurveTo(-24, -26, -6, -26, 4, -8);
+      ctx.bezierCurveTo(14, 10, 28, 8, 38, -10);
+      ctx.bezierCurveTo(26, 14, 8, 14, -2, -2);
+      ctx.bezierCurveTo(-12, -18, -26, -16, -36, -4);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-36, 18);
+      ctx.bezierCurveTo(-24, -4, -6, -4, 4, 14);
+      ctx.bezierCurveTo(14, 32, 28, 30, 38, 12);
+      ctx.bezierCurveTo(26, 36, 8, 36, -2, 20);
+      ctx.bezierCurveTo(-12, 4, -26, 6, -36, 18);
+      ctx.fill();
+    } else if (t.key === "esp32") {
+      // Crisp IC microcontroller symbol
+      ctx.fillStyle = "#181A20";
+      ctx.beginPath();
+      ctx.roundRect(-28, -28, 56, 56, 8);
+      ctx.fill();
+      ctx.strokeStyle = "#E55C34";
+      ctx.lineWidth = 3.5;
+      for (let k = -16; k <= 16; k += 16) {
+        ctx.beginPath();
+        ctx.moveTo(k, -28); ctx.lineTo(k, -38);
+        ctx.moveTo(k, 28); ctx.lineTo(k, 38);
+        ctx.moveTo(-28, k); ctx.lineTo(-38, k);
+        ctx.moveTo(28, k); ctx.lineTo(38, k);
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 18px 'IBM Plex Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("ESP", 0, 1);
+    } else if (t.key === "blender") {
+      ctx.strokeStyle = "#EA7600";
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(4, 4, 24, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#265787";
+      ctx.beginPath();
+      ctx.arc(4, 4, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#EA7600";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(-36, -12); ctx.lineTo(0, -18);
+      ctx.moveTo(-34, 16); ctx.lineTo(-14, 4);
+      ctx.stroke();
+    } else {
+      // Clean studio circular ring mark + crisp centered brand wordmark
+      ctx.fillStyle = t.color;
+      ctx.beginPath();
+      ctx.arc(0, -12, 20, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 18px 'Geist', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(t.name.slice(0, 2).toUpperCase(), 0, -11);
+
+      ctx.fillStyle = "#16181D";
+      ctx.font = "700 20px 'Geist', 'Segoe UI', sans-serif";
+      ctx.fillText(t.name, 0, 26);
+    }
+
+    ctx.restore();
+  }
+
+  function makePorcelainTexture(tech) {
     const c = document.createElement("canvas");
     c.width = 512;
     c.height = 256;
     const ctx = c.getContext("2d");
-    ctx.fillStyle = bgHex;
+
+    // Soft pure studio porcelain ceramic finish
+    const grad = ctx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, "#FFFFFF");
+    grad.addColorStop(0.5, "#F6F5F1");
+    grad.addColorStop(1, "#ECEAE4");
+    ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 256);
 
-    // Subtle latitude hairline & studio sheen stripe
-    ctx.strokeStyle = "rgba(255,255,255,0.10)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 64);
-    ctx.lineTo(512, 64);
-    ctx.moveTo(0, 192);
-    ctx.lineTo(512, 192);
-    ctx.stroke();
-
-    // Accent dot + crisp bold typography stamped on front & back hemispheres
-    ctx.fillStyle = accentHex;
-    ctx.beginPath();
-    ctx.arc(128, 86, 8, 0, Math.PI * 2);
-    ctx.arc(384, 86, 8, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#F4F2EE";
-    ctx.font = "700 34px 'Geist', 'Segoe UI', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(label, 128, 134);
-    ctx.fillText(label, 384, 134);
+    // Stamp emblem at 3 evenly spaced equatorial longitudes so every angle shows a crisp logo!
+    drawTechEmblem(ctx, tech, 85, 128);
+    drawTechEmblem(ctx, tech, 256, 128);
+    drawTechEmblem(ctx, tech, 427, 128);
 
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return tex;
   }
 
-  const spheres = [];
-  const baseGeo = new THREE.SphereGeometry(1, 32, 24);
-
-  TECHS.forEach((t, idx) => {
-    const r = 0.72 + (idx % 3) * 0.14;
-    const mat = new THREE.MeshStandardMaterial({
-      map: makeSphereTexture(t.label, t.bg, t.accent),
-      roughness: 0.28,
-      metalness: 0.22,
+  const materials = TECH_ICONS.map((t) => {
+    const tex = makePorcelainTexture(t);
+    return new THREE.MeshPhysicalMaterial({
+      map: tex,
+      emissive: new THREE.Color("#ffffff"),
+      emissiveMap: tex,
+      emissiveIntensity: 0.22,
+      roughness: 0.24,
+      metalness: 0.10,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.16,
     });
+  });
+
+  // 26 Mixed-Size Glossy White Ceramic Spheres (like Moncy's 30 floating orbs)
+  const sphereCount = window.innerWidth < 768 ? 16 : 26;
+  const scales = [0.76, 0.92, 1.05, 0.85, 1.12];
+  const baseGeo = new THREE.SphereGeometry(1, 32, 28);
+  const spheres = [];
+
+  for (let i = 0; i < sphereCount; i++) {
+    const r = scales[i % scales.length];
+    const mat = materials[i % materials.length];
     const mesh = new THREE.Mesh(baseGeo, mat);
     mesh.scale.setScalar(r);
-    const angle = (idx / TECHS.length) * Math.PI * 2;
-    const ringDist = 2.0 + (idx % 3) * 1.4;
+
+    const angle = (i / sphereCount) * Math.PI * 2;
+    const spread = 3.0 + (i % 4) * 1.45;
     mesh.position.set(
-      Math.cos(angle) * ringDist * 1.35,
-      Math.sin(angle) * ringDist * 0.78,
-      (Math.random() - 0.5) * 1.6
+      Math.cos(angle) * spread * 1.45,
+      Math.sin(angle) * spread * 0.88 - 2.2,
+      (Math.random() - 0.5) * 2.8
     );
-    mesh.rotation.y = Math.PI * 0.5;
+    // Face emblem cleanly toward camera with gentle natural variation
+    mesh.rotation.set(
+      (Math.random() - 0.5) * 0.45,
+      Math.PI * 0.5 + (Math.random() - 0.5) * 0.65,
+      (Math.random() - 0.5) * 0.3
+    );
     scene.add(mesh);
 
     spheres.push({
       mesh,
       r,
-      vx: (Math.random() - 0.5) * 0.015,
-      vy: (Math.random() - 0.5) * 0.015,
-      vz: (Math.random() - 0.5) * 0.008,
-      spinY: (Math.random() - 0.5) * 0.008,
+      vx: (Math.random() - 0.5) * 0.018,
+      vy: (Math.random() - 0.5) * 0.018,
+      vz: (Math.random() - 0.5) * 0.01,
+      spinX: (Math.random() - 0.5) * 0.005,
+      spinY: (Math.random() - 0.5) * 0.007,
     });
-  });
+  }
 
-  // Pointer repulsion in 3D space
+  // Activate smooth center gravity pull when #techstack enters view (mirrors Moncy TechStack.tsx!)
+  let arenaActive = false;
+  const sectionEl = document.getElementById("techstack");
+  if (sectionEl && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) arenaActive = true;
+        });
+      },
+      { threshold: 0.1 }
+    );
+    io.observe(sectionEl);
+  } else {
+    arenaActive = true;
+  }
+
   const pointerWorld = new THREE.Vector3(99, 99, 0);
   let pointerInside = false;
 
@@ -364,8 +560,9 @@ function initTechSpheresArena() {
     const rect = canvas.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    pointerWorld.set(nx * 6.8, ny * 3.4, 0.5);
+    pointerWorld.set(nx * 9.0, ny * 4.5, 0.4);
     pointerInside = true;
+    arenaActive = true;
   });
 
   canvas.addEventListener("pointerleave", () => {
@@ -375,37 +572,36 @@ function initTechSpheresArena() {
   function stepPhysics() {
     requestAnimationFrame(stepPhysics);
 
-    if (!reducedMotion) {
-      // Gentle center gravity + elastic sphere-sphere collision + cursor push
+    if (!reducedMotion && arenaActive) {
       for (let i = 0; i < spheres.length; i++) {
         const a = spheres[i];
-        // Pull softly toward center cluster
-        a.vx += -a.mesh.position.x * 0.00055;
-        a.vy += -a.mesh.position.y * 0.00085;
-        a.vz += -a.mesh.position.z * 0.0012;
+        // Elastic wide horizontal spread + gentle vertical centering (mirrors Moncy TechStack wide cloud!)
+        a.vx += -a.mesh.position.x * 0.00032;
+        a.vy += -a.mesh.position.y * 0.00095;
+        a.vz += -a.mesh.position.z * 0.0014;
 
-        // Cursor repulsion impulse
+        // Kinematic cursor ball scatter
         if (pointerInside) {
           const dx = a.mesh.position.x - pointerWorld.x;
           const dy = a.mesh.position.y - pointerWorld.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 2.6 && dist > 0.01) {
-            const push = (2.6 - dist) * 0.0085;
+          if (dist < 3.2 && dist > 0.01) {
+            const push = (3.2 - dist) * 0.012;
             a.vx += (dx / dist) * push;
             a.vy += (dy / dist) * push;
           }
         }
 
-        // Pairwise collision resolution
+        // Smooth pairwise sphere-sphere elastic collision
         for (let j = i + 1; j < spheres.length; j++) {
           const b = spheres[j];
           const dx = b.mesh.position.x - a.mesh.position.x;
           const dy = b.mesh.position.y - a.mesh.position.y;
           const dz = b.mesh.position.z - a.mesh.position.z;
           const dist = Math.hypot(dx, dy, dz) || 0.001;
-          const minDist = a.r + b.r + 0.14;
+          const minDist = a.r + b.r + 0.34;
           if (dist < minDist) {
-            const overlap = (minDist - dist) * 0.045;
+            const overlap = (minDist - dist) * 0.062;
             const nx = dx / dist;
             const ny = dy / dist;
             const nz = dz / dist;
@@ -418,16 +614,16 @@ function initTechSpheresArena() {
           }
         }
 
-        // Damping & integrate
-        a.vx *= 0.965;
-        a.vy *= 0.965;
+        // Damping & soft viewport bounds
+        a.vx *= 0.962;
+        a.vy *= 0.962;
         a.vz *= 0.95;
-        a.mesh.position.x = Math.max(-6.4, Math.min(6.4, a.mesh.position.x + a.vx));
-        a.mesh.position.y = Math.max(-2.9, Math.min(2.9, a.mesh.position.y + a.vy));
-        a.mesh.position.z = Math.max(-1.8, Math.min(1.8, a.mesh.position.z + a.vz));
+        a.mesh.position.x = Math.max(-8.8, Math.min(8.8, a.mesh.position.x + a.vx));
+        a.mesh.position.y = Math.max(-4.0, Math.min(4.0, a.mesh.position.y + a.vy));
+        a.mesh.position.z = Math.max(-2.4, Math.min(2.4, a.mesh.position.z + a.vz));
 
-        a.mesh.rotation.y += a.spinY + a.vx * 0.12;
-        a.mesh.rotation.x += a.vy * 0.08;
+        a.mesh.rotation.y += a.spinY + a.vx * 0.14;
+        a.mesh.rotation.x += a.spinX - a.vy * 0.14;
       }
     }
 
@@ -436,6 +632,6 @@ function initTechSpheresArena() {
   stepPhysics();
 }
 
-// Initialize both WebGL stages cleanly
-initHeroAvatarStage();
-initTechSpheresArena();
+// Boot both WebGL stages cleanly
+try { initHeroAvatarStage(); } catch (e) {}
+try { initTechSpheresArena(); } catch (e) {}

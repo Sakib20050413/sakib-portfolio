@@ -199,17 +199,23 @@
     <span style="color: var(--accent);">↗</span>
   </a>
 
+  <!-- Top Spatial Scroll Progress Hairline -->
+  <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+
   <main>
     <!-- =========================================================================
-         4. HERO STAGE — 100VH REAL-TIME 3D HUMAN-FACE AVATAR (Canvas #1)
+         4. HERO STAGE — 100VH RIGID NON-DEFORMING 3D SAKIB CHARACTER (Canvas #1)
          ========================================================================= -->
     <section id="landingDiv" class="hero-3d-stage">
-      <!-- Real-Time Three.js WebGL GLSL 3D Depth-Parallax Human-Face Stage -->
-      <canvas id="heroAvatarCanvas" aria-label="Interactive 3D character portrait of Md Najmus Sakib Rahatul"></canvas>
+      <!-- Volumetric Studio Rim-Light Aura behind 3D Character Shoulders (Zero Spinning Rings!) -->
+      <div id="characterRimAura" class="character-rim-aura" aria-hidden="true"></div>
+
+      <!-- Real-Time Three.js Non-Deforming 3D Character Stage -->
+      <canvas id="heroAvatarCanvas" aria-label="Interactive 3D character of Md Najmus Sakib Rahatul"></canvas>
 
       <div class="hero-overlay-grid">
         <!-- Left Flank: Greeting + Full Name -->
-        <div class="space-y-3 text-center lg:text-left">
+        <div id="heroLeftFlank" class="space-y-3 text-center lg:text-left" style="will-change: transform, opacity;">
           <div class="hero-intro-kicker">Hello! I'm</div>
           <h1 class="hero-name-stack">
             MD NAJMUS<br />SAKIB RAHATUL
@@ -219,11 +225,11 @@
           </div>
         </div>
 
-        <!-- Center Stage Window for 3D Human Character Bust -->
+        <!-- Center Stage Window for 3D Human Character -->
         <div class="hero-center-spacer" aria-hidden="true"></div>
 
         <!-- Right Flank: Kinetic Alternating Role Slot-Machine -->
-        <div class="space-y-2 text-center lg:text-right">
+        <div id="heroRightFlank" class="space-y-2 text-center lg:text-right" style="will-change: transform, opacity;">
           <div class="hero-intro-kicker">Aspiring</div>
           <div class="role-slot-window" aria-label="Aspiring AI Engineer and Full-Stack Developer">
             <div class="role-slot-track">
@@ -238,24 +244,20 @@
         </div>
       </div>
 
-      <!-- Floating Bottom Action Controls + Live 3D Avatar / Real Portrait Toggle -->
+      <!-- Clean Focused Primary CTA (Hick's Law & Von Restorff Isolation — No Double Avatar Toggle!) -->
       <div class="hero-bottom-controls">
         <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">
           <span>Explore My Work</span>
           <span>↓</span>
         </a>
-        <div class="inline-flex items-center p-1 rounded-full" style="background: var(--surface-glass); backdrop-filter: blur(12px); border: 1px solid var(--rule-strong);">
-          <button id="modeAvatarBtn" type="button" class="px-3.5 py-1.5 rounded-full font-mono-tech text-[11px] border-0 cursor-pointer transition-colors" style="background: var(--accent); color: #FFFFFF;">3D Avatar</button>
-          <button id="modePortraitBtn" type="button" class="px-3.5 py-1.5 rounded-full font-mono-tech text-[11px] border-0 cursor-pointer transition-colors" style="background: transparent; color: var(--ink-2);">Real Photo</button>
-        </div>
         <a href="#contact" class="float-pill magnetic-item hover-target">Contact Me</a>
       </div>
     </section>
 
     <!-- =========================================================================
-         5. ABOUT ME — PERSONAL STUDIO PORTRAIT + HONEST ENGINEERING STORY
+         5. ABOUT ME — REAL STUDIO PORTRAIT + BORDERLESS EDITORIAL SPEC STRIP
          ========================================================================= -->
-    <section id="about" class="py-20 sm:py-28" style="border-top: 1px solid var(--rule);">
+    <section id="about" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <!-- Left 5 Cols: Sakib's Real Dramatic Studio Portrait -->
@@ -275,7 +277,7 @@
             </div>
           </div>
 
-          <!-- Right 7 Cols: About Copy & Key Evidence Stats -->
+          <!-- Right 7 Cols: Clean Editorial Story + Borderless Architectural Specs (Zero Box Clutter!) -->
           <div class="lg:col-span-7 space-y-6">
             <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">ABOUT ME</div>
             <h2 class="font-display-3d text-3xl sm:text-5xl font-bold tracking-tight leading-tight m-0" style="color: var(--ink);">
@@ -290,29 +292,31 @@
             </p>
             {% endif %}
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
-              <div class="p-4 rounded-2xl" style="background: var(--surface); border: 1px solid var(--rule);">
-                <div class="font-mono-tech text-[11px] uppercase" style="color: var(--ink-3);">Education</div>
-                <div class="text-sm font-semibold mt-1" style="color: var(--ink);">BAIUST · B.Sc. CSE</div>
-                <div class="font-mono-tech text-[11px] mt-0.5" style="color: var(--ink-3);">Level 3, Term 2 (2024–28)</div>
+            <!-- Borderless Architectural Spec Strip (Gestalt Proximity + Zero Boxy AI Slop) -->
+            <div class="about-spec-strip">
+              <div class="about-spec-item">
+                <div class="font-mono-tech text-[10.5px] uppercase tracking-widest" style="color: var(--ink-3);">Education</div>
+                <div class="text-base font-semibold mt-1" style="color: var(--ink);">BAIUST · B.Sc. CSE</div>
+                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Level 3, Term 2 (2024–28)</div>
               </div>
-              <div class="p-4 rounded-2xl" style="background: var(--surface); border: 1px solid var(--rule);">
-                <div class="font-mono-tech text-[11px] uppercase" style="color: var(--ink-3);">Verified Builds</div>
-                <div class="text-sm font-semibold mt-1" style="color: var(--ink);">{{ projects|length }} Real Projects</div>
-                <div class="font-mono-tech text-[11px] mt-0.5" style="color: var(--ink-3);">Web · ESP32-S3 · 3D Video</div>
+              <div class="about-spec-item">
+                <div class="font-mono-tech text-[10.5px] uppercase tracking-widest" style="color: var(--ink-3);">Verified Builds</div>
+                <div class="text-base font-semibold mt-1" style="color: var(--ink);">{{ projects|length }} Real Projects</div>
+                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Web · ESP32-S3 · 3D Video</div>
               </div>
-              <div class="p-4 rounded-2xl" style="background: var(--surface); border: 1px solid var(--rule);">
-                <div class="font-mono-tech text-[11px] uppercase" style="color: var(--ink-3);">Focus Track</div>
-                <div class="text-sm font-semibold mt-1" style="color: var(--ink);">AI &amp; Full-Stack</div>
-                <div class="font-mono-tech text-[11px] mt-0.5" style="color: var(--ink-3);">Remote / Internships</div>
+              <div class="about-spec-item">
+                <div class="font-mono-tech text-[10.5px] uppercase tracking-widest" style="color: var(--ink-3);">Focus Track</div>
+                <div class="text-base font-semibold mt-1" style="color: var(--ink);">AI &amp; Full-Stack</div>
+                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Remote / Internships</div>
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-3 pt-2">
-              <a href="#work" class="float-pill float-pill-accent hover-target">View Shipped Projects →</a>
-              <a href="/cv/" class="float-pill hover-target">Printable ATS Resume ↗</a>
+            <!-- Single Primary Focal CTA + Clean Editorial Text Links (Von Restorff Isolation) -->
+            <div class="flex flex-wrap items-center gap-6 pt-1">
+              <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">View Shipped Projects →</a>
+              <a href="/cv/" class="inline-editorial-link hover-target">Printable ATS Resume ↗</a>
               {% if settings.whatsapp_number %}
-              <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="float-pill hover-target">WhatsApp ↗</a>
+              <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="inline-editorial-link hover-target">WhatsApp ↗</a>
               {% endif %}
             </div>
           </div>
@@ -323,7 +327,7 @@
     <!-- =========================================================================
          6. WHAT I DO — SIGNATURE DASHED CORNER-BRACKET INTERACTIVE PANELS
          ========================================================================= -->
-    <section id="whatido" class="py-20 sm:py-28" style="border-top: 1px solid var(--rule);">
+    <section id="whatido" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell space-y-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -404,7 +408,7 @@
     <!-- =========================================================================
          7. MY CAREER, EXPERIENCE & VERIFIED CERTIFICATE (GLOWING VERTICAL SPINE)
          ========================================================================= -->
-    <section id="career" class="py-20 sm:py-28" style="border-top: 1px solid var(--rule);">
+    <section id="career" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell space-y-14">
         <div class="text-center space-y-2 max-w-2xl mx-auto">
           <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">JOURNEY &amp; VERIFIED CREDENTIALS</div>
@@ -478,7 +482,7 @@
     <!-- =========================================================================
          8. MY WORK — HORIZONTAL SHOWCASE TRACK + FILTER PILLS + CASE STUDIES
          ========================================================================= -->
-    <section id="work" class="py-20 sm:py-28" style="border-top: 1px solid var(--rule);">
+    <section id="work" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell space-y-10">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
@@ -578,61 +582,57 @@
     </section>
 
     <!-- =========================================================================
-         9. MY TECH STACK — INTERACTIVE 3D PHYSICS SPHERES (Canvas #2) + LEDGER
+         9. MY TECH STACK — FULL-BLEED 3D PORCELAIN SPHERES (Canvas #2) + SWISS LEDGER
          ========================================================================= -->
-    <section id="techstack" class="py-20 sm:py-28" style="border-top: 1px solid var(--rule);">
-      <div class="shell space-y-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">INTERACTIVE 3D ARENA</div>
-            <h2 class="font-display-3d text-4xl sm:text-6xl font-bold tracking-tight m-0 mt-2">
-              MY <span style="color: var(--accent-2);">TECHSTACK</span>
-            </h2>
-          </div>
-          <p class="font-mono-tech text-xs m-0" style="color: var(--ink-3);">
-            Move cursor across the 3D spheres · Honest skill ledger below (zero fake % bars)
-          </p>
+    <section id="techstack" class="pt-16 pb-24 sm:pt-24 sm:pb-28 reveal-glide" style="border-top: 1px solid var(--rule);">
+      <!-- Full-Bleed Borderless 3D Tech Sphere Stage (Exact Moncy Composition: Spheres Floating Over Giant Display Type!) -->
+      <div class="tech-fullbleed-stage">
+        <div class="tech-bg-headline" aria-hidden="true">
+          <div class="font-mono-tech text-xs uppercase tracking-[0.25em] mb-2" style="color: var(--accent);">INTERACTIVE 3D PHYSICS</div>
+          <h2>MY <span style="color: var(--accent-2);">TECHSTACK</span></h2>
         </div>
+        <canvas id="techSpheresCanvas" aria-label="Interactive full-bleed 3D floating tech stack spheres"></canvas>
+      </div>
 
-        <!-- Canvas #2: Real-Time Three.js 3D Floating Physics Tech Spheres -->
-        <div class="tech-arena-box">
-          <canvas id="techSpheresCanvas" aria-label="Interactive 3D floating tech stack spheres"></canvas>
-        </div>
-
-        <!-- Searchable Evidence-Backed Skill Ledger -->
-        <div class="space-y-5 pt-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Borderless Swiss Architectural Skill Ledger (Zero Generic Box Grids — High Signal, Low Clutter!) -->
+      <div class="shell pt-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <h3 class="font-mono-tech text-xs uppercase tracking-[0.2em] m-0" style="color: var(--accent);">CAPABILITY INDEX</h3>
             <div class="font-mono-tech text-xs" style="color: var(--ink-3);">
-              <strong style="color: var(--ink);">Bright</strong> = Proficient · Muted = Used in projects · (learning) = Currently learning
+              <strong style="color: var(--ink);">Bright</strong> = Proficient · Standard = Used in real projects · <span style="color: var(--accent-2);">learning</span> = Currently studying (zero fake % bars)
             </div>
-            <input
-              id="skillSearch"
-              type="search"
-              placeholder="Filter skills (Next.js, Django, ESP32)..."
-              aria-label="Filter technical skills"
-              class="w-full sm:w-72 min-h-[42px] px-4 rounded-full font-mono-tech text-xs outline-none"
-              style="background: var(--surface); border: 1px solid var(--rule-strong); color: var(--ink);"
-            />
           </div>
+          <input
+            id="skillSearch"
+            type="search"
+            placeholder="Filter skills (Python, Next.js, ESP32)..."
+            aria-label="Filter technical skills"
+            class="w-full sm:w-72 min-h-[42px] px-4 rounded-full font-mono-tech text-xs outline-none"
+            style="background: transparent; border: 1px solid var(--rule-strong); color: var(--ink);"
+          />
+        </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {% for group in skill_groups %}
-            <div class="skill-group-card p-5 rounded-2xl space-y-3" style="background: var(--surface); border: 1px solid var(--rule);">
-              <h3 class="font-mono-tech text-xs uppercase tracking-wider m-0" style="color: var(--accent-2);">{{ group.name }}</h3>
-              <div class="flex flex-wrap gap-1.5">
-                {% for s in group.skills.all %}
-                <span
-                  class="skill-pill-item px-2.5 py-1 rounded-full text-xs"
-                  data-skill="{{ s.name|lower }} {{ s.level_label|lower }}"
-                  style="background: var(--bg-2); border: 1px solid var(--rule); color: {% if s.level_label == 'Proficient' %}var(--ink){% else %}var(--ink-2){% endif %}; font-weight: {% if s.level_label == 'Proficient' %}600{% else %}400{% endif %};"
-                >
-                  {{ s.name }}{% if s.level_label == 'Learning' %} <span class="font-mono-tech text-[10px]" style="color: var(--ink-3);">(learning)</span>{% endif %}
-                </span>
-                {% endfor %}
-              </div>
+        <div>
+          {% for group in skill_groups %}
+          <div class="skill-ledger-row">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono-tech text-xs" style="color: var(--accent);">0{{ forloop.counter }}</span>
+              <h4 class="font-mono-tech text-xs uppercase tracking-[0.16em] m-0" style="color: var(--ink);">{{ group.name }}</h4>
             </div>
-            {% endfor %}
+            <div class="skill-ledger-list">
+              {% for s in group.skills.all %}
+              <span
+                class="skill-text-token"
+                data-skill="{{ s.name|lower }} {{ s.level_label|lower }}"
+                style="color: {% if s.level_label == 'Proficient' %}var(--ink){% else %}var(--ink-2){% endif %}; font-weight: {% if s.level_label == 'Proficient' %}600{% else %}400{% endif %};"
+              >
+                <span>{{ s.name }}</span>{% if s.level_label == 'Learning' %}<span class="font-mono-tech text-[10px]" style="color: var(--accent-2);">(learning)</span>{% endif %}
+              </span>
+              {% endfor %}
+            </div>
           </div>
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -640,7 +640,7 @@
     <!-- =========================================================================
          10. CONTACT — MONCY-STYLE 3-COLUMN STUDIO FOOTER + AJAX CONTACT FORM
          ========================================================================= -->
-    <section id="contact" class="py-20 sm:py-28" style="border-top: 1px solid var(--rule); background: var(--bg-2);">
+    <section id="contact" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule); background: var(--bg-2);">
       <div class="shell space-y-14">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <h2 class="font-display-3d text-5xl sm:text-7xl font-bold tracking-tight m-0">CONTACT</h2>
@@ -887,20 +887,33 @@
       }
       themeBtn?.addEventListener("click", toggleTheme);
 
-      // 4. Hero 3D Avatar <-> Real Studio Portrait Toggle
-      const avBtn = document.getElementById("modeAvatarBtn");
-      const poBtn = document.getElementById("modePortraitBtn");
-      function setStageMode(mode) {
-        if (typeof window.__setHeroStageMode === "function") window.__setHeroStageMode(mode);
-        if (avBtn && poBtn) {
-          avBtn.style.background = mode === "avatar" ? "var(--accent)" : "transparent";
-          avBtn.style.color = mode === "avatar" ? "#FFFFFF" : "var(--ink-2)";
-          poBtn.style.background = mode === "portrait" ? "var(--accent)" : "transparent";
-          poBtn.style.color = mode === "portrait" ? "#FFFFFF" : "var(--ink-2)";
-        }
+      // 4. Scroll Choreography Reveals + Top Progress Hairline (Disney Easing + Spatial Cue)
+      const progressBar = document.getElementById("scrollProgressBar");
+      function updateScrollProgress() {
+        if (!progressBar) return;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressBar.style.width = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
       }
-      avBtn?.addEventListener("click", () => setStageMode("avatar"));
-      poBtn?.addEventListener("click", () => setStageMode("portrait"));
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      const revealEls = document.querySelectorAll(".reveal-glide");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const revObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach((el) => revObs.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
 
       // 5. Spring Magnetic Cursor + Floating Button Magnetism
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -967,17 +980,17 @@
       document.getElementById("workPrevBtn")?.addEventListener("click", () => track?.scrollBy({ left: -560, behavior: "smooth" }));
       document.getElementById("workNextBtn")?.addEventListener("click", () => track?.scrollBy({ left: 560, behavior: "smooth" }));
 
-      // 8. Skills Search Filter
+      // 8. Skills Search Filter (Borderless Swiss Ledger)
       document.getElementById("skillSearch")?.addEventListener("input", (e) => {
         const q = e.target.value.toLowerCase().trim();
-        document.querySelectorAll(".skill-group-card").forEach((card) => {
+        document.querySelectorAll(".skill-ledger-row").forEach((row) => {
           let vis = 0;
-          card.querySelectorAll(".skill-pill-item").forEach((pill) => {
-            const match = !q || (pill.getAttribute("data-skill") || "").includes(q);
-            pill.style.display = match ? "inline-flex" : "none";
+          row.querySelectorAll(".skill-text-token").forEach((tok) => {
+            const match = !q || (tok.getAttribute("data-skill") || "").includes(q);
+            tok.style.display = match ? "inline-flex" : "none";
             if (match) vis++;
           });
-          card.style.display = vis > 0 ? "" : "none";
+          row.style.display = vis > 0 ? "" : "none";
         });
       });
 
@@ -1141,8 +1154,8 @@
       // 11. Lenis Smooth Scroll
       window.addEventListener("load", () => {
         if (!reduced && typeof window.Lenis === "function") {
-          const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
-          function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+          window.__lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+          function raf(t) { window.__lenis.raf(t); requestAnimationFrame(raf); }
           requestAnimationFrame(raf);
         }
       });
