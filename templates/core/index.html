@@ -1,1405 +1,1278 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="scroll-smooth">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <script>
-    (function() {
+    (function () {
       try {
-        var t = localStorage.getItem('theme');
-        if (t) document.documentElement.setAttribute('data-theme', t);
-      } catch(e) {}
+        var saved = localStorage.getItem("sakib-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ settings.full_name }} — Full-Stack Developer &amp; CSE Student</title>
-  <meta name="description" content="Portfolio of {{ settings.full_name }}: Full-Stack Web Developer &amp; CSE Student at BAIUST. Explore live web applications, embedded systems, and open-source projects." />
-  {% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}" />{% endif %}
+  <title>{{ settings.seo_title }}</title>
+  <meta name="description" content="{{ settings.seo_description }}" />
+  <link rel="canonical" href="https://sakib-portfolio-green.vercel.app/" />
+  {% if google_site_verification %}
+  <meta name="google-site-verification" content="{{ google_site_verification }}" />
+  {% endif %}
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%236366f1'/><text x='50' y='65' font-family='sans-serif' font-size='44' font-weight='800' fill='white' text-anchor='middle'>SR</text></svg>" />
+  <!-- OpenGraph & Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sakib-portfolio-green.vercel.app/" />
+  <meta property="og:title" content="{{ settings.seo_title }}" />
+  <meta property="og:description" content="{{ settings.seo_description }}" />
+  <meta property="og:image" content="https://sakib-portfolio-green.vercel.app/static/img/projects/aloron-shop.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ settings.seo_title }}" />
+  <meta name="twitter:description" content="{{ settings.seo_description }}" />
 
-  <!-- Google Fonts: Inter, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Architectural Monogram Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23070709' stroke='%23C8FF2E' stroke-width='6'/><text x='50' y='64' font-family='sans-serif' font-size='40' font-weight='800' fill='%23F4F2EE' text-anchor='middle'>SR</text></svg>" />
+
+  <!-- Editorial Typography: Space Grotesk + Plus Jakarta Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      darkMode: ['class', '[data-theme="dark"]'],
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', '-apple-system', 'sans-serif'],
-            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
-          }
-        }
-      }
+  <!-- Native ES Module Import Map for Three.js v0.170.0 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     }
+  }
   </script>
 
-  <!-- World-Class Human Portfolio Styles -->
-  <style>
-    :root, [data-theme="dark"] {
-      --bg-base: #07090e;
-      --bg-surface: #0e121b;
-      --bg-elevated: #151a26;
-      --bg-glass: rgba(7, 9, 14, 0.88);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(99, 102, 241, 0.4);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-tertiary: #64748b;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --accent-glow: rgba(99, 102, 241, 0.16);
-      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-      --browser-bar: #121723;
-      --grid-dot: rgba(99, 102, 241, 0.08);
-    }
+  <!-- Tailwind Utility Layer + Custom Cosmos x Moncy Stylesheet -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="{% static 'css/cosmos_hybrid.css' %}?v=20261209b" />
 
-    [data-theme="light"] {
-      --bg-base: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-elevated: #f1f5f9;
-      --bg-glass: rgba(255, 255, 255, 0.9);
-      --border-subtle: #e2e8f0;
-      --border-focus: rgba(79, 70, 229, 0.45);
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-tertiary: #64748b;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-glow: rgba(79, 70, 229, 0.12);
-      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
-      --browser-bar: #e2e8f0;
-      --grid-dot: rgba(100, 116, 139, 0.15);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: 0 0;
-      background-attachment: fixed;
-    }
-
-    /* Expansive Full-Screen Container */
-    .fluid-container {
-      width: 100%;
-      max-width: 1720px;
-      margin-left: auto;
-      margin-right: auto;
-      padding-left: 1.25rem;
-      padding-right: 1.25rem;
-    }
-    @media (min-width: 640px) { .fluid-container { padding-left: 2rem; padding-right: 2rem; } }
-    @media (min-width: 1024px) { .fluid-container { padding-left: 3rem; padding-right: 3rem; } }
-    @media (min-width: 1440px) { .fluid-container { padding-left: 4.5rem; padding-right: 4.5rem; } }
-
-    /* Card Styling */
-    .portfolio-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: var(--card-shadow);
-      position: relative;
-      overflow: hidden;
-    }
-    .portfolio-card:hover {
-      border-color: var(--border-focus);
-      box-shadow: 0 16px 36px -12px var(--accent-glow);
-    }
-
-    /* Glass Navigation */
-    .glass-nav {
-      background-color: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    /* Buttons */
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-      padding: 0.65rem 1.4rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 4px 14px 0 var(--accent-glow);
-    }
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      padding: 0.65rem 1.4rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .btn-secondary:hover {
-      border-color: var(--border-focus);
-      background-color: var(--bg-surface);
-      transform: translateY(-1px);
-    }
-
-    /* Tech Pills */
-    .tech-pill {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    /* Filter Pills */
-    .filter-btn-active {
-      background-color: var(--accent);
-      color: #ffffff !important;
-      border-color: var(--accent);
-    }
-    .filter-btn-inactive {
-      background-color: var(--bg-elevated);
-      color: var(--text-secondary);
-      border-color: var(--border-subtle);
-    }
-    .filter-btn-inactive:hover {
-      color: var(--text-primary);
-      border-color: var(--border-focus);
-    }
-
-    /* Browser Mockup Chrome */
-    .browser-frame {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .browser-header {
-      background-color: var(--browser-bar);
-      padding: 0.6rem 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .browser-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 9999px;
-    }
-    .browser-url {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      padding: 0.2rem 0.65rem;
-      border-radius: 6px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* Pulse Glow */
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.15); opacity: 0.6; }
-    }
-    .pulse-dot {
-      animation: pulse-dot 2.5s infinite ease-in-out;
-    }
-  </style>
+  <!-- Structured Data: Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ settings.full_name|escapejs }}",
+    "url": "https://sakib-portfolio-green.vercel.app/",
+    "jobTitle": "{{ settings.role_title|escapejs }}",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Bangladesh Army International University of Science and Technology (BAIUST)"
+    },
+    "sameAs": [
+      "{{ settings.github_url|escapejs }}",
+      "{{ settings.linkedin_url|escapejs }}",
+      "{{ settings.twitter_url|escapejs }}",
+      "{{ settings.facebook_url|escapejs }}",
+      "{{ settings.instagram_url|escapejs }}",
+      "{{ settings.youtube_url|escapejs }}"
+    ]
+  }
+  </script>
 </head>
-<body class="selection:bg-indigo-500 selection:text-white">
+<body>
+  <!-- Fixed Full-Bleed Scroll-Driven 3D Engineering Stage (Three.js PBR Core) -->
+  <canvas id="cosmos-3d-canvas" aria-hidden="true"></canvas>
 
-  <!-- =========================================================================
-       1. NAVIGATION (FULL VIEWPORT FLUID)
-       ========================================================================= -->
-  <header class="w-full glass-nav sticky top-0 z-40 transition-colors">
-    <div class="fluid-container flex items-center justify-between h-16">
-      
-      <!-- Brand & Name -->
-      <a href="#about" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white shadow-md text-sm transition-transform group-hover:scale-105" style="background: linear-gradient(135deg, var(--accent), #10b981);">
-          SR
-        </div>
-        <div>
-          <div class="font-heading font-bold text-sm tracking-tight flex items-center gap-2" style="color: var(--text-primary);">
-            <span>{{ settings.full_name }}</span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
-              Open for Roles
-            </span>
+  <!-- Floating Hover Preview for Project Index Rows (Desktop Only) -->
+  <div id="hoverPreviewFloat" aria-hidden="true">
+    <img id="hoverPreviewImg" src="" alt="" />
+  </div>
+
+  <!-- Mobile Full-Screen Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="flex flex-col gap-3">
+      <div class="font-mono-tech text-xs uppercase tracking-widest pb-3" style="color: var(--ink-3); border-bottom: 1px solid var(--border);">Navigation</div>
+      <a href="#projects" class="mobile-nav-link font-display text-3xl font-bold py-2" style="color: var(--ink);">Selected Work</a>
+      <a href="#hardware" class="mobile-nav-link font-display text-3xl font-bold py-2" style="color: var(--ink);">3D Hardware Lab</a>
+      <a href="#skills" class="mobile-nav-link font-display text-3xl font-bold py-2" style="color: var(--ink);">Capabilities</a>
+      <a href="#credentials" class="mobile-nav-link font-display text-3xl font-bold py-2" style="color: var(--ink);">Credentials</a>
+      <a href="#about" class="mobile-nav-link font-display text-3xl font-bold py-2" style="color: var(--ink);">About</a>
+      <a href="#contact" class="mobile-nav-link font-display text-3xl font-bold py-2" style="color: var(--ink);">Contact &amp; Hire</a>
+    </div>
+    <div class="space-y-4 pt-6" style="border-top: 1px solid var(--border);">
+      <div class="flex flex-wrap gap-3">
+        <a href="/cv/" class="btn-accent flex-1">ATS Resume / CV</a>
+        {% if settings.whatsapp_number %}
+        <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="btn-ghost flex-1">WhatsApp</a>
+        {% endif %}
+      </div>
+      <div class="font-mono-tech text-xs" style="color: var(--ink-3);">{{ settings.primary_email }}</div>
+    </div>
+  </div>
+
+  <div class="page-layer">
+    <!-- =========================================================================
+         1. MINIMAL STUDIO NAVIGATION BAR
+         ========================================================================= -->
+    <header class="studio-nav">
+      <div class="stage-shell flex items-center justify-between h-16 sm:h-[72px] gap-4">
+        <!-- Brand Monogram -->
+        <a href="#top" class="flex items-center gap-3 min-h-[44px] no-underline group" aria-label="{{ settings.full_name }} Home">
+          <span class="w-9 h-9 rounded-md flex items-center justify-center font-display font-extrabold text-sm tracking-tight transition-transform group-hover:scale-105" style="background-color: var(--accent); color: var(--accent-ink);">
+            SR
+          </span>
+          <div class="leading-tight">
+            <span class="block font-display font-bold text-sm tracking-tight" style="color: var(--ink);">{{ settings.full_name }}</span>
+            <span class="hidden sm:block font-mono-tech text-[11px]" style="color: var(--ink-3);">BAIUST CSE · L3T2 · CUMILLA</span>
           </div>
-          <p class="text-[11px] font-mono" style="color: var(--text-tertiary);">Computer Science &amp; Engineering • BAIUST</p>
-        </div>
-      </a>
-
-      <!-- Center Links -->
-      <nav class="hidden md:flex items-center gap-1 font-mono text-xs">
-        <a href="#projects" class="px-3 py-1.5 rounded-lg transition-colors hover:text-indigo-400" style="color: var(--text-secondary);">Projects (8)</a>
-        <a href="#skills" class="px-3 py-1.5 rounded-lg transition-colors hover:text-indigo-400" style="color: var(--text-secondary);">Skills</a>
-        <a href="#about-me" class="px-3 py-1.5 rounded-lg transition-colors hover:text-indigo-400" style="color: var(--text-secondary);">About Me</a>
-        <a href="#experience" class="px-3 py-1.5 rounded-lg transition-colors hover:text-indigo-400" style="color: var(--text-secondary);">Experience</a>
-        <a href="#contact" class="px-3 py-1.5 rounded-lg transition-colors hover:text-indigo-400" style="color: var(--text-secondary);">Contact</a>
-      </nav>
-
-      <!-- Right Tools: Clock, Copy Email, Theme, Resume -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Live Clock -->
-        <div class="hidden xl:flex items-center gap-2 font-mono text-[11px] px-3 py-1 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
-          <span id="cumillaClockNav">CUMILLA 00:00:00 UTC+6</span>
-        </div>
-
-        <!-- Copy Email -->
-        <button id="navCopyEmailBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-lg border transition-all" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);" title="Copy email address">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-          <span id="navCopyLabel">Copy Email</span>
-        </button>
-
-        <!-- Theme Toggle -->
-        <button id="themeToggleBtn" type="button" aria-label="Toggle theme" class="p-2 rounded-lg border transition-all hover:border-indigo-400" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">
-          <span id="themeToggleIcon" class="text-sm">◐</span>
-        </button>
-
-        <!-- Resume Button -->
-        <a href="/cv/" class="btn-primary !py-1.5 !px-3 font-mono text-xs">
-          <span>Resume</span>
-          <span>↗</span>
         </a>
-      </div>
-    </div>
-  </header>
 
+        <!-- Desktop Anchor Nav -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <a href="#projects" class="nav-link">Work ({{ projects|length }})</a>
+          <a href="#hardware" class="nav-link">Hardware Lab</a>
+          <a href="#skills" class="nav-link">Capabilities</a>
+          <a href="#credentials" class="nav-link">Credentials</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
 
-  <!-- =========================================================================
-       2. HERO SECTION (NATURAL, WARM, AUTHENTIC DEVELOPER SPOTLIGHT)
-       ========================================================================= -->
-  <main id="about" class="py-12 sm:py-16 lg:py-20">
-    <div class="fluid-container">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
-        
-        <!-- Left Column: Personal Introduction & Context (7 Cols) -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-mono" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-            <span>Based in Cumilla / Dhaka, Bangladesh • UTC+6</span>
+        <!-- Utility Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden xl:flex items-center gap-2 font-mono-tech text-[11px] px-3 py-1.5 rounded-md" style="border: 1px solid var(--border); color: var(--ink-2);">
+            <span class="live-dot"></span>
+            <span id="dhakaClock">DAC --:-- UTC+6</span>
           </div>
 
-          <div class="space-y-3">
-            <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold font-heading tracking-tight leading-[1.1]" style="color: var(--text-primary);">
-              Hi, I'm <span class="text-indigo-400">{{ settings.full_name }}</span>.
-            </h1>
-            <p class="text-xl sm:text-2xl font-medium leading-relaxed" style="color: var(--text-secondary);">
-              Full-Stack Developer &amp; CSE Undergraduate building modern web applications and exploring embedded systems.
-            </p>
-          </div>
+          <button id="themeToggleBtn" type="button" aria-label="Switch color theme" class="btn-ghost !min-h-[44px] !px-3 !py-2 font-mono-tech text-xs">
+            <svg id="themeIconSun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
 
-          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
-            I am a 3rd-year Computer Science &amp; Engineering student at <strong class="text-indigo-400 font-semibold">BAIUST</strong>. I design and build production-ready web platforms with Python/Django, FastAPI, and Next.js, and work on real-time embedded hardware using ESP32 microcontrollers.
-          </p>
+          <a href="/cv/" class="hidden sm:inline-flex btn-ghost !min-h-[44px] !px-3.5 !py-2 font-mono-tech text-xs">
+            ATS CV
+          </a>
 
-          <!-- Core Tech Highlights -->
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <span class="text-xs font-mono font-medium mr-1" style="color: var(--text-tertiary);">Core Stack:</span>
-            <span class="tech-pill font-semibold text-indigo-400">Python</span>
-            <span class="tech-pill font-semibold text-indigo-400">Django 5</span>
-            <span class="tech-pill font-semibold text-indigo-400">FastAPI</span>
-            <span class="tech-pill font-semibold text-indigo-400">Next.js</span>
-            <span class="tech-pill font-semibold text-indigo-400">PostgreSQL</span>
-            <span class="tech-pill font-semibold text-indigo-400">ESP32-S3</span>
-            <span class="tech-pill font-semibold text-indigo-400">Docker</span>
-          </div>
+          <a href="#contact" class="hidden md:inline-flex btn-accent !min-h-[44px] !px-4 !py-2 text-xs font-mono-tech uppercase tracking-wider magnetic-btn">
+            Hire / Contact
+          </a>
 
-          <!-- CTAs -->
-          <div class="flex flex-wrap items-center gap-4 pt-3">
-            <a href="#projects" class="btn-primary">
-              <span>View Featured Projects</span>
-              <span>↓</span>
-            </a>
-            <a href="#contact" class="btn-secondary">
-              <span>Get in Touch</span>
-              <span>✉</span>
-            </a>
-            <a href="{{ settings.github_url }}" target="_blank" rel="noopener" class="btn-secondary font-mono text-xs">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub</span>
-            </a>
-            <a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener" class="btn-secondary font-mono text-xs">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              <span>LinkedIn</span>
-            </a>
-          </div>
-
+          <button id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden btn-ghost !min-h-[44px] !w-[44px] !p-0">
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12"></path>
+            </svg>
+          </button>
         </div>
+      </div>
+    </header>
 
-        <!-- Right Column: Live Featured App Spotlight Preview (5 Cols) -->
-        <div class="lg:col-span-5">
-          <div class="browser-frame shadow-2xl">
-            <!-- Browser Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-rose-500"></span>
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
+    <!-- =========================================================================
+         2. FULL-BLEED EDITORIAL HERO (3D CORE ON RIGHT STAGE)
+         ========================================================================= -->
+    <main id="top">
+      <section class="min-h-[88vh] flex items-center py-8 sm:py-12 lg:py-14">
+        <div class="stage-shell">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Left Editorial Column -->
+            <div class="lg:col-span-7 min-w-0 space-y-5">
+              <div class="kicker">
+                <span>Full-Stack Engineer · Edge-AI · BAIUST CSE</span>
               </div>
-              <div class="browser-url flex items-center gap-1.5">
-                <span class="text-emerald-400">🔒</span>
-                <span>https://codequest-bd.vercel.app</span>
-              </div>
-              <a href="https://codequest-bd.vercel.app" target="_blank" rel="noopener" class="text-[11px] font-mono text-indigo-400 font-bold hover:underline shrink-0">
-                Live ↗
-              </a>
-            </div>
 
-            <!-- Authentic App Preview Card -->
-            <div class="p-6 space-y-4" style="background-color: var(--bg-surface);">
-              <div class="flex items-center justify-between">
-                <div>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                    FEATURED LIVE WEB APP
-                  </span>
-                  <h3 class="font-heading font-bold text-lg mt-1" style="color: var(--text-primary);">CodeQuest BD</h3>
-                </div>
-                <span class="text-xs font-mono font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                  ● Deployed on Vercel
+              <h1 class="font-display hero-title" style="color: var(--ink);">
+                Engineering web platforms, embedded DSP &amp; 3D automation.
+              </h1>
+
+              <p class="text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-[58ch]" style="color: var(--ink-2);">
+                I am <strong style="color: var(--ink); font-weight: 600;">{{ settings.full_name }}</strong>, a Level 3 Term 2 Computer Science &amp; Engineering undergraduate at BAIUST, Cumilla. I build deployed Next.js &amp; Django 5 systems, ESP32-S3 TinyML hardware prototypes, and automated Blender/FFmpeg media pipelines.
+              </p>
+
+              <!-- Direct Availability Strip -->
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono-tech text-xs" style="color: var(--ink-2);">
+                <span class="inline-flex items-center gap-2">
+                  <span class="live-dot"></span>
+                  <span>{{ about.availability }}</span>
                 </span>
+                <span class="hidden sm:inline" style="color: var(--ink-3);">·</span>
+                <span>4 Live Vercel Apps · 9 Verified Projects</span>
               </div>
 
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Interactive coding education platform combining in-browser multi-language execution (Python, C, JavaScript) with Three.js 3D visual rover mazes.
-              </p>
-
-              <!-- Interactive Code Snippet Mockup -->
-              <div class="p-3.5 rounded-xl border font-mono text-xs space-y-2" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[11px] pb-2 border-b" style="border-color: var(--border-subtle); color: var(--text-tertiary);">
-                  <span>solution.py</span>
-                  <span class="text-emerald-400">✓ All 4 Test Cases Passed</span>
-                </div>
-                <div class="space-y-1 text-[11px] leading-relaxed">
-                  <div><span class="text-indigo-400">def</span> <span class="text-amber-400">two_sum</span>(nums, target):</div>
-                  <div class="pl-4 text-slate-400">seen = {}</div>
-                  <div class="pl-4 text-slate-400"><span class="text-indigo-400">for</span> i, n <span class="text-indigo-400">in</span> enumerate(nums):</div>
-                  <div class="pl-8 text-slate-400">diff = target - n</div>
-                  <div class="pl-8 text-slate-400"><span class="text-indigo-400">if</span> diff <span class="text-indigo-400">in</span> seen: <span class="text-emerald-400">return</span> [seen[diff], i]</div>
-                  <div class="pl-8 text-slate-400">seen[n] = i</div>
-                </div>
+              <!-- Primary Actions -->
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a href="#projects" class="btn-accent magnetic-btn">
+                  <span>View Selected Work</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                  </svg>
+                </a>
+                <a href="#contact" class="btn-ghost magnetic-btn">
+                  <span>Contact / Hire Me</span>
+                </a>
+                <a href="/cv/" class="btn-ghost font-mono-tech text-xs">
+                  <span>Printable ATS CV</span>
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
               </div>
 
-              <!-- Action Links -->
-              <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border-subtle);">
-                <a href="https://codequest-bd.vercel.app" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 font-mono text-xs">
-                  <span>Open Live Application</span>
-                  <span>↗</span>
+              <!-- Verified Social Bar (Zero Emojis — Crisp Monochrome SVGs) -->
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                {% if settings.github_url %}
+                <a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" class="social-tile" aria-label="GitHub">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
                 </a>
-                <a href="https://github.com/Sakib20050413/codequest-bd" target="_blank" rel="noopener" class="text-xs font-mono text-indigo-400 hover:underline">
-                  View Source on GitHub ↗
+                {% endif %}
+                {% if settings.linkedin_url %}
+                <a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-tile" aria-label="LinkedIn">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                  <span>LinkedIn</span>
                 </a>
+                {% endif %}
+                {% if settings.whatsapp_number %}
+                <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="social-tile" aria-label="WhatsApp">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                  <span>WhatsApp</span>
+                </a>
+                {% endif %}
+                {% if settings.twitter_url %}
+                <a href="{{ settings.twitter_url }}" target="_blank" rel="noopener noreferrer" class="social-tile" aria-label="X Twitter">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  <span>X</span>
+                </a>
+                {% endif %}
+                {% if settings.youtube_url %}
+                <a href="{{ settings.youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-tile" aria-label="YouTube">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube</span>
+                </a>
+                {% endif %}
+                {% if settings.facebook_url %}
+                <a href="{{ settings.facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-tile" aria-label="Facebook">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                  <span>Facebook</span>
+                </a>
+                {% endif %}
+                {% if settings.instagram_url %}
+                <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-tile" aria-label="Instagram">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                  <span>Instagram</span>
+                </a>
+                {% endif %}
               </div>
             </div>
 
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </main>
-
-
-  <!-- =========================================================================
-       3. FEATURED PROJECTS (WITH AUTHENTIC LIVE BROWSER PREVIEWS)
-       ========================================================================= -->
-  <section id="projects" class="py-16 sm:py-20 border-t" style="border-color: var(--border-subtle);">
-    <div class="fluid-container space-y-10">
-      
-      <!-- Section Header & Filter Toolbar -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">Portfolio Work</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold font-heading mt-1" style="color: var(--text-primary);">Featured Projects</h2>
-          <p class="text-sm mt-1" style="color: var(--text-secondary);">Real projects with working live deployments on Vercel and public GitHub repositories.</p>
-        </div>
-
-        <!-- Filter Pills & Search -->
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="flex items-center gap-1.5 p-1 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-            <button type="button" class="filter-btn filter-btn-active px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all" data-cat="ALL">
-              All (8)
-            </button>
-            <button type="button" class="filter-btn filter-btn-inactive px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all" data-cat="LIVE">
-              Live Web Apps (4)
-            </button>
-            <button type="button" class="filter-btn filter-btn-inactive px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all" data-cat="HARDWARE">
-              Embedded &amp; Systems (4)
-            </button>
-          </div>
-
-          <div class="relative w-full sm:w-56 font-mono text-xs">
-            <input type="text" id="projectSearch" placeholder="Search by name or tech..." class="w-full px-3.5 py-2 rounded-xl border outline-none transition-all focus:border-indigo-500" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Projects Grid (Widescreen 2-column or 3-column Layout) -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-        
-        <!-- ==================== 1. CODEQUEST BD ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="LIVE" data-title="codequest bd" data-stack="django three.js python javascript tailwind">
-          <div>
-            <!-- Browser Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-rose-500"></span>
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">https://codequest-bd.vercel.app</div>
-              <a href="https://codequest-bd.vercel.app" target="_blank" rel="noopener" class="text-[11px] font-mono text-emerald-400 font-bold hover:underline shrink-0">Live ↗</a>
-            </div>
-
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px] text-indigo-400 font-bold">
-                  <span>3D ROVER ALGORITHM ARENA</span>
-                  <span class="text-emerald-400">● Interactive Sandbox</span>
+            <!-- Right 3D Stage Caption Anchor (Letting the Live Three.js Core Breathe!) -->
+            <div class="lg:col-span-5 min-w-0 flex flex-col justify-end lg:min-h-[520px]">
+              <div class="panel p-5 space-y-3 mt-auto">
+                <div class="flex items-center justify-between font-mono-tech text-[11px]" style="color: var(--ink-3);">
+                  <span>INTERACTIVE 3D HARDWARE CORE</span>
+                  <span style="color: var(--accent);">WEBGL · SCROLL SYNC</span>
                 </div>
-                <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">
-                  Multi-language compiler execution with Piston API &amp; Three.js algorithm visualization.
+                <p class="text-xs leading-relaxed" style="color: var(--ink-2);">
+                  Move your cursor to tilt the 5-layer ESP32-S3 engineering core. Scroll down to the <a href="#hardware" class="underline" style="color: var(--ink);">Hardware Lab</a> to trigger its live Exploded View.
                 </p>
+                <div class="grid grid-cols-3 gap-2 pt-2 font-mono-tech text-[11px]" style="border-top: 1px solid var(--border);">
+                  <div>
+                    <span class="block" style="color: var(--ink-3);">STACK</span>
+                    <span class="font-semibold" style="color: var(--ink);">Next.js · Django</span>
+                  </div>
+                  <div>
+                    <span class="block" style="color: var(--ink-3);">EDGE AI</span>
+                    <span class="font-semibold" style="color: var(--ink);">ESP32-S3 · FFT</span>
+                  </div>
+                  <div>
+                    <span class="block" style="color: var(--ink-3);">MEDIA</span>
+                    <span class="font-semibold" style="color: var(--ink);">Blender · NVENC</span>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">CodeQuest BD</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">LIVE APP</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Interactive coding platform allowing learners to run Python, C, and JavaScript in a secure sandbox while navigating 3D rover algorithm mazes.
+      <!-- =========================================================================
+           3. SELECTED FLAGSHIP WORKS (ASYMMETRIC SHOWCASE + DENNIS INDEX)
+           ========================================================================= -->
+      <section id="projects" class="py-20 sm:py-28" style="border-top: 1px solid var(--border);">
+        <div class="stage-shell space-y-12">
+          <!-- Section Header + Category Filter -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="kicker"><span>Selected Engineering Work</span></div>
+              <h2 class="font-display section-title" style="color: var(--ink);">
+                Deployed web apps, 3D pipelines &amp; embedded prototypes.
+              </h2>
+              <p class="text-sm sm:text-base" style="color: var(--ink-2);">
+                Every flagship preview below is a real screenshot of a live deployment or a custom Blender 5.3 studio render of my hardware prototypes. Click any project for its full architectural case study.
               </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">Django 5</span>
-                <span class="tech-pill">Three.js</span>
-                <span class="tech-pill">JavaScript</span>
-                <span class="tech-pill">Tailwind CSS</span>
-                <span class="tech-pill">Piston API</span>
-              </div>
+            </div>
+
+            <!-- Interactive Category Filters + Search -->
+            <div class="flex flex-wrap items-center gap-2.5" role="toolbar" aria-label="Filter projects by domain">
+              <button type="button" class="filter-tab is-active" data-filter="ALL">All ({{ projects|length }})</button>
+              <button type="button" class="filter-tab" data-filter="WEB">Full-Stack Web</button>
+              <button type="button" class="filter-tab" data-filter="EMBEDDED">Embedded &amp; Edge AI</button>
+              <button type="button" class="filter-tab" data-filter="VIDEO_3D">AI Video &amp; 3D</button>
+              <input id="projectSearchInput" type="search" placeholder="Filter by tech..." aria-label="Search projects" class="field-input !w-full sm:!w-48 !min-h-[44px] !py-2 font-mono-tech text-xs" />
             </div>
           </div>
 
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://codequest-bd.vercel.app" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 font-mono text-xs">
-              <span>Open Live Demo</span>
-              <span>↗</span>
-            </a>
-            <a href="https://github.com/Sakib20050413/codequest-bd" target="_blank" rel="noopener" class="text-xs font-mono text-indigo-400 hover:underline">
-              GitHub ↗
-            </a>
-          </div>
-        </div>
+          <!-- Asymmetric Flagship Grid (Featured Projects with Real Visuals) -->
+          <div id="featuredProjectsGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            {% for p in projects %}
+              {% if p.featured %}
+              <article
+                class="project-filterable panel panel-hover p-5 sm:p-6 flex flex-col justify-between gap-5 {% if forloop.counter == 1 %}lg:col-span-7{% elif forloop.counter == 2 %}lg:col-span-5{% elif forloop.counter == 3 %}lg:col-span-5{% elif forloop.counter == 4 %}lg:col-span-7{% else %}lg:col-span-6{% endif %}"
+                data-category="{{ p.category }}"
+                data-search="{{ p.title|lower }} {{ p.tech_stack_csv|lower }} {{ p.summary|lower }}"
+              >
+                <div class="space-y-4">
+                  <!-- Top Metadata Bar -->
+                  <div class="flex items-center justify-between gap-3 font-mono-tech text-xs">
+                    <div class="flex items-center gap-2.5">
+                      <span style="color: var(--ink-3);">0{{ forloop.counter }}</span>
+                      <span class="spec-tag">{{ p.get_category_display }}</span>
+                      <span class="font-mono-tech text-[11px]" style="color: {% if p.status == 'Research' %}var(--warm){% else %}var(--ink-3){% endif %};">
+                        {{ p.status }}
+                      </span>
+                    </div>
 
-        <!-- ==================== 2. SMARTSPEND ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="LIVE" data-title="smartspend" data-stack="django python chart.js sqlite bootstrap">
-          <div>
-            <!-- Browser Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-rose-500"></span>
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">https://smartspendcore.vercel.app</div>
-              <a href="https://smartspendcore.vercel.app" target="_blank" rel="noopener" class="text-[11px] font-mono text-emerald-400 font-bold hover:underline shrink-0">Live ↗</a>
-            </div>
+                    <button
+                      type="button"
+                      class="upvote-btn inline-flex items-center gap-1.5 min-h-[36px] px-2.5 rounded border font-mono-tech text-xs cursor-pointer transition-colors"
+                      data-project-id="{{ p.id }}"
+                      style="border-color: var(--border); background-color: var(--surface-2); color: var(--ink-2);"
+                      aria-label="Star {{ p.title }}"
+                    >
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" style="color: var(--warm);"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <span class="upvote-count">{{ p.upvotes }}</span>
+                    </button>
+                  </div>
 
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-indigo-400 font-bold">BUDGET ANALYTICS</span>
-                  <span class="text-emerald-400 font-semibold">$1,420 / $2,000 spent</span>
+                  <!-- Authentic Live Screenshot or Blender 3D Studio Render -->
+                  {% if p.cover_display_url %}
+                  <button type="button" class="open-case-study project-media-wrap block text-left p-0 cursor-pointer" data-index="{{ forloop.counter0 }}" aria-label="Open case study for {{ p.title }}">
+                    <img src="{{ p.cover_display_url }}" alt="{{ p.title }} preview" loading="{% if forloop.counter <= 2 %}eager{% else %}lazy{% endif %}" width="1280" height="800" />
+                  </button>
+                  {% endif %}
+
+                  <!-- Title & Problem Statement -->
+                  <div class="space-y-2 pt-1">
+                    <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug" style="color: var(--ink);">
+                      {{ p.title }}
+                    </h3>
+                    <p class="text-sm leading-relaxed" style="color: var(--ink-2);">
+                      {{ p.summary }}
+                    </p>
+                  </div>
+
+                  <!-- Concise Stack Tags -->
+                  <div class="flex flex-wrap gap-1.5">
+                    {% for tag in p.tech_tags %}
+                    <span class="spec-tag">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
                 </div>
-                <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-                  <div class="bg-indigo-500 h-2 rounded-full" style="width: 71%"></div>
+
+                <!-- Card Footer Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4" style="border-top: 1px solid var(--border);">
+                  <button
+                    type="button"
+                    class="open-case-study inline-flex items-center gap-2 min-h-[40px] font-mono-tech text-xs font-semibold cursor-pointer bg-transparent border-0 p-0"
+                    data-index="{{ forloop.counter0 }}"
+                    style="color: var(--ink);"
+                  >
+                    <span>Read Case Study</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                  </button>
+
+                  <div class="flex items-center gap-4 font-mono-tech text-xs">
+                    {% if p.repo_url %}
+                    <a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--ink-2);">
+                      GitHub ↗
+                    </a>
+                    {% endif %}
+                    {% if p.live_url %}
+                    <a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline" style="color: var(--accent);">
+                      Live Demo ↗
+                    </a>
+                    {% endif %}
+                  </div>
                 </div>
-                <div class="flex items-center justify-between text-[10px]" style="color: var(--text-tertiary);">
-                  <span>Food &amp; Dining (32%)</span>
-                  <span>Cloud (24%)</span>
-                  <span>Transit (15%)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">SmartSpend</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">LIVE APP</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Personal financial tracking platform featuring monthly category budgeting, automated threshold ceilings, and responsive Chart.js visual analytics.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">Python</span>
-                <span class="tech-pill">Django</span>
-                <span class="tech-pill">Chart.js</span>
-                <span class="tech-pill">SQLite</span>
-                <span class="tech-pill">Bootstrap 5</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://smartspendcore.vercel.app" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 font-mono text-xs">
-              <span>Open Live Demo</span>
-              <span>↗</span>
-            </a>
-            <a href="https://github.com/Sakib20050413/smartspend_core" target="_blank" rel="noopener" class="text-xs font-mono text-indigo-400 hover:underline">
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- ==================== 3. BAIUST CAMPUS LOST & FOUND ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="LIVE" data-title="baiust campus lost and found" data-stack="django postgresql python javascript">
-          <div>
-            <!-- Browser Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-rose-500"></span>
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">https://baiust-campus-lost-and-found.vercel.app</div>
-              <a href="https://baiust-campus-lost-and-found.vercel.app" target="_blank" rel="noopener" class="text-[11px] font-mono text-emerald-400 font-bold hover:underline shrink-0">Live ↗</a>
-            </div>
-
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-indigo-400 font-bold">CAMPUS RECOVERY</span>
-                  <span class="text-emerald-400 font-semibold">14 Zones Indexed</span>
-                </div>
-                <div class="text-[11px]" style="color: var(--text-secondary);">
-                  Found: Casio fx-991EX (Central Library Zone)
-                </div>
-                <div class="text-[10px] text-emerald-400 font-semibold">✓ Claim Verified &amp; Returned</div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">BAIUST Campus Lost &amp; Found</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">LIVE APP</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Centralized university portal with student authentication, structured claim verification, and an automated 4-factor matching algorithm across campus zones.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">Django 5</span>
-                <span class="tech-pill">PostgreSQL</span>
-                <span class="tech-pill">Bootstrap 5</span>
-                <span class="tech-pill">JavaScript</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://baiust-campus-lost-and-found.vercel.app" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 font-mono text-xs">
-              <span>Open Live Demo</span>
-              <span>↗</span>
-            </a>
-            <a href="https://github.com/Sakib20050413/baiust-campus-lost-and-found" target="_blank" rel="noopener" class="text-xs font-mono text-indigo-400 hover:underline">
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- ==================== 4. ALORON SHOP ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="LIVE" data-title="aloron shop" data-stack="next.js typescript react tailwind rest api">
-          <div>
-            <!-- Browser Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-rose-500"></span>
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">https://aloron-shop.vercel.app</div>
-              <a href="https://aloron-shop.vercel.app" target="_blank" rel="noopener" class="text-[11px] font-mono text-emerald-400 font-bold hover:underline shrink-0">Live ↗</a>
-            </div>
-
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-indigo-400 font-bold">STOREFRONT ENGINE</span>
-                  <span class="text-emerald-400">Cart Sync OK</span>
-                </div>
-                <div class="text-[11px]" style="color: var(--text-secondary);">
-                  Instant Client-Side Filtering &amp; LocalStorage Cart
-                </div>
-                <div class="text-[10px] text-indigo-400 font-semibold">BDT 1,450.00 • In Stock</div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">Aloron Shop</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">LIVE APP</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                High-speed e-commerce application constructed with Next.js and TypeScript, featuring instant debounced search, persistent shopping cart, and mobile checkout.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">Next.js</span>
-                <span class="tech-pill">TypeScript</span>
-                <span class="tech-pill">Tailwind CSS</span>
-                <span class="tech-pill">React</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://aloron-shop.vercel.app" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 font-mono text-xs">
-              <span>Open Live Demo</span>
-              <span>↗</span>
-            </a>
-            <a href="https://github.com/Sakib20050413/aloron-shop" target="_blank" rel="noopener" class="text-xs font-mono text-indigo-400 hover:underline">
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- ==================== 5. BIO-ACOUSTIC MOSQUITO AI TRAP ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="HARDWARE" data-title="bio-acoustic mosquito vector trap" data-stack="esp32-s3 c++ fft tinyml inmp441">
-          <div>
-            <!-- Hardware Window Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-indigo-500"></span>
-                <span class="browser-dot bg-cyan-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">ESP32-S3 Hardware Prototype</div>
-              <span class="text-[11px] font-mono text-indigo-400 font-bold shrink-0">C++ / FreeRTOS</span>
-            </div>
-
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-indigo-400 font-bold">ACOUSTIC DSP PIPELINE</span>
-                  <span class="text-emerald-400 font-semibold">32ms Latency</span>
-                </div>
-                <div class="text-[11px]" style="color: var(--text-secondary);">
-                  INMP441 I2S DMA &rarr; 512-Pt FFT &rarr; TinyML Classifier
-                </div>
-                <div class="text-[10px] text-amber-400 font-semibold">350–600 Hz Wingbeat Detection Band</div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">Bio-Acoustic Mosquito Vector Trap</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-semibold border border-indigo-500/20">HARDWARE</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Autonomous edge-computing trap using an ESP32-S3 and I2S digital microphone to classify mosquito wingbeat acoustics in 32ms, targeting disease vectors safely.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">ESP32-S3</span>
-                <span class="tech-pill">C++</span>
-                <span class="tech-pill">I2S DMA</span>
-                <span class="tech-pill">Radix-2 FFT</span>
-                <span class="tech-pill">TinyML</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap" target="_blank" rel="noopener" class="btn-secondary !py-1.5 !px-3 font-mono text-xs">
-              <span>View Hardware Repo</span>
-              <span>↗</span>
-            </a>
-            <span class="text-xs font-mono text-slate-400">Research &amp; Prototype</span>
-          </div>
-        </div>
-
-        <!-- ==================== 6. IOT LIGHTNING EARLY WARNING ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="HARDWARE" data-title="iot rural lightning early warning" data-stack="esp32 as3935 sim800l gsm c++ solar">
-          <div>
-            <!-- Hardware Window Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-indigo-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">Solar Telemetry Station</div>
-              <span class="text-[11px] font-mono text-amber-400 font-bold shrink-0">GSM / RF</span>
-            </div>
-
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-amber-400 font-bold">ATMOSPHERIC RF SENSING</span>
-                  <span class="text-emerald-400 font-semibold">1–40 km Range</span>
-                </div>
-                <div class="text-[11px]" style="color: var(--text-secondary);">
-                  AS3935 Franklin Sensor &rarr; SIM800L Automated SMS Broadcast
-                </div>
-                <div class="text-[10px] text-emerald-400 font-semibold">Solar &amp; LiFePO4 Power Management</div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">IoT Lightning Warning System</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-semibold border border-amber-500/20">IOT SYSTEM</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Off-grid solar-powered station detecting cloud-to-ground electromagnetic discharge to deliver automated early warnings and SMS alerts to rural farmers.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">ESP32</span>
-                <span class="tech-pill">AS3935 RF</span>
-                <span class="tech-pill">SIM800L GSM</span>
-                <span class="tech-pill">BMP280</span>
-                <span class="tech-pill">C++</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://github.com/Sakib20050413/IoT-Rural-Lightning-Early-Warning-System" target="_blank" rel="noopener" class="btn-secondary !py-1.5 !px-3 font-mono text-xs">
-              <span>View Hardware Repo</span>
-              <span>↗</span>
-            </a>
-            <span class="text-xs font-mono text-slate-400">Deployed Station</span>
-          </div>
-        </div>
-
-        <!-- ==================== 7. COWORK API ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="HARDWARE" data-title="cowork api" data-stack="fastapi python postgresql docker jwt">
-          <div>
-            <!-- API Window Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-rose-500"></span>
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">REST API / OpenAPI Specification</div>
-              <span class="text-[11px] font-mono text-indigo-400 font-bold shrink-0">FastAPI</span>
-            </div>
-
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-emerald-400 font-bold">POST /api/v1/bookings/</span>
-                  <span class="text-emerald-400 font-semibold">201 Created</span>
-                </div>
-                <div class="text-[11px]" style="color: var(--text-secondary);">
-                  Multi-tenant isolation, JWT refresh rotation, conflict-free scheduling.
-                </div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">CoWork API</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-semibold border border-indigo-500/20">BACKEND API</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Containerized booking engine with tenant database scoping, role-based access control, and automated pytest coverage for shared workspaces.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">Python 3.11</span>
-                <span class="tech-pill">FastAPI</span>
-                <span class="tech-pill">PostgreSQL</span>
-                <span class="tech-pill">Docker</span>
-                <span class="tech-pill">Pytest</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://github.com/Sakib20050413/ICT_Fest_Hackathon_Preliminary" target="_blank" rel="noopener" class="btn-secondary !py-1.5 !px-3 font-mono text-xs">
-              <span>View Source Code</span>
-              <span>↗</span>
-            </a>
-            <span class="text-xs font-mono text-slate-400">Hackathon Project</span>
-          </div>
-        </div>
-
-        <!-- ==================== 8. LIBRARY MANAGEMENT SYSTEM ==================== -->
-        <div class="portfolio-card flex flex-col justify-between project-item group" data-category="HARDWARE" data-title="library management system" data-stack="django python sqlite bootstrap">
-          <div>
-            <!-- Window Header -->
-            <div class="browser-header">
-              <div class="flex items-center gap-1.5">
-                <span class="browser-dot bg-rose-500"></span>
-                <span class="browser-dot bg-amber-500"></span>
-                <span class="browser-dot bg-emerald-500"></span>
-              </div>
-              <div class="browser-url">Django Circulation Management</div>
-              <span class="text-[11px] font-mono text-indigo-400 font-bold shrink-0">Django</span>
-            </div>
-
-            <!-- Preview Graphic -->
-            <div class="p-5 border-b" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
-              <div class="rounded-xl p-3 border font-mono text-xs space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-                <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-indigo-400 font-bold">CIRCULATION DATABASE</span>
-                  <span class="text-emerald-400 font-semibold">Active Catalog</span>
-                </div>
-                <div class="text-[11px]" style="color: var(--text-secondary);">
-                  Book inventory, borrowing quotas, automated overdue fine calculation.
-                </div>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xl font-heading font-bold" style="color: var(--text-primary);">Library Management System</h3>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-semibold border border-indigo-500/20">WEB APP</span>
-              </div>
-              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                Relational cataloging portal engineered with Django to track academic book checkouts, borrower limits, and overdue fine calculations.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="tech-pill">Python</span>
-                <span class="tech-pill">Django</span>
-                <span class="tech-pill">SQLite</span>
-                <span class="tech-pill">Bootstrap 5</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Footer Actions -->
-          <div class="p-6 pt-0 flex items-center justify-between border-t pt-4" style="border-color: var(--border-subtle);">
-            <a href="https://github.com/Sakib20050413/Library-Management-System" target="_blank" rel="noopener" class="btn-secondary !py-1.5 !px-3 font-mono text-xs">
-              <span>View Source Code</span>
-              <span>↗</span>
-            </a>
-            <span class="text-xs font-mono text-slate-400">Academic Project</span>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =========================================================================
-       4. SKILLS & TECHNOLOGIES (CLEAN, HUMAN DEVELOPER TOOLING)
-       ========================================================================= -->
-  <section id="skills" class="py-16 sm:py-20 border-t" style="border-color: var(--border-subtle);">
-    <div class="fluid-container space-y-10">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">Technical Toolkit</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold font-heading mt-1" style="color: var(--text-primary);">Skills &amp; Technologies</h2>
-          <p class="text-sm mt-1" style="color: var(--text-secondary);">Languages, frameworks, databases, and embedded tools I work with.</p>
-        </div>
-
-        <div class="w-full sm:w-64 font-mono text-xs">
-          <input type="text" id="skillSearch" placeholder="Filter skills (e.g. python, django)..." class="w-full px-3.5 py-2 rounded-xl border outline-none transition-all focus:border-indigo-500" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" />
-        </div>
-      </div>
-
-      <!-- 4 Practical Engineering Clusters -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        
-        <!-- Cluster 1: Languages -->
-        <div class="portfolio-card p-6 space-y-4">
-          <div class="flex items-center gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
-            <span class="text-base">💻</span>
-            <h3 class="font-heading font-bold text-sm" style="color: var(--text-primary);">Languages</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill font-medium text-indigo-400 skill-item" data-skill="python">Python</span>
-            <span class="tech-pill font-medium skill-item" data-skill="c c++">C / C++</span>
-            <span class="tech-pill font-medium skill-item" data-skill="javascript">JavaScript (ES6+)</span>
-            <span class="tech-pill font-medium skill-item" data-skill="typescript">TypeScript</span>
-            <span class="tech-pill font-medium skill-item" data-skill="sql">SQL</span>
-            <span class="tech-pill font-medium skill-item" data-skill="html5 css3">HTML5 &amp; CSS3</span>
-            <span class="tech-pill font-medium skill-item" data-skill="bash">Bash Scripting</span>
-          </div>
-        </div>
-
-        <!-- Cluster 2: Full-Stack & Backend -->
-        <div class="portfolio-card p-6 space-y-4">
-          <div class="flex items-center gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
-            <span class="text-base">⚡</span>
-            <h3 class="font-heading font-bold text-sm" style="color: var(--text-primary);">Full-Stack &amp; Backend</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill font-medium text-indigo-400 skill-item" data-skill="django 5">Django 5</span>
-            <span class="tech-pill font-medium text-indigo-400 skill-item" data-skill="fastapi">FastAPI</span>
-            <span class="tech-pill font-medium text-indigo-400 skill-item" data-skill="next.js">Next.js</span>
-            <span class="tech-pill font-medium skill-item" data-skill="react">React</span>
-            <span class="tech-pill font-medium skill-item" data-skill="restful apis">RESTful APIs</span>
-            <span class="tech-pill font-medium skill-item" data-skill="tailwind css">Tailwind CSS</span>
-            <span class="tech-pill font-medium skill-item" data-skill="bootstrap 5">Bootstrap 5</span>
-          </div>
-        </div>
-
-        <!-- Cluster 3: Databases & DevOps -->
-        <div class="portfolio-card p-6 space-y-4">
-          <div class="flex items-center gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
-            <span class="text-base">🗄️</span>
-            <h3 class="font-heading font-bold text-sm" style="color: var(--text-primary);">Databases &amp; Cloud</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill font-medium text-indigo-400 skill-item" data-skill="postgresql">PostgreSQL</span>
-            <span class="tech-pill font-medium skill-item" data-skill="sqlite">SQLite</span>
-            <span class="tech-pill font-medium skill-item" data-skill="mysql">MySQL</span>
-            <span class="tech-pill font-medium skill-item" data-skill="supabase">Supabase</span>
-            <span class="tech-pill font-medium skill-item" data-skill="docker">Docker</span>
-            <span class="tech-pill font-medium skill-item" data-skill="git github">Git &amp; GitHub</span>
-            <span class="tech-pill font-medium skill-item" data-skill="linux ubuntu">Linux / Ubuntu</span>
-            <span class="tech-pill font-medium skill-item" data-skill="vercel">Vercel</span>
-          </div>
-        </div>
-
-        <!-- Cluster 4: Embedded Systems & Edge AI -->
-        <div class="portfolio-card p-6 space-y-4">
-          <div class="flex items-center gap-2 border-b pb-3" style="border-color: var(--border-subtle);">
-            <span class="text-base">🔌</span>
-            <h3 class="font-heading font-bold text-sm" style="color: var(--text-primary);">Embedded &amp; Edge AI</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="tech-pill font-medium text-indigo-400 skill-item" data-skill="esp32 esp32-s3">ESP32 / ESP32-S3</span>
-            <span class="tech-pill font-medium skill-item" data-skill="arduino">Arduino IDE</span>
-            <span class="tech-pill font-medium skill-item" data-skill="tinyml">TinyML</span>
-            <span class="tech-pill font-medium skill-item" data-skill="freertos">FreeRTOS</span>
-            <span class="tech-pill font-medium skill-item" data-skill="i2s spi i2c">I2S / SPI / I2C</span>
-            <span class="tech-pill font-medium skill-item" data-skill="sensors">INMP441 MEMS</span>
-            <span class="tech-pill font-medium skill-item" data-skill="sim800l gsm">SIM800L GSM</span>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =========================================================================
-       5. ABOUT ME SECTION (GENUINE, HUMAN BIO)
-       ========================================================================= -->
-  <section id="about-me" class="py-16 sm:py-20 border-t" style="border-color: var(--border-subtle);">
-    <div class="fluid-container">
-      
-      <div class="portfolio-card p-8 sm:p-12 lg:p-16 space-y-8">
-        
-        <div class="max-w-3xl space-y-4">
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">Background</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold font-heading" style="color: var(--text-primary);">About Me</h2>
-          
-          <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
-            I am an undergraduate student currently in my 3rd year pursuing a B.Sc. in Computer Science and Engineering at Bangladesh Army International University of Science and Technology (BAIUST), Cumilla.
-          </p>
-
-          <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
-            My fascination with software development centers on solving real practical problems. Over the last three years, I've built full-stack web platforms using Python/Django and modern JavaScript, containerized backend microservices with FastAPI, and developed embedded edge-computing hardware with ESP32-S3 microcontrollers.
-          </p>
-
-          <p class="text-base leading-relaxed" style="color: var(--text-secondary);">
-            I enjoy clean code, understanding low-level hardware constraints, and working with teams that care about product craft. When I'm not writing code, you'll find me reading about systems architecture, contributing to student programming activities, or tinkering with electronics.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t" style="border-color: var(--border-subtle);">
-          <div>
-            <span class="text-xs font-mono text-indigo-400 font-bold block">UNIVERSITY</span>
-            <span class="font-heading font-bold text-sm block mt-1" style="color: var(--text-primary);">BAIUST, Cumilla</span>
-            <span class="text-xs" style="color: var(--text-secondary);">B.Sc. in CSE (2022 – Present)</span>
-          </div>
-
-          <div>
-            <span class="text-xs font-mono text-indigo-400 font-bold block">SPECIALIZATION</span>
-            <span class="font-heading font-bold text-sm block mt-1" style="color: var(--text-primary);">Full-Stack &amp; Embedded</span>
-            <span class="text-xs" style="color: var(--text-secondary);">Python, Django, Next.js, ESP32</span>
-          </div>
-
-          <div>
-            <span class="text-xs font-mono text-indigo-400 font-bold block">AVAILABILITY</span>
-            <span class="font-heading font-bold text-sm block mt-1 text-emerald-400">Open for Opportunities</span>
-            <span class="text-xs" style="color: var(--text-secondary);">Internships, Contracts &amp; Roles</span>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- =========================================================================
-       6. EXPERIENCE & CERTIFICATES TIMELINE
-       ========================================================================= -->
-  <section id="experience" class="py-16 sm:py-20 border-t" style="border-color: var(--border-subtle);">
-    <div class="fluid-container space-y-10">
-      
-      <div>
-        <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">Milestones</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold font-heading mt-1" style="color: var(--text-primary);">Experience &amp; Education</h2>
-        <p class="text-sm mt-1" style="color: var(--text-secondary);">Academic timeline and practical engineering roles.</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
-        <!-- Experience -->
-        <div class="space-y-4">
-          <h3 class="font-mono font-bold text-xs uppercase tracking-wider text-indigo-400">Practical Experience</h3>
-          <div class="space-y-4">
-            {% for e in experiences %}
-            <div class="portfolio-card p-6 space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-heading font-bold text-base" style="color: var(--text-primary);">{{ e.role }}</h4>
-                <span class="font-mono text-xs text-indigo-400 font-semibold">{{ e.period_str }}</span>
-              </div>
-              <p class="text-xs font-mono font-medium" style="color: var(--text-secondary);">{{ e.company }} • {{ e.location }}</p>
-              <p class="text-xs leading-relaxed pt-1" style="color: var(--text-secondary);">{{ e.description }}</p>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-
-        <!-- Certifications -->
-        <div class="space-y-4">
-          <h3 class="font-mono font-bold text-xs uppercase tracking-wider text-indigo-400">Verified Certifications</h3>
-          <div class="space-y-4">
-            {% for c in certificates %}
-            <div class="portfolio-card p-6 space-y-2">
-              <div class="flex items-center justify-between">
-                <h4 class="font-heading font-bold text-base" style="color: var(--text-primary);">{{ c.name }}</h4>
-                <span class="font-mono text-xs text-indigo-400 font-semibold">{{ c.issue_date|date:"Y" }}</span>
-              </div>
-              <p class="text-xs font-mono" style="color: var(--text-secondary);">Issuer: {{ c.issuer }}</p>
-              {% if c.credential_url %}
-              <div class="pt-2">
-                <a href="{{ c.credential_url }}" target="_blank" rel="noopener" class="text-xs font-mono font-semibold text-indigo-400 hover:underline">
-                  Verify Credential ↗
-                </a>
-              </div>
+              </article>
               {% endif %}
+            {% endfor %}
+          </div>
+
+          <!-- Dennis Snellenberg Signature Interactive Index (Additional Verified Builds) -->
+          <div class="space-y-4 pt-6">
+            <div class="flex items-center justify-between font-mono-tech text-xs uppercase tracking-widest pb-2" style="color: var(--ink-3); border-bottom: 1px solid var(--border-strong);">
+              <span>Additional Shipped Systems &amp; APIs</span>
+              <span>Hover to Preview · Click for Architecture</span>
+            </div>
+
+            <div id="archiveIndexList">
+              {% for p in projects %}
+                {% if not p.featured %}
+                <div
+                  class="project-filterable project-index-row open-case-study"
+                  role="button"
+                  tabindex="0"
+                  data-index="{{ forloop.counter0 }}"
+                  data-category="{{ p.category }}"
+                  data-search="{{ p.title|lower }} {{ p.tech_stack_csv|lower }} {{ p.summary|lower }}"
+                  data-preview="{{ p.cover_display_url }}"
+                >
+                  <span class="font-mono-tech text-xs" style="color: var(--ink-3);">0{{ forloop.counter }}</span>
+                  <div>
+                    <h3 class="font-display text-lg sm:text-xl font-bold" style="color: var(--ink);">{{ p.title }}</h3>
+                    <p class="text-xs sm:text-sm mt-0.5" style="color: var(--ink-2);">{{ p.summary }}</p>
+                  </div>
+                  <div class="idx-stack flex flex-wrap gap-1.5">
+                    {% for tag in p.tech_tags|slice:":4" %}
+                    <span class="spec-tag">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
+                  <div class="idx-actions flex items-center gap-3 font-mono-tech text-xs">
+                    {% if p.live_url %}
+                    <a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer" class="live-link-stop font-semibold hover:underline" style="color: var(--accent);">Live ↗</a>
+                    {% endif %}
+                    {% if p.repo_url %}
+                    <a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer" class="live-link-stop hover:underline" style="color: var(--ink-2);">Code ↗</a>
+                    {% endif %}
+                  </div>
+                </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+
+          <p id="noProjectsMsg" class="hidden font-mono-tech text-sm py-8 text-center" style="color: var(--ink-3);">
+            No matching projects for that filter. Clear search or switch category.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           4. 3D EXPLODED-VIEW HARDWARE & EDGE-AI LAB (SYNCED WITH THREE.JS CORE)
+           ========================================================================= -->
+      <section id="hardware" class="py-20 sm:py-28" style="border-top: 1px solid var(--border);">
+        <div class="stage-shell">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="kicker"><span>Embedded Systems &amp; TinyML Research · CSE 301 / 326</span></div>
+              <h2 class="font-display section-title" style="color: var(--ink);">
+                Interactive 5-Layer Hardware Exploded View.
+              </h2>
+              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-2);">
+                Alongside full-stack web engineering, I lead Team BlackBerry at BAIUST designing two dual-core <strong style="color: var(--ink);">ESP32-S3</strong> hardware prototypes. Select any hardware stratum below to inspect its layer on the live 3D monolith.
+              </p>
+
+              <!-- Interactive Layer Selector Driving Three.js Core -->
+              <div class="space-y-2.5" id="hardwareLayerControls">
+                <button type="button" class="hw-layer-btn is-active" data-layer="4">
+                  <div class="flex items-center justify-between font-mono-tech text-xs">
+                    <span style="color: var(--accent);">LAYER 05 · OPTICAL &amp; RF FRONT-END</span>
+                    <span style="color: var(--ink-3);">AS3935 · BH1750 · 395nm UV</span>
+                  </div>
+                  <p class="text-xs mt-1.5" style="color: var(--ink-2);">Lightning 500 kHz electromagnetic sensing (1–40 km) paired with optical sky darkening &amp; mosquito phototropic UV lure.</p>
+                </button>
+
+                <button type="button" class="hw-layer-btn" data-layer="3">
+                  <div class="flex items-center justify-between font-mono-tech text-xs">
+                    <span style="color: var(--warm);">LAYER 04 · TELEMETRY &amp; ACOUSTIC CAPTURE</span>
+                    <span style="color: var(--ink-3);">INMP441 I2S · SIM800L GSM</span>
+                  </div>
+                  <p class="text-xs mt-1.5" style="color: var(--ink-2);">16 kHz DMA wingbeat audio capture via INMP441 MEMS mic and offline rural SMS storm alerts over GSM.</p>
+                </button>
+
+                <button type="button" class="hw-layer-btn" data-layer="2">
+                  <div class="flex items-center justify-between font-mono-tech text-xs">
+                    <span style="color: var(--accent);">LAYER 03 · ESP32-S3 SILICON &amp; TINYML CORE</span>
+                    <span style="color: var(--ink-3);">512-PT FFT · esp-dl</span>
+                  </div>
+                  <p class="text-xs mt-1.5" style="color: var(--ink-2);">Dual-core Xtensa LX7 executing Hann-windowed Radix-2 FFT (350–620 Hz band + H2/H1 ratio) and 4-class weather risk fusion.</p>
+                </button>
+
+                <button type="button" class="hw-layer-btn" data-layer="1">
+                  <div class="flex items-center justify-between font-mono-tech text-xs">
+                    <span style="color: var(--warm);">LAYER 02 · MULTILAYER PCB &amp; DUAL POWER RAILS</span>
+                    <span style="color: var(--ink-3);">KiCad 10 · Dual LM2596S</span>
+                  </div>
+                  <p class="text-xs mt-1.5" style="color: var(--ink-2);">Isolated 5.00V logic rail and dedicated 4.10V high-current GSM burst rail designed in KiCad schematics.</p>
+                </button>
+
+                <button type="button" class="hw-layer-btn" data-layer="0">
+                  <div class="flex items-center justify-between font-mono-tech text-xs">
+                    <span style="color: var(--accent);">LAYER 01 · ACTUATION &amp; FIELD OUTPUT</span>
+                    <span style="color: var(--ink-3);">MAX98357A · Opto-Relay</span>
+                  </div>
+                  <p class="text-xs mt-1.5" style="color: var(--ink-2);">3W Bangla voice warning siren for storm alerts and selective MOSFET fan actuation only on verified vector hits.</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Spacer + Honest Research Transparency Box -->
+            <div class="lg:col-span-6 flex flex-col justify-end lg:min-h-[540px]">
+              <div class="panel p-6 space-y-4 mt-auto">
+                <div class="flex items-center justify-between font-mono-tech text-xs">
+                  <span style="color: var(--warm);">TRANSPARENT RESEARCH STATUS</span>
+                  <button id="toggleExplodeBtn" type="button" class="btn-ghost !min-h-[36px] !px-3 !py-1 font-mono-tech text-[11px]">
+                    Toggle Exploded View
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div class="p-3.5 rounded-md" style="background-color: var(--surface-2); border: 1px solid var(--border);">
+                    <div class="font-mono-tech font-semibold mb-1" style="color: var(--ink);">StormNet-Nano (CSE 301)</div>
+                    <p style="color: var(--ink-2);">Supervisor: Arifur Rahaman. Implemented: sensor bus mapping, Wokwi/firmware pipeline, KiCad schematic drafts. Ongoing: field calibration &amp; enclosure assembly.</p>
+                  </div>
+                  <div class="p-3.5 rounded-md" style="background-color: var(--surface-2); border: 1px solid var(--border);">
+                    <div class="font-mono-tech font-semibold mb-1" style="color: var(--ink);">WingBeat-TinyNet (CSE 326)</div>
+                    <p style="color: var(--ink-2);">Supervisor: Md. Fahim Kabir Chowdhury. Implemented: 512-pt FFT band isolation logic &amp; HumBugDB exploration. Ongoing: live acoustic threshold validation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           5. TECHNICAL CAPABILITIES (HONEST, EVIDENCE-LINKED — ZERO % BARS)
+           ========================================================================= -->
+      <section id="skills" class="py-20 sm:py-28" style="border-top: 1px solid var(--border);">
+        <div class="stage-shell space-y-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="kicker"><span>Technical Capabilities</span></div>
+              <h2 class="font-display section-title" style="color: var(--ink);">
+                Tools verified through shipped code.
+              </h2>
+              <p class="text-sm sm:text-base" style="color: var(--ink-2);">
+                No arbitrary percentage bars—every technology is labeled honestly as <strong style="color: var(--ink);">Proficient</strong>, <strong style="color: var(--ink);">Used in projects</strong>, or <strong style="color: var(--ink);">Learning</strong>.
+              </p>
+            </div>
+
+            <div class="w-full md:w-72">
+              <input id="skillSearchInput" type="search" placeholder="Filter capabilities (e.g. Next.js, FFT)..." aria-label="Filter skills" class="field-input !min-h-[44px] font-mono-tech text-xs" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {% for group in skill_groups %}
+            <div class="panel p-6 space-y-4 skill-group-card">
+              <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--border);">
+                <h3 class="font-display font-bold text-lg" style="color: var(--ink);">{{ group.name }}</h3>
+                <span class="font-mono-tech text-xs" style="color: var(--ink-3);">{{ group.skills.count }}</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                {% for s in group.skills.all %}
+                <span
+                  class="skill-chip spec-tag"
+                  data-skill="{{ s.name|lower }} {{ s.level_label|lower }}"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full inline-block"
+                    style="background-color: {% if s.level_label == 'Proficient' %}var(--accent){% elif s.level_label == 'Learning' %}var(--warm){% else %}var(--ink-2){% endif %};"
+                  ></span>
+                  <span style="color: var(--ink); font-weight: 500;">{{ s.name }}</span>
+                  <span style="color: var(--ink-3); font-size: 0.66rem;">{{ s.level_label }}</span>
+                </span>
+                {% endfor %}
+              </div>
             </div>
             {% endfor %}
           </div>
         </div>
+      </section>
 
-      </div>
+      <!-- =========================================================================
+           6. EXPERIENCE, EDUCATION & LINKEDIN-VERIFIED CREDENTIALS
+           ========================================================================= -->
+      <section id="credentials" class="py-20 sm:py-28" style="border-top: 1px solid var(--border);">
+        <div class="stage-shell space-y-12">
+          <div class="space-y-3 max-w-2xl">
+            <div class="kicker"><span>Background &amp; Proof</span></div>
+            <h2 class="font-display section-title" style="color: var(--ink);">
+              Experience, education &amp; verified credentials.
+            </h2>
+          </div>
 
-    </div>
-  </section>
-
-
-  <!-- =========================================================================
-       7. CONTACT SECTION (DIRECT & FRIENDLY)
-       ========================================================================= -->
-  <section id="contact" class="py-16 sm:py-20 border-t" style="border-color: var(--border-subtle);">
-    <div class="fluid-container">
-      
-      <div class="portfolio-card p-8 sm:p-12 lg:p-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          <div class="lg:col-span-5 space-y-4">
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">Let's Connect</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold font-heading" style="color: var(--text-primary);">Get in touch.</h2>
-            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
-              Whether you have an internship opportunity, contract work, or just want to discuss software and hardware projects, my inbox is always open.
-            </p>
-
-            <div class="space-y-2 pt-2 font-mono text-xs">
-              <div>
-                <span style="color: var(--text-tertiary);">Email:</span>
-                <a href="mailto:{{ settings.primary_email }}" class="text-indigo-400 font-bold hover:underline ml-2">{{ settings.primary_email }}</a>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left: Experience & Academic Timeline -->
+            <div class="lg:col-span-7 space-y-4">
+              <h3 class="font-mono-tech text-xs uppercase tracking-widest pb-2" style="color: var(--ink-3); border-bottom: 1px solid var(--border);">
+                Timeline &amp; Academic Standing
+              </h3>
+              {% for exp in experiences %}
+              <div class="panel p-5 sm:p-6 space-y-2.5">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="font-display font-bold text-lg" style="color: var(--ink);">{{ exp.role_title }}</h4>
+                  <span class="font-mono-tech text-xs" style="color: var(--accent);">{{ exp.period }}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 font-mono-tech text-xs" style="color: var(--ink-3);">
+                  <span>{{ exp.organization }}</span>
+                  {% if exp.badge_metric %}
+                  <span>·</span>
+                  <span class="spec-tag">{{ exp.badge_metric }}</span>
+                  {% endif %}
+                </div>
+                <p class="text-sm leading-relaxed pt-1" style="color: var(--ink-2);">{{ exp.description }}</p>
               </div>
-              <div>
-                <span style="color: var(--text-tertiary);">Location:</span>
-                <span style="color: var(--text-primary);" class="ml-2">Cumilla / Dhaka, Bangladesh</span>
+              {% endfor %}
+            </div>
+
+            <!-- Right: Verified LinkedIn Certifications & Transparent Learning Tracks -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="flex items-center justify-between pb-2" style="border-bottom: 1px solid var(--border);">
+                <h3 class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--ink-3);">
+                  Certificates &amp; Active Courses
+                </h3>
+                {% if settings.linkedin_url %}
+                <a href="{{ settings.linkedin_url }}details/certifications/" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs hover:underline" style="color: var(--accent);">
+                  LinkedIn Verify ↗
+                </a>
+                {% endif %}
+              </div>
+
+              {% for cert in certificates %}
+              <div class="panel p-5 space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                  <h4 class="font-display font-bold text-base leading-snug" style="color: var(--ink);">{{ cert.title }}</h4>
+                  <span class="spec-tag shrink-0" style="color: {% if 'In Progress' in cert.issue_date %}var(--warm){% else %}var(--accent){% endif %};">
+                    {{ cert.issue_date }}
+                  </span>
+                </div>
+                <div class="font-mono-tech text-xs" style="color: var(--ink-2);">{{ cert.issuer }}</div>
+                {% if cert.credential_id %}
+                <div class="font-mono-tech text-[11px]" style="color: var(--ink-3);">ID / Track: {{ cert.credential_id }}</div>
+                {% endif %}
+                {% if cert.credential_url %}
+                <div class="pt-1">
+                  <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold hover:underline" style="color: var(--ink);">
+                    <span>{% if 'In Progress' in cert.issue_date %}Inspect Course Syllabus{% else %}Verify Credential on LinkedIn{% endif %}</span>
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path></svg>
+                  </a>
+                </div>
+                {% endif %}
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           7. ABOUT & APPLIED EXPLORATION (HUMAN, FIRST-PERSON)
+           ========================================================================= -->
+      <section id="about" class="py-20 sm:py-28" style="border-top: 1px solid var(--border);">
+        <div class="stage-shell">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 panel p-7 sm:p-10 space-y-5">
+              <div class="kicker"><span>About Me</span></div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold" style="color: var(--ink);">
+                {{ about.headline }}
+              </h2>
+              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-2);">
+                {{ about.bio_paragraph_1 }}
+              </p>
+              {% if about.bio_paragraph_2 %}
+              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-2);">
+                {{ about.bio_paragraph_2 }}
+              </p>
+              {% endif %}
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 font-mono-tech text-xs" style="border-top: 1px solid var(--border);">
+                <div>
+                  <span class="block uppercase" style="color: var(--ink-3);">Education</span>
+                  <span class="block mt-1 font-medium" style="color: var(--ink);">{{ about.education }}</span>
+                </div>
+                <div>
+                  <span class="block uppercase" style="color: var(--ink-3);">Base &amp; Timezone</span>
+                  <span class="block mt-1 font-medium" style="color: var(--ink);">{{ about.location }}</span>
+                </div>
+              </div>
+            </div>
+
+            {% if settings.show_exploring_section %}
+            <div class="lg:col-span-5 panel p-7 sm:p-10 space-y-4">
+              <div class="kicker"><span>Currently Exploring</span></div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink);">
+                {{ settings.exploring_title }}
+              </h3>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-2);">
+                {{ settings.exploring_text }}
+              </p>
+              <div class="pt-3 font-mono-tech text-xs space-y-1.5" style="border-top: 1px solid var(--border); color: var(--ink-3);">
+                <div>· Target Hardware: GTX 1060 6 GB VRAM / 16 GB RAM &amp; ESP32-S3 N16R8</div>
+                <div>· Work Schedule: Available Evening / Night UTC+6 for Remote Teams</div>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           8. CONTACT, DIRECT HIRE & COMPLETE SOCIAL NETWORK HUB
+           ========================================================================= -->
+      <section id="contact" class="py-20 sm:py-28" style="border-top: 1px solid var(--border);">
+        <div class="stage-shell">
+          <div class="panel p-7 sm:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              <!-- Left Direct Contact & Full Social Directory -->
+              <div class="lg:col-span-5 space-y-6">
+                <div class="kicker"><span>Direct Inquiry &amp; Hire</span></div>
+                <h2 class="font-display section-title" style="color: var(--ink);">
+                  Let's build something dependable.
+                </h2>
+                <p class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-2);">
+                  Reach out for part-time remote software engineering roles, AI/ML internships, Next.js/Django freelance builds, or short-form 2D/3D video production workflows.
+                </p>
+
+                <!-- Fast Direct Actions -->
+                <div class="space-y-3 pt-2">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="mailto:{{ settings.primary_email }}" class="btn-accent">
+                      <span>Email Directly</span>
+                    </a>
+                    <button id="copyEmailBtn" type="button" class="btn-ghost font-mono-tech text-xs" data-email="{{ settings.primary_email }}">
+                      <span id="copyEmailLabel">Copy {{ settings.primary_email }}</span>
+                    </button>
+                  </div>
+
+                  {% if settings.whatsapp_number %}
+                  <div>
+                    <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="btn-ghost font-mono-tech text-xs">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                      <span>WhatsApp: +880 1615-869724</span>
+                    </a>
+                  </div>
+                  {% endif %}
+                </div>
+
+                <!-- Complete Social Network Grid -->
+                <div class="pt-4 space-y-2.5" style="border-top: 1px solid var(--border);">
+                  <span class="block font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">All Verified Profiles</span>
+                  <div class="flex flex-wrap gap-2">
+                    {% if settings.github_url %}<a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">GitHub ↗</a>{% endif %}
+                    {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">LinkedIn ↗</a>{% endif %}
+                    {% if settings.twitter_url %}<a href="{{ settings.twitter_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">X / Twitter ↗</a>{% endif %}
+                    {% if settings.facebook_url %}<a href="{{ settings.facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">Facebook ↗</a>{% endif %}
+                    {% if settings.instagram_url %}<a href="{{ settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">Instagram ↗</a>{% endif %}
+                    {% if settings.youtube_url %}<a href="{{ settings.youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">YouTube ↗</a>{% endif %}
+                    {% if settings.leetcode_url %}<a href="{{ settings.leetcode_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">LeetCode ↗</a>{% endif %}
+                    {% if settings.kaggle_url %}<a href="{{ settings.kaggle_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">Kaggle ↗</a>{% endif %}
+                    {% if settings.upwork_url %}<a href="{{ settings.upwork_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">Upwork ↗</a>{% endif %}
+                    {% if settings.fiverr_url %}<a href="{{ settings.fiverr_url }}" target="_blank" rel="noopener noreferrer" class="social-tile">Fiverr ↗</a>{% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Accessible AJAX Contact Form -->
+              <div class="lg:col-span-7">
+                <form id="contactForm" class="space-y-4" novalidate>
+                  {% csrf_token %}
+                  <!-- Honeypot field matched with core/views.py -->
+                  <div class="hidden" aria-hidden="true">
+                    <label for="company_hp">Company</label>
+                    <input id="company_hp" type="text" name="company_hp" tabindex="-1" autocomplete="off" />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="contactName" class="block font-mono-tech text-xs mb-1.5" style="color: var(--ink-2);">Your Name *</label>
+                      <input id="contactName" name="name" type="text" required autocomplete="name" class="field-input" placeholder="e.g. Sarah Ahmed" />
+                    </div>
+                    <div>
+                      <label for="contactEmail" class="block font-mono-tech text-xs mb-1.5" style="color: var(--ink-2);">Your Email *</label>
+                      <input id="contactEmail" name="email" type="email" required autocomplete="email" class="field-input" placeholder="you@company.com" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="contactMessage" class="block font-mono-tech text-xs mb-1.5" style="color: var(--ink-2);">Project Scope or Role Details *</label>
+                    <textarea id="contactMessage" name="message" rows="5" required class="field-input" placeholder="Share role details, timeline, or project goals..."></textarea>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button id="contactSubmitBtn" type="submit" class="btn-accent magnetic-btn">
+                      <span>Send Message</span>
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                    <div id="contactStatus" role="status" aria-live="polite" class="hidden font-mono-tech text-xs px-3.5 py-2.5 rounded-md"></div>
+                  </div>
+                </form>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+    </main>
 
-          <div class="lg:col-span-7">
-            <form id="contactForm" class="space-y-4">
-              {% csrf_token %}
-              <input type="text" name="hp_field" class="hidden" tabindex="-1" autocomplete="off" />
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-mono mb-1.5" style="color: var(--text-tertiary);">Name *</label>
-                  <input type="text" name="name" required class="w-full px-4 py-2.5 rounded-xl border outline-none text-xs font-mono focus:border-indigo-500" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" />
-                </div>
-                <div>
-                  <label class="block text-xs font-mono mb-1.5" style="color: var(--text-tertiary);">Email *</label>
-                  <input type="email" name="email" required class="w-full px-4 py-2.5 rounded-xl border outline-none text-xs font-mono focus:border-indigo-500" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-mono mb-1.5" style="color: var(--text-tertiary);">Subject</label>
-                <input type="text" name="subject" class="w-full px-4 py-2.5 rounded-xl border outline-none text-xs font-mono focus:border-indigo-500" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-mono mb-1.5" style="color: var(--text-tertiary);">Message *</label>
-                <textarea name="message" rows="4" required class="w-full px-4 py-2.5 rounded-xl border outline-none text-xs font-mono focus:border-indigo-500" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
-              </div>
-
-              <div class="flex items-center justify-between pt-2">
-                <button id="submitBtn" type="submit" class="btn-primary">
-                  <span>Send Message</span>
-                  <span>→</span>
-                </button>
-                <span id="formStatusMsg" class="hidden font-mono text-xs"></span>
-              </div>
-            </form>
-          </div>
-
+    <!-- =========================================================================
+         9. MINIMAL ARCHITECTURAL FOOTER (PRESERVES /privacy/ & /terms/)
+         ========================================================================= -->
+    <footer class="py-10" style="border-top: 1px solid var(--border); background-color: var(--surface);">
+      <div class="stage-shell flex flex-col md:flex-row items-center justify-between gap-4 font-mono-tech text-xs" style="color: var(--ink-3);">
+        <div>&copy; 2026 {{ settings.full_name }} · Engineered with Django 5, Three.js &amp; GSAP.</div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#top" class="hover:underline" style="color: var(--ink-2);">Top ↑</a>
+          <a href="/cv/" class="hover:underline" style="color: var(--ink-2);">ATS Resume</a>
+          <a href="/privacy/" class="hover:underline" style="color: var(--ink-2);">Privacy Policy</a>
+          <a href="/terms/" class="hover:underline" style="color: var(--ink-2);">Terms of Service</a>
         </div>
       </div>
-
-    </div>
-  </section>
-
+    </footer>
+  </div>
 
   <!-- =========================================================================
-       8. FOOTER
+       SLIDE-OVER CASE STUDY ARCHITECTURE DRAWER
        ========================================================================= -->
-  <footer class="border-t py-12" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
-    <div class="fluid-container flex flex-col md:flex-row items-center justify-between gap-6 font-mono text-xs" style="color: var(--text-tertiary);">
-      <div>
-        <span>&copy; 2026 {{ settings.full_name }}. Built with Django &amp; Tailwind CSS.</span>
+  <div id="caseStudyDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-panel space-y-6">
+      <div class="flex items-start justify-between gap-4 pb-4" style="border-bottom: 1px solid var(--border);">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 font-mono-tech text-xs">
+            <span id="drawerCat" class="spec-tag">Category</span>
+            <span id="drawerStatus" style="color: var(--warm);">Status</span>
+          </div>
+          <h3 id="drawerTitle" class="font-display text-2xl sm:text-3xl font-bold" style="color: var(--ink);">Project Title</h3>
+        </div>
+        <button id="closeDrawerBtn" type="button" aria-label="Close case study" class="btn-ghost !min-h-[44px] !w-[44px] !p-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12"></path></svg>
+        </button>
       </div>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="#about" class="hover:text-indigo-400">Back to Top ↑</a>
-        <span>•</span>
-        <a href="/cv/" class="hover:text-indigo-400">Curriculum Vitae</a>
-        <span>•</span>
-        <a href="/privacy/" class="hover:text-indigo-400">Privacy Policy</a>
-        <span>•</span>
-        <a href="/terms/" class="hover:text-indigo-400">Terms of Service</a>
-        <span>•</span>
-        <a href="{{ settings.github_url }}" target="_blank" rel="noopener" class="hover:text-indigo-400">GitHub ↗</a>
+
+      <div id="drawerImgWrap" class="project-media-wrap hidden">
+        <img id="drawerImg" src="" alt="" />
+      </div>
+
+      <p id="drawerSummary" class="text-base font-medium leading-relaxed" style="color: var(--ink);"></p>
+
+      <div class="space-y-2 pt-3" style="border-top: 1px solid var(--border);">
+        <h4 class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--ink-3);">Engineering Story &amp; Architectural Decisions</h4>
+        <div id="drawerDesc" class="text-sm leading-relaxed whitespace-pre-line" style="color: var(--ink-2);"></div>
+      </div>
+
+      <div class="space-y-2.5 pt-3" style="border-top: 1px solid var(--border);">
+        <h4 class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--ink-3);">Technology Stack</h4>
+        <div id="drawerStack" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-5" style="border-top: 1px solid var(--border);">
+        <button id="drawerUpvoteBtn" type="button" class="btn-ghost font-mono-tech text-xs">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" style="color: var(--warm);"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>Star Project (<span id="drawerUpvoteCount">0</span>)</span>
+        </button>
+        <div class="flex items-center gap-3">
+          <a id="drawerRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost font-mono-tech text-xs hidden">GitHub Source ↗</a>
+          <a id="drawerLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-accent font-mono-tech text-xs hidden">Open Live Demo ↗</a>
+        </div>
       </div>
     </div>
-  </footer>
-
+  </div>
 
   <!-- =========================================================================
-       CLIENT-SIDE JAVASCRIPT
+       SCRIPTS: GSAP CORE + LENIS SMOOTH SCROLL + THREE.JS 3D STAGE + UI LOGIC
        ========================================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script type="module" src="{% static 'js/cosmos_3d_stage.js' %}?v=20261209b"></script>
+
   <script>
-    // 1. Live Cumilla Clock
-    function updateClock() {
-      const now = new Date();
-      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-      const cumilla = new Date(utc + (3600000 * 6));
-      const hh = String(cumilla.getHours()).padStart(2, '0');
-      const mm = String(cumilla.getMinutes()).padStart(2, '0');
-      const ss = String(cumilla.getSeconds()).padStart(2, '0');
-      const el = document.getElementById('cumillaClockNav');
-      if (el) el.textContent = `CUMILLA ${hh}:${mm}:${ss} UTC+6`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+    (function () {
+      const PROJECTS = [
+        {% for p in projects %}
+        {
+          id: {{ p.id }},
+          title: "{{ p.title|escapejs }}",
+          category: "{{ p.get_category_display|escapejs }}",
+          status: "{{ p.status|escapejs }}",
+          summary: "{{ p.summary|escapejs }}",
+          description: "{{ p.description|escapejs }}",
+          coverUrl: "{{ p.cover_display_url|escapejs }}",
+          techStack: [{% for t in p.tech_tags %}"{{ t|escapejs }}"{% if not forloop.last %},{% endif %}{% endfor %}],
+          repoUrl: "{{ p.repo_url|escapejs }}",
+          liveUrl: "{{ p.live_url|escapejs }}",
+          upvotes: {{ p.upvotes }}
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+      ];
 
-    // 2. Quick Copy Email
-    const copyBtn = document.getElementById('navCopyEmailBtn');
-    if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText("{{ settings.primary_email }}").then(() => {
-          const lbl = document.getElementById('navCopyLabel');
-          lbl.textContent = '✓ Copied!';
-          setTimeout(() => { lbl.textContent = 'Copy Email'; }, 2000);
+      // 1. Live Cumilla/Dhaka Clock (UTC+6)
+      function tickClock() {
+        const el = document.getElementById("dhakaClock");
+        if (!el) return;
+        const now = new Date();
+        const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+        const bd = new Date(utc + 6 * 3600000);
+        const hh = String(bd.getHours()).padStart(2, "0");
+        const mm = String(bd.getMinutes()).padStart(2, "0");
+        el.textContent = "DAC " + hh + ":" + mm + " UTC+6";
+      }
+      tickClock();
+      setInterval(tickClock, 15000);
+
+      // 2. Theme Toggle (WCAG Dark Obsidian <-> Studio Paper Light)
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const iconSun = document.getElementById("themeIconSun");
+      const iconMoon = document.getElementById("themeIconMoon");
+
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try { localStorage.setItem("sakib-theme", theme); } catch (e) {}
+        if (iconSun && iconMoon) {
+          iconSun.classList.toggle("hidden", theme !== "light");
+          iconMoon.classList.toggle("hidden", theme === "light");
+        }
+        window.dispatchEvent(new CustomEvent("sakib:theme-change", { detail: theme }));
+      }
+      setTheme(document.documentElement.getAttribute("data-theme") || "dark");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          const cur = document.documentElement.getAttribute("data-theme") || "dark";
+          setTheme(cur === "dark" ? "light" : "dark");
         });
+      }
+
+      // 3. Mobile Full-Screen Drawer
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const openSvg = document.getElementById("menuIconOpen");
+      const closeSvg = document.getElementById("menuIconClose");
+      let menuOpen = false;
+
+      function toggleMobileMenu(force) {
+        menuOpen = typeof force === "boolean" ? force : !menuOpen;
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.toggle("is-open", menuOpen);
+        mobileDrawer.setAttribute("aria-hidden", String(!menuOpen));
+        if (mobileBtn) mobileBtn.setAttribute("aria-expanded", String(menuOpen));
+        if (openSvg && closeSvg) {
+          openSvg.classList.toggle("hidden", menuOpen);
+          closeSvg.classList.toggle("hidden", !menuOpen);
+        }
+        document.body.style.overflow = menuOpen ? "hidden" : "";
+      }
+      if (mobileBtn) mobileBtn.addEventListener("click", () => toggleMobileMenu());
+      document.querySelectorAll(".mobile-nav-link").forEach((a) => {
+        a.addEventListener("click", () => toggleMobileMenu(false));
       });
-    }
 
-    // 3. Project Search & Filter
-    const searchInput = document.getElementById('projectSearch');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    let activeCat = 'ALL';
+      // 4. Lenis Smooth Scroll (Respects prefers-reduced-motion)
+      window.addEventListener("load", function () {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced && typeof window.Lenis === "function") {
+          const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
 
-    function filterProjects() {
-      const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
-      document.querySelectorAll('.project-item').forEach(card => {
-        const cat = card.getAttribute('data-category');
-        const title = card.getAttribute('data-title') || '';
-        const stack = card.getAttribute('data-stack') || '';
-
-        const matchCat = (activeCat === 'ALL' || cat === activeCat);
-        const matchQ = (!query || title.includes(query) || stack.includes(query));
-
-        if (matchCat && matchQ) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
+        // Restrained Magnetic Button Effect (Desktop pointers only)
+        if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+          document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+            btn.addEventListener("mousemove", (e) => {
+              const r = btn.getBoundingClientRect();
+              const dx = (e.clientX - r.left - r.width / 2) * 0.14;
+              const dy = (e.clientY - r.top - r.height / 2) * 0.18;
+              btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            });
+            btn.addEventListener("mouseleave", () => {
+              btn.style.transform = "";
+            });
+          });
         }
       });
-    }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.getAttribute('data-cat');
-        filterBtns.forEach(b => {
-          b.classList.remove('filter-btn-active');
-          b.classList.add('filter-btn-inactive');
+      // 5. Project Filtering (Category + Keyword Search)
+      const filterTabs = document.querySelectorAll(".filter-tab");
+      const projSearch = document.getElementById("projectSearchInput");
+      const projCards = document.querySelectorAll(".project-filterable");
+      const noProjMsg = document.getElementById("noProjectsMsg");
+      let activeCat = "ALL";
+
+      function applyProjectFilter() {
+        const q = (projSearch ? projSearch.value : "").toLowerCase().trim();
+        let visibleCount = 0;
+        projCards.forEach((el) => {
+          const cat = el.getAttribute("data-category");
+          const hay = el.getAttribute("data-search") || "";
+          const ok = (activeCat === "ALL" || cat === activeCat) && (!q || hay.includes(q));
+          el.style.display = ok ? "" : "none";
+          if (ok) visibleCount++;
         });
-        btn.classList.add('filter-btn-active');
-        btn.classList.remove('filter-btn-inactive');
-        filterProjects();
+        if (noProjMsg) noProjMsg.classList.toggle("hidden", visibleCount > 0);
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeCat = tab.getAttribute("data-filter");
+          filterTabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+          applyProjectFilter();
+        });
       });
-    });
+      if (projSearch) projSearch.addEventListener("input", applyProjectFilter);
 
-    if (searchInput) searchInput.addEventListener('input', filterProjects);
+      // 6. Dennis Snellenberg Floating Hover Preview for Index Rows
+      const floatBox = document.getElementById("hoverPreviewFloat");
+      const floatImg = document.getElementById("hoverPreviewImg");
+      if (floatBox && floatImg && window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".project-index-row").forEach((row) => {
+          const url = row.getAttribute("data-preview");
+          if (!url) return;
+          row.addEventListener("mouseenter", () => {
+            floatImg.src = url;
+            floatBox.classList.add("is-visible");
+          });
+          row.addEventListener("mousemove", (e) => {
+            floatBox.style.left = (e.clientX + 22) + "px";
+            floatBox.style.top = (e.clientY - 18) + "px";
+          });
+          row.addEventListener("mouseleave", () => {
+            floatBox.classList.remove("is-visible");
+          });
+        });
+      }
 
-    // 4. Skill Filter
-    const skillInput = document.getElementById('skillSearch');
-    if (skillInput) {
-      skillInput.addEventListener('input', (e) => {
-        const q = e.target.value.toLowerCase().trim();
-        document.querySelectorAll('.skill-item').forEach(item => {
-          const text = item.getAttribute('data-skill') || '';
-          if (!q || text.includes(q)) {
-            item.style.display = 'inline-flex';
-          } else {
-            item.style.display = 'none';
+      // 7. Hardware Exploded-View Layer Controls Driving 3D Stage
+      const hwBtns = document.querySelectorAll(".hw-layer-btn");
+      hwBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-layer"), 10);
+          hwBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          if (window.Sakib3DStage) {
+            window.Sakib3DStage.setExplode(1);
+            window.Sakib3DStage.focusLayer(idx);
           }
         });
       });
-    }
 
-    // 5. Contact Form
-    const contactForm = document.getElementById('contactForm');
-    const formStatus = document.getElementById('formStatusMsg');
-    const submitBtn = document.getElementById('submitBtn');
-
-    if (contactForm) {
-      contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending message...';
-        formStatus.classList.add('hidden');
-
-        fetch('/api/contact/', { method: 'POST', body: new FormData(contactForm) })
-        .then(async (res) => {
-          const data = await res.json();
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Message →';
-          formStatus.classList.remove('hidden');
-
-          if (res.ok && data.ok) {
-            formStatus.className = 'text-xs font-mono p-3 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
-            formStatus.textContent = data.message || 'Thank you! Your message has been received.';
-            contactForm.reset();
-          } else {
-            formStatus.className = 'text-xs font-mono p-3 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30';
-            formStatus.textContent = data.error || 'Failed to send message. Please check required fields.';
+      const toggleExplodeBtn = document.getElementById("toggleExplodeBtn");
+      let manualExploded = false;
+      if (toggleExplodeBtn) {
+        toggleExplodeBtn.addEventListener("click", () => {
+          manualExploded = !manualExploded;
+          if (window.Sakib3DStage) {
+            window.Sakib3DStage.setExplode(manualExploded ? 1 : 0);
+            if (!manualExploded) window.Sakib3DStage.resetFocus();
           }
+          toggleExplodeBtn.textContent = manualExploded ? "Reassemble Core" : "Toggle Exploded View";
+        });
+      }
+
+      // 8. Skills Live Filter
+      const skillInput = document.getElementById("skillSearchInput");
+      if (skillInput) {
+        skillInput.addEventListener("input", (e) => {
+          const q = e.target.value.toLowerCase().trim();
+          document.querySelectorAll(".skill-chip").forEach((chip) => {
+            const hay = chip.getAttribute("data-skill") || "";
+            chip.style.display = (!q || hay.includes(q)) ? "inline-flex" : "none";
+          });
+        });
+      }
+
+      // 9. Slide-Over Case Study Drawer
+      const drawer = document.getElementById("caseStudyDrawer");
+      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+      let currentProject = null;
+
+      function openDrawer(idx) {
+        const p = PROJECTS[idx];
+        if (!p || !drawer) return;
+        currentProject = p;
+        document.getElementById("drawerCat").textContent = p.category;
+        document.getElementById("drawerStatus").textContent = p.status;
+        document.getElementById("drawerTitle").textContent = p.title;
+        document.getElementById("drawerSummary").textContent = p.summary;
+        document.getElementById("drawerDesc").textContent = p.description;
+        document.getElementById("drawerUpvoteCount").textContent = p.upvotes;
+
+        const imgWrap = document.getElementById("drawerImgWrap");
+        const imgEl = document.getElementById("drawerImg");
+        if (p.coverUrl) {
+          imgEl.src = p.coverUrl;
+          imgEl.alt = p.title;
+          imgWrap.classList.remove("hidden");
+        } else {
+          imgWrap.classList.add("hidden");
+        }
+
+        const stackBox = document.getElementById("drawerStack");
+        stackBox.innerHTML = "";
+        p.techStack.forEach((tag) => {
+          const s = document.createElement("span");
+          s.className = "spec-tag";
+          s.textContent = tag;
+          stackBox.appendChild(s);
+        });
+
+        const repo = document.getElementById("drawerRepoLink");
+        const live = document.getElementById("drawerLiveLink");
+        if (p.repoUrl) { repo.href = p.repoUrl; repo.classList.remove("hidden"); } else { repo.classList.add("hidden"); }
+        if (p.liveUrl) { live.href = p.liveUrl; live.classList.remove("hidden"); } else { live.classList.add("hidden"); }
+
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".live-link-stop").forEach((a) => {
+        a.addEventListener("click", (e) => e.stopPropagation());
+      });
+
+      document.querySelectorAll(".open-case-study").forEach((el) => {
+        el.addEventListener("click", () => {
+          const idx = parseInt(el.getAttribute("data-index"), 10);
+          openDrawer(idx);
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openDrawer(parseInt(el.getAttribute("data-index"), 10));
+          }
+        });
+      });
+
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeDrawer);
+      if (drawer) drawer.addEventListener("click", (e) => { if (e.target === drawer) closeDrawer(); });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDrawer();
+          if (menuOpen) toggleMobileMenu(false);
+        }
+      });
+
+      // 10. AJAX Star / Upvote Endpoint
+      function sendUpvote(projectId, cb) {
+        const csrfInput = document.querySelector("[name=csrfmiddlewaretoken]");
+        const token = csrfInput ? csrfInput.value : "";
+        fetch("/api/projects/" + projectId + "/upvote/", {
+          method: "POST",
+          headers: { "X-CSRFToken": token }
         })
-        .catch(() => {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Message →';
-          formStatus.classList.remove('hidden');
-          formStatus.className = 'text-xs font-mono p-3 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30';
-          formStatus.textContent = 'Network communication error. Please try again.';
+          .then((r) => r.json())
+          .then((d) => { if (d && d.ok) cb(d.upvotes); })
+          .catch(() => {});
+      }
+
+      document.querySelectorAll(".upvote-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute("data-project-id");
+          const span = btn.querySelector(".upvote-count");
+          sendUpvote(id, (count) => {
+            if (span) span.textContent = count;
+            const match = PROJECTS.find((p) => String(p.id) === String(id));
+            if (match) match.upvotes = count;
+          });
         });
       });
-    }
 
-    // 6. Theme Switcher
-    const themeBtn = document.getElementById('themeToggleBtn');
-    const themeIcon = document.getElementById('themeToggleIcon');
+      const drawerUpvoteBtn = document.getElementById("drawerUpvoteBtn");
+      if (drawerUpvoteBtn) {
+        drawerUpvoteBtn.addEventListener("click", () => {
+          if (!currentProject) return;
+          sendUpvote(currentProject.id, (count) => {
+            currentProject.upvotes = count;
+            document.getElementById("drawerUpvoteCount").textContent = count;
+            document.querySelectorAll('.upvote-btn[data-project-id="' + currentProject.id + '"] .upvote-count').forEach((el) => {
+              el.textContent = count;
+            });
+          });
+        });
+      }
 
-    function applyTheme(t) {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('theme', t);
-      if (themeIcon) themeIcon.textContent = (t === 'light') ? '☼' : '◐';
-    }
+      // 11. Direct Email Copy
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const copyLbl = document.getElementById("copyEmailLabel");
+      if (copyBtn && copyLbl) {
+        copyBtn.addEventListener("click", () => {
+          const email = copyBtn.getAttribute("data-email");
+          if (navigator.clipboard && email) {
+            navigator.clipboard.writeText(email).then(() => {
+              const orig = copyLbl.textContent;
+              copyLbl.textContent = "Copied to clipboard";
+              setTimeout(() => { copyLbl.textContent = orig; }, 2200);
+            });
+          }
+        });
+      }
 
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    applyTheme(savedTheme);
+      // 12. Accessible AJAX Contact Form (Honest Confirmed-Only Success)
+      const contactForm = document.getElementById("contactForm");
+      const statusBox = document.getElementById("contactStatus");
+      const submitBtn = document.getElementById("contactSubmitBtn");
 
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
-      });
-    }
+      if (contactForm && statusBox && submitBtn) {
+        contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const formData = new FormData(contactForm);
+          const name = (formData.get("name") || "").toString().trim();
+          const email = (formData.get("email") || "").toString().trim();
+          const message = (formData.get("message") || "").toString().trim();
+
+          if (!name || !email || !message) {
+            statusBox.classList.remove("hidden");
+            statusBox.style.border = "1px solid var(--danger)";
+            statusBox.style.color = "var(--danger)";
+            statusBox.textContent = "Please complete your name, valid email, and message.";
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.querySelector("span").textContent = "Sending...";
+          statusBox.classList.add("hidden");
+
+          fetch("/api/contact/", { method: "POST", body: formData })
+            .then(async (res) => {
+              const data = await res.json();
+              submitBtn.disabled = false;
+              submitBtn.querySelector("span").textContent = "Send Message";
+              statusBox.classList.remove("hidden");
+              if (res.ok && data.ok) {
+                statusBox.style.border = "1px solid var(--accent)";
+                statusBox.style.color = "var(--accent)";
+                statusBox.textContent = data.message || "Message received. Thank you.";
+                contactForm.reset();
+              } else {
+                statusBox.style.border = "1px solid var(--danger)";
+                statusBox.style.color = "var(--danger)";
+                statusBox.textContent = data.error || "Could not send message. Please check fields.";
+              }
+            })
+            .catch(() => {
+              submitBtn.disabled = false;
+              submitBtn.querySelector("span").textContent = "Send Message";
+              statusBox.classList.remove("hidden");
+              statusBox.style.border = "1px solid var(--danger)";
+              statusBox.style.color = "var(--danger)";
+              statusBox.textContent = "Network error. Email " + "{{ settings.primary_email|escapejs }}" + " directly.";
+            });
+        });
+      }
+    })();
   </script>
 </body>
 </html>

@@ -133,10 +133,28 @@ def api_profile_json(request):
         "bio": about.bio_paragraph_1 if about else "",
         "contact": {
             "email": site_settings.primary_email if site_settings else "",
+            "whatsapp": site_settings.whatsapp_number if site_settings else "",
             "github": site_settings.github_url if site_settings else "",
             "linkedin": site_settings.linkedin_url if site_settings else "",
+            "twitter": site_settings.twitter_url if site_settings else "",
+            "facebook": site_settings.facebook_url if site_settings else "",
+            "instagram": site_settings.instagram_url if site_settings else "",
+            "leetcode": site_settings.leetcode_url if site_settings else "",
+            "youtube": site_settings.youtube_url if site_settings else "",
             "kaggle": site_settings.kaggle_url if site_settings else "",
+            "upwork": site_settings.upwork_url if site_settings else "",
+            "fiverr": site_settings.fiverr_url if site_settings else "",
         },
+        "certificates": [
+            {
+                "title": c.title,
+                "issuer": c.issuer,
+                "issue_date": c.issue_date,
+                "credential_id": c.credential_id,
+                "credential_url": c.credential_url,
+            }
+            for c in Certificate.objects.filter(visible=True).order_by("order")
+        ],
         "skill_groups": skill_groups,
         "projects": projects,
         "synced_at": timezone.now().isoformat(),
@@ -157,7 +175,11 @@ def api_contact_submit(request):
         data = request.POST
 
     # 2. Honeypot check (hidden field)
-    honeypot = data.get("company_hp", "").strip() or data.get("website_hp", "").strip()
+    honeypot = (
+        data.get("company_hp", "").strip()
+        or data.get("website_hp", "").strip()
+        or data.get("hp_field", "").strip()
+    )
     if honeypot:
         # Silently absorb bot submissions
         return JsonResponse({"ok": True, "message": "Thank you! Your message has been received."})

@@ -51,10 +51,18 @@ class SiteSettings(models.Model):
     resume_url = models.CharField(max_length=500, blank=True, default="/cv/")
     primary_email = models.EmailField(default="mdnajmussakib2003@gmail.com")
     secondary_email = models.EmailField(default="md.najmus.sakib.rahatul.2005@gmail.com")
-    github_url = models.URLField(default="https://github.com/Sakib20050413")
-    linkedin_url = models.URLField(default="https://www.linkedin.com/in/md-najmus-sakib-rahatul-559a85285/")
-    kaggle_url = models.URLField(default="https://www.kaggle.com/sakib20050413")
-    twitter_url = models.URLField(default="https://x.com/Rahatul2005")
+    whatsapp_number = models.CharField(max_length=40, blank=True, default="8801615869724")
+    github_url = models.URLField(blank=True, default="https://github.com/Sakib20050413")
+    linkedin_url = models.URLField(blank=True, default="https://www.linkedin.com/in/md-najmus-sakib-rahatul-559a85285/")
+    kaggle_url = models.URLField(blank=True, default="")
+    twitter_url = models.URLField(blank=True, default="https://x.com/Rahatul2005")
+    facebook_url = models.URLField(blank=True, default="https://www.facebook.com/Sakib200513")
+    instagram_url = models.URLField(blank=True, default="https://www.instagram.com/sakib200513/")
+    leetcode_url = models.URLField(blank=True, default="https://leetcode.com/u/Sakib20050413/")
+    youtube_url = models.URLField(blank=True, default="https://www.youtube.com/@VaultAndSignal")
+    upwork_url = models.URLField(blank=True, default="")
+    fiverr_url = models.URLField(blank=True, default="")
+    credly_url = models.URLField(blank=True, default="")
     seo_title = models.CharField(
         max_length=200,
         default="Md Najmus Sakib Rahatul — AI Engineer & Full-Stack Developer"
@@ -167,6 +175,7 @@ class Project(models.Model):
         ("AI_ML", "AI-ML"),
         ("WEB", "Web"),
         ("EMBEDDED", "Embedded"),
+        ("VIDEO_3D", "AI Video & 3D"),
     ]
     STATUS_CHOICES = [
         ("Completed", "Completed"),
@@ -261,6 +270,7 @@ class Certificate(models.Model):
     title = models.CharField(max_length=200)
     issuer = models.CharField(max_length=150)
     issue_date = models.CharField(max_length=60, default="2026")
+    credential_id = models.CharField(max_length=120, blank=True, default="")
     credential_url = models.URLField(blank=True, default="")
     image = models.ImageField(upload_to="certificates/", blank=True, null=True)
     image_url = models.CharField(max_length=500, blank=True, default="")

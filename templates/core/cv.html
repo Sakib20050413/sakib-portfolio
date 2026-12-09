@@ -4,163 +4,236 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ settings.full_name }} — Resume / Curriculum Vitae</title>
-  <meta name="description" content="Curriculum Vitae of {{ settings.full_name }}: Aspiring AI Engineer & Full-Stack Developer." />
-
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='64' font-family='monospace' font-size='42' font-weight='bold' fill='white' text-anchor='middle'>CV</text></svg>" />
-
+  <title>{{ settings.full_name }} — ATS Resume / CV</title>
+  <meta name="description" content="ATS-ready Engineering Resume of {{ settings.full_name }} (BAIUST CSE)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #111317;
+      --ink-2: #374151;
+      --muted: #525866;
+      --rule: #d4d8e0;
+      --backdrop: #0b0c10;
+    }
+    * { box-sizing: border-box; }
     body {
-      background-color: #030712;
-      background-image: radial-gradient(rgba(99, 102, 241, 0.12) 1px, transparent 1px);
-      background-size: 32px 32px;
+      margin: 0;
+      padding: 28px 16px 48px;
+      background-color: var(--backdrop);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      max-width: 840px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: #d1d5db;
+    }
+    .toolbar a,
+    .toolbar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toolbar .back-link {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4f2ee;
+    }
+    .toolbar .print-btn {
+      border: 1px solid #c8ff2e;
+      background: #c8ff2e;
+      color: #070709;
+    }
+    .sheet {
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 40px 46px;
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .role-line {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 8px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .contact-row a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .contact-row a:hover { text-decoration: underline; }
+    section { margin-bottom: 16px; }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 11.5px;
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 4px;
+    }
+    .entry { margin-bottom: 10px; }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .entry-title { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+    .entry-date { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); }
+    .entry-sub { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+    .entry-body { margin: 4px 0 0; color: var(--ink-2); font-size: 12.6px; }
+    .tech-line {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .skill-row { margin-bottom: 5px; font-size: 12.6px; color: var(--ink-2); }
+    .skill-row strong { color: var(--ink); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+    }
+    @media (max-width: 640px) {
+      .sheet { padding: 24px 20px; }
+      .cert-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; background-image: none !important; color: #000 !important; font-size: 11pt; }
-      a { color: #000 !important; text-decoration: none !important; }
-      .page-break { page-break-before: always; }
-      .shadow-sm, .shadow-md, .shadow-lg, .shadow-2xl { box-shadow: none !important; }
-      .border { border-color: #e2e8f0 !important; }
+      @page { margin: 0.45in; size: A4; }
+      body { background: #ffffff !important; padding: 0 !important; font-size: 10.5pt; }
+      .toolbar { display: none !important; }
+      .sheet {
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+      a { color: #111317 !important; text-decoration: none !important; }
     }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen py-10 px-4 sm:px-8 font-sans antialiased">
+<body>
+  <div class="toolbar">
+    <a href="{% url 'home' %}" class="back-link">← Back to 3D Portfolio</a>
+    <span>ATS Single-Column White-Paper Format</span>
+    <button type="button" onclick="window.print()" class="print-btn">Print / Save as PDF</button>
+  </div>
 
-  <div class="max-w-4xl mx-auto bg-slate-950 border border-white/10 rounded-2xl p-8 sm:p-12 shadow-2xl space-y-8">
-
-    <!-- Top Action Bar (hidden when printing) -->
-    <div class="no-print flex items-center justify-between border-b border-white/10 pb-6">
-      <a href="{% url 'home' %}" class="inline-flex items-center gap-1.5 text-xs font-mono text-indigo-400 hover:text-indigo-300">
-        ← Back to Portfolio
-      </a>
-      <div class="flex items-center gap-3">
-        <button onclick="window.print()" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-sm">
-          Print / Save as PDF
-        </button>
+  <article class="sheet">
+    <header>
+      <h1>{{ settings.full_name }}</h1>
+      <div class="role-line">{{ settings.role_title }} · {{ about.location }}</div>
+      <div class="contact-row">
+        <a href="mailto:{{ settings.primary_email }}">{{ settings.primary_email }}</a>
+        {% if settings.whatsapp_number %}<span>+880 1615-869724</span>{% endif %}
+        <a href="https://sakib-portfolio-green.vercel.app/">sakib-portfolio-green.vercel.app</a>
+        {% if settings.github_url %}<a href="{{ settings.github_url }}">github.com/Sakib20050413</a>{% endif %}
+        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}">LinkedIn Profile</a>{% endif %}
       </div>
-    </div>
-
-    <!-- Header: Name, Contact & Bio -->
-    <header class="border-b border-white/10 pb-6 space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-        <h1 class="text-3xl font-extrabold tracking-tight text-white">{{ settings.full_name }}</h1>
-        <div class="text-xs font-mono text-slate-400">{{ about.location }}</div>
-      </div>
-      <div class="text-sm font-semibold text-indigo-400 font-mono">{{ settings.role_title }}</div>
-
-      <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono text-slate-400 pt-1">
-        <span>Email: <a href="mailto:{{ settings.primary_email }}" class="text-slate-300 hover:underline">{{ settings.primary_email }}</a></span>
-        <span>GitHub: <a href="{{ settings.github_url }}" target="_blank" class="text-slate-300 hover:underline">github.com/Sakib20050413</a></span>
-        <span>LinkedIn: <a href="{{ settings.linkedin_url }}" target="_blank" class="text-slate-300 hover:underline">linkedin.com/in/md-najmus-sakib-rahatul</a></span>
-      </div>
-
-      <p class="text-xs sm:text-sm leading-relaxed text-slate-300 pt-2">
-        {{ about.bio_paragraph_1 }} {{ about.bio_paragraph_2 }}
-      </p>
     </header>
 
-    <!-- Education -->
-    <section class="space-y-2 border-b border-white/10 pb-6">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold">Education</h2>
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-        <div class="font-bold text-sm text-white">Bangladesh Army International University of Science and Technology (BAIUST)</div>
-        <div class="text-xs font-mono text-slate-400">Cumilla, Bangladesh</div>
-      </div>
-      <div class="text-xs text-slate-300">{{ about.education }}</div>
+    <section>
+      <h2>Summary</h2>
+      <p class="entry-body" style="margin-top:0;">
+        {{ about.bio_paragraph_1 }} {{ about.availability }}.
+      </p>
     </section>
 
-    <!-- Technical Skills -->
-    <section class="space-y-3 border-b border-white/10 pb-6">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold">Technical Skills</h2>
-      <div class="space-y-2 text-xs">
-        {% for group in skill_groups %}
-        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
-          <span class="font-semibold text-slate-200 w-44 flex-shrink-0 font-mono">{{ group.name }}:</span>
-          <span class="text-slate-300">
-            {% for s in group.skills.all %}{{ s.name }} ({{ s.level_label }}){% if not forloop.last %}, {% endif %}{% endfor %}
+    <section>
+      <h2>Technical Skills</h2>
+      {% for grp in skill_groups %}
+      <div class="skill-row">
+        <strong>{{ grp.name }}:</strong>
+        {% for s in grp.skills.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+      </div>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Selected Engineering Projects</h2>
+      {% for p in projects|slice:":6" %}
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">{{ p.title }}</span>
+          <span class="entry-date">
+            {{ p.status }}{% if p.live_url %} · {{ p.live_url|cut:"https://"|cut:"/" }}{% endif %}
           </span>
         </div>
-        {% endfor %}
+        <p class="entry-body">{{ p.summary }}</p>
+        <div class="tech-line">Stack: {{ p.tech_stack_csv }}</div>
       </div>
+      {% endfor %}
     </section>
 
-    <!-- Key Projects -->
-    <section class="space-y-4 border-b border-white/10 pb-6">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold">Featured Projects</h2>
-      <div class="space-y-4">
-        {% for p in projects %}
-        <div class="space-y-1">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <div class="font-bold text-sm text-white flex items-center gap-2">
-              <span>{{ p.title }}</span>
-              <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-white/10">{{ p.get_category_display }}</span>
-            </div>
-            <div class="text-[11px] font-mono text-slate-400">
-              {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" class="hover:underline text-emerald-400">Live Demo</a> • {% endif %}
-              {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" class="hover:underline text-indigo-300">GitHub</a>{% endif %}
-            </div>
-          </div>
-          <div class="text-xs text-slate-300 leading-relaxed">{{ p.description }}</div>
-          <div class="text-[11px] font-mono text-slate-400">Technologies: {{ p.tech_stack_csv }}</div>
+    <section>
+      <h2>Experience &amp; Education</h2>
+      {% for exp in experiences %}
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">{{ exp.role_title }}</span>
+          <span class="entry-date">{{ exp.period }}</span>
         </div>
-        {% endfor %}
+        <div class="entry-sub">{{ exp.organization }}</div>
+        <p class="entry-body">{{ exp.description }}</p>
       </div>
+      {% endfor %}
     </section>
 
-    <!-- Experience & Leadership -->
-    <section class="space-y-4 border-b border-white/10 pb-6">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold">Experience &amp; Leadership</h2>
-      <div class="space-y-3">
-        {% for exp in experiences %}
-        <div class="space-y-0.5">
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between">
-            <span class="font-bold text-sm text-white">{{ exp.role_title }}</span>
-            <span class="text-xs font-mono text-slate-400">{{ exp.period }}</span>
-          </div>
-          <div class="text-xs font-medium text-indigo-300">{{ exp.organization }}</div>
-          <div class="text-xs text-slate-300 pt-0.5">{{ exp.description }}</div>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
-
-    <!-- Certifications -->
-    <section class="space-y-3">
-      <h2 class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold">Certifications &amp; Credentials</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+    <section style="margin-bottom:0;">
+      <h2>Verified Credentials &amp; Active Courses</h2>
+      <div class="cert-grid">
         {% for cert in certificates %}
-        <div class="p-2.5 rounded-lg border border-white/5 bg-slate-900/50 flex items-center justify-between">
-          <div>
-            <div class="font-semibold text-slate-200">{{ cert.title }}</div>
-            <div class="text-[11px] text-slate-400">{{ cert.issuer }} • {{ cert.issue_date }}</div>
-          </div>
-          {% if cert.credential_url %}
-          <a href="{{ cert.credential_url }}" target="_blank" class="text-[11px] font-mono text-indigo-400 hover:underline">Verify</a>
-          {% endif %}
+        <div class="entry" style="margin-bottom:4px;">
+          <div class="entry-title" style="font-size:12.4px;">{{ cert.title }}</div>
+          <div class="entry-sub" style="font-size:11.2px;">{{ cert.issuer }} · {{ cert.issue_date }}</div>
         </div>
         {% endfor %}
       </div>
     </section>
-
-  </div>
+  </article>
 </body>
 </html>

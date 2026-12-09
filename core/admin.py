@@ -93,9 +93,9 @@ class ExperienceAdmin(admin.ModelAdmin):
 
 @admin.register(Certificate)
 class CertificateAdmin(admin.ModelAdmin):
-    list_display = ("title", "issuer", "issue_date", "order", "visible")
+    list_display = ("title", "issuer", "issue_date", "credential_id", "order", "visible")
     list_filter = ("issuer", "visible")
-    search_fields = ("title", "issuer")
+    search_fields = ("title", "issuer", "credential_id")
     list_editable = ("order", "visible")
 
 
