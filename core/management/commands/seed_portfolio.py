@@ -54,17 +54,17 @@ def run_canonical_seed():
 
     # 2. About Section (Update or Create Singleton)
     about_defaults = {
-        "headline": "Shipping dependable software across web, hardware, and media automation.",
+        "headline": "Building dependable software across web platforms, embedded hardware, and 3D media.",
         "bio_paragraph_1": (
-            "I am a 3rd-year Computer Science & Engineering undergraduate at Bangladesh Army International "
-            "University of Science and Technology (BAIUST), Cumilla (Feb 2024 – Feb 2028). My work centers on "
-            "building practical, deployed systems—from full-stack Next.js and Django 5 applications backed by "
-            "PostgreSQL/Supabase to hardware prototypes running real-time signal processing on ESP32-S3."
+            "I am a 3rd-year Computer Science & Engineering student at Bangladesh Army International "
+            "University of Science and Technology (BAIUST), Cumilla (Feb 2024 – Feb 2028). I build working "
+            "full-stack web apps with Next.js, Django 5, and PostgreSQL/Supabase, alongside ESP32-S3 hardware "
+            "prototypes that run real-time signal processing."
         ),
         "bio_paragraph_2": (
-            "Outside coursework, I build automated 2D/3D video production workflows combining Blender Python, "
-            "Skia graphics, and GPU-accelerated FFmpeg pipelines, and I am actively available for part-time "
-            "remote software roles (evening/night UTC+6), internships, and freelance engineering contracts."
+            "Outside class, I automate 2D and 3D video production using Blender Python, Skia, and GPU-accelerated "
+            "FFmpeg pipelines. I am available for part-time remote software roles (evening/night UTC+6), "
+            "internships, and freelance web engineering work."
         ),
         "education": "B.Sc. in CSE · BAIUST, Cumilla (Level 3, Term 2 · Feb 2024 – Feb 2028)",
         "location": "Cumilla / Dhaka, Bangladesh (UTC+6)",
@@ -206,7 +206,7 @@ def run_canonical_seed():
             "title": "CodeQuest BD — Interactive Coding & 2D/3D Game LMS",
             "slug": "codequest-bd",
             "category": "WEB",
-            "summary": "Gamified programming education platform uniting in-browser multi-language code execution with interactive 2D/3D rover challenges.",
+            "summary": "Interactive programming learning platform combining in-browser multi-language code execution with 2D/3D rover challenges.",
             "description": (
                 "Problem & Motivation:\n"
                 "Introductory CS students lose momentum when learning loops, conditionals, and data structures through dry "
@@ -259,8 +259,7 @@ def run_canonical_seed():
             "summary": "End-to-end Python, Blender 5.3, Skia 2D & GTX 1060 NVENC studio pipeline automating broadcast-loudness 1080p vertical & long-form videos.",
             "description": (
                 "Problem & Motivation:\n"
-                "Manual short-form and documentary video production creates severe editing bottlenecks when scaling consistent "
-                "visual storytelling across multiple branded channels.\n\n"
+                "Manual short-form and documentary video editing slows down publishing when running multiple visual channels.\n\n"
                 "Role & Architecture:\n"
                 "Sole architect. Engineered a local Python + Node.js render orchestrator combining headless Blender 5.3 Eevee/Cycles "
                 "scenes, Skia 2D procedural motion graphics, faster-whisper word-level caption alignment, and GTX 1060 h264_nvenc "

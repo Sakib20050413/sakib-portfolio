@@ -106,6 +106,11 @@ function initRiggedCharacterStage() {
   rimSlate.position.set(-2.2, 2.1, -1.4);
   scene.add(rimSlate);
 
+  // Dedicated Top-Back Hair Rim Light so sculpted hair pops crisply against Dark Obsidian #050506!
+  const hairLight = new THREE.PointLight(0xc2dbf8, 0.0, 12, 1.5);
+  hairLight.position.set(0.0, 2.95, -1.25);
+  scene.add(hairLight);
+
   // Live flickering monitor glow light (casts warm code screen reflection onto Sakib's face!)
   const screenLight = new THREE.PointLight(0xff7d47, 0.0, 6.5, 1.8);
   screenLight.position.set(0.04, 1.38, 0.72);
@@ -204,7 +209,7 @@ function initRiggedCharacterStage() {
 
   const loader = new GLTFLoader();
   loader.load(
-    "/static/models/sakib_studio_3d.glb?v=50",
+    "/static/models/sakib_studio_3d.glb?v=51",
     (gltf) => {
       const rootObj = gltf.scene;
       rootObj.traverse((node) => {
@@ -310,14 +315,18 @@ function initRiggedCharacterStage() {
       return;
     }
 
-    // 1. Dramatic Studio Lights Ramp-Up on Load (Moncy turnOnLights()!)
+    // 1. Dramatic Studio Lights Ramp-Up on Load (Includes Hair Rim Light for Dark Mode Clarity!)
     if (modelLoaded && introTimer < 1.6) {
       introTimer = Math.min(1.6, introTimer + dt);
       const k = smoothstep(0, 1.6, introTimer);
-      keyLight.intensity = lerp(0, isLightTheme ? 2.5 : 2.25, k);
-      rimWarm.intensity = lerp(0, isLightTheme ? 6.5 : 14.0, k);
-      rimSlate.intensity = lerp(0, isLightTheme ? 5.5 : 11.5, k);
-      scene.environmentIntensity = lerp(0.05, isLightTheme ? 0.65 : 0.42, k);
+      keyLight.intensity = lerp(0, isLightTheme ? 2.45 : 2.25, k);
+      rimWarm.intensity = lerp(0, isLightTheme ? 6.5 : 14.5, k);
+      rimSlate.intensity = lerp(0, isLightTheme ? 5.5 : 12.0, k);
+      hairLight.intensity = lerp(0, isLightTheme ? 4.5 : 14.0, k);
+      scene.environmentIntensity = lerp(0.05, isLightTheme ? 0.65 : 0.45, k);
+    } else if (modelLoaded) {
+      hairLight.intensity = lerp(hairLight.intensity, isLightTheme ? 4.5 : 14.0, 0.08);
+      keyLight.intensity = lerp(keyLight.intensity, isLightTheme ? 2.45 : 2.25, 0.08);
     }
 
     curMouse.x = lerp(curMouse.x, targetMouse.x, 0.085);
@@ -345,15 +354,23 @@ function initRiggedCharacterStage() {
     const sDesk = smoothstep(0, 1, pDesk);
     const sExit = smoothstep(0, 1, pExit);
 
-    // 3. Synchronize Fixed Wrapper Slide-Out + Hero Text Choreography
+    // 3. Synchronize Fixed Wrapper Slide-Out + Mobile 3-Act Continuity (Hero -> Clean About -> Mobile Seated Desk!)
+    let mobileDeskMix = 0;
     if (isDesktop) {
       wrap.style.transform = `translate3d(0, ${(-sExit * 105).toFixed(2)}vh, 0)`;
       wrap.style.opacity = (1 - smoothstep(0.65, 1.0, sExit)).toFixed(3);
     } else {
-      // On mobile/tablet, cleanly hand off 3D Hero before About section for crisp reading
-      const mobExit = smoothstep(0.32, 0.88, pAbout);
-      wrap.style.transform = `translate3d(0, ${(-mobExit * 45).toFixed(1)}vh, 0)`;
-      wrap.style.opacity = (1 - mobExit).toFixed(3);
+      // Mobile Act 1: Hero visible -> fades smoothly out during #about so portrait & bio stay 100% crisp
+      // Mobile Act 3: Smoothly fades BACK IN right inside #whatido's top 3D desk showcase slot!
+      const mobHeroVis = 1 - smoothstep(0.28, 0.78, pAbout);
+      const mobDeskIn = smoothstep(whatTop - vh * 0.62, whatTop - vh * 0.08, sy);
+      const mobDeskOut = 1 - smoothstep(whatTop + vh * 0.36, careerTop - vh * 0.25, sy);
+      mobileDeskMix = clamp(mobDeskIn * mobDeskOut, 0, 1);
+
+      const mobOp = Math.max(mobHeroVis, mobileDeskMix);
+      const mobShiftY = mobHeroVis > mobileDeskMix ? -(1 - mobHeroVis) * 28 : -5 * mobileDeskMix;
+      wrap.style.transform = `translate3d(0, ${mobShiftY.toFixed(1)}vh, 0)`;
+      wrap.style.opacity = mobOp.toFixed(3);
     }
 
     if (heroLeft && heroRight) {
@@ -367,52 +384,61 @@ function initRiggedCharacterStage() {
     }
 
     if (heroRim) {
-      const rimOp = clamp((1 - sDesk * 0.85) * (1 - sExit), 0, 1);
+      const rimOp = isDesktop
+        ? clamp((1 - sDesk * 0.85) * (1 - sExit), 0, 1)
+        : clamp((1 - smoothstep(0.25, 0.75, pAbout)), 0, 1);
       const rimX = isDesktop ? lerp(0, -24, sAbout) + curMouse.x * 1.4 : curMouse.x * 1.5;
       const rimScale = 1 + Math.sin(t * 1.35) * 0.04;
       heroRim.style.opacity = rimOp.toFixed(3);
       heroRim.style.transform = `translate(calc(-50% + ${rimX.toFixed(1)}vw), -50%) scale(${rimScale.toFixed(3)})`;
     }
 
-    // 4. Camera & Character 4-Stage Choreography (Precision-Framed for Zero Overlap!)
+    // 4. Camera & Character 4-Stage Choreography (Precision-Framed for Desktop + Mobile Seated Desk!)
     if (isDesktop) {
       // Stage 1 (Hero):  Centered full head+shoulders with crisp headroom below navbar
-      // Stage 2 (About): Glides cleanly into LEFT 5 cols (hair + sweater 100% clear of text!)
-      // Stage 3 (Desk):  Pulls back to 3/4 seated workstation in LEFT 6 cols (hair, monitor & sneakers 100% inside frame!)
+      // Stage 2 (About): Glides cleanly into LEFT 5 cols seated visibly in ergonomic studio chair!
+      // Stage 3 (Desk):  Pulls back to 3/4 seated workstation in LEFT 6 cols with glowing code monitor!
       const camX = lerp(lerp(0.0, 0.72, sAbout), -1.15, sDesk);
       const camY = lerp(lerp(1.78, 1.72, sAbout), 1.72, sDesk);
-      const camZ = lerp(lerp(2.75, 3.55, sAbout), 4.65, sDesk);
+      const camZ = lerp(lerp(2.75, 3.65, sAbout), 4.65, sDesk);
       camera.position.set(camX, camY, camZ);
 
       const lookX = lerp(lerp(0.0, 0.78, sAbout), 0.88, sDesk);
-      const lookY = lerp(lerp(1.62, 1.48, sAbout), 1.18, sDesk);
+      const lookY = lerp(lerp(1.64, 1.44, sAbout), 1.18, sDesk);
       const lookZ = lerp(0.0, 0.15, sDesk);
       camTarget.set(lookX, lookY, lookZ);
       camera.lookAt(camTarget);
 
-      // Smoothly turn from front (0) -> glancing right toward About (+0.34) -> 3/4 seated typing (+0.48)
       stageRoot.rotation.y = lerp(lerp(0.0, 0.34, sAbout), 0.48, sDesk);
       stageRoot.position.y = Math.sin(t * 1.5) * 0.012 * (1 - sDesk);
     } else {
-      // Mobile / Tablet: centered responsive portrait framing cleanly below name & above role text!
-      camera.position.set(0, isMobile ? 1.88 : 1.78, isMobile ? 4.25 : 3.25);
-      camTarget.set(0, isMobile ? 1.70 : 1.62, 0);
+      // Mobile / Tablet: Smoothly switches between centered Hero close-up AND 3/4 Seated Desk inside #whatido!
+      const mCamX = lerp(0.0, -2.05, mobileDeskMix);
+      const mCamY = lerp(isMobile ? 1.88 : 1.78, 1.80, mobileDeskMix);
+      const mCamZ = lerp(isMobile ? 4.25 : 3.25, isMobile ? 5.75 : 4.45, mobileDeskMix);
+      camera.position.set(mCamX, mCamY, mCamZ);
+
+      const mLookX = lerp(0.0, -0.04, mobileDeskMix);
+      const mLookY = lerp(isMobile ? 1.70 : 1.62, 1.18, mobileDeskMix);
+      const mLookZ = lerp(0.0, 0.20, mobileDeskMix);
+      camTarget.set(mLookX, mLookY, mLookZ);
       camera.lookAt(camTarget);
-      stageRoot.rotation.y = curMouse.x * 0.14;
-      stageRoot.position.y = Math.sin(t * 1.5) * 0.014;
+
+      stageRoot.rotation.y = lerp(curMouse.x * 0.14, 0.38, mobileDeskMix);
+      stageRoot.position.y = Math.sin(t * 1.5) * 0.014 * (1 - mobileDeskMix);
     }
 
-    // 5. Desk & Chair Scroll Reveal + Flickering Monitor Screen Glow on Sakib's Face!
-    const deskReveal = isDesktop ? smoothstep(0.18, 0.78, sDesk) : 0;
+    // 5. Ergonomic Chair ALWAYS Supports Seated Body (About + Desk) & Desk Rises Smoothly in What I Do!
+    const deskReveal = isDesktop ? smoothstep(0.18, 0.78, sDesk) : mobileDeskMix;
+    const chairReveal = isDesktop ? Math.max(smoothstep(0.06, 0.36, sAbout), deskReveal) : mobileDeskMix;
     if (deskGroup) {
       deskGroup.visible = deskReveal > 0.02;
       deskGroup.position.y = deskBaseY - (1 - deskReveal) * 0.55;
-      const sc = 0.85 + deskReveal * 0.15;
-      deskGroup.scale.setScalar(sc);
+      deskGroup.scale.setScalar(0.85 + deskReveal * 0.15);
     }
     if (chairGroup) {
-      chairGroup.visible = deskReveal > 0.02;
-      chairGroup.position.y = -(1 - deskReveal) * 0.45;
+      chairGroup.visible = chairReveal > 0.02;
+      chairGroup.position.y = -(1 - chairReveal) * 0.28;
     }
 
     screenFlickerVal = lerp(screenFlickerVal, screenFlickerTarget, 0.14);

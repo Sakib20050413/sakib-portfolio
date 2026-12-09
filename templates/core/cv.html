@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ settings.full_name }} — ATS Resume / CV</title>
-  <meta name="description" content="ATS-ready Engineering Resume of {{ settings.full_name }} (BAIUST CSE)." />
+  <title>{{ settings.full_name }} — Universal ATS Engineering Resume</title>
+  <meta name="description" content="Universal ATS-ready Engineering Resume of {{ settings.full_name }} — Aspiring AI Engineer &amp; Full-Stack Developer (BAIUST CSE)." />
   <link rel="icon" type="image/svg+xml" href="{% static 'img/brand/sakib-mark.svg' %}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,64 +14,77 @@
     :root {
       --paper: #ffffff;
       --ink: #111317;
-      --ink-2: #374151;
+      --ink-2: #2d3440;
       --muted: #525866;
-      --rule: #d4d8e0;
-      --backdrop: #121210;
+      --rule: #d5d9e2;
+      --accent: #C84B28;
+      --backdrop: #0C0D10;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 28px 16px 48px;
+      padding: 28px 16px 56px;
       background-color: var(--backdrop);
       color: var(--ink);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13.5px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13.4px;
       line-height: 1.48;
       -webkit-font-smoothing: antialiased;
     }
     .toolbar {
-      max-width: 840px;
+      max-width: 850px;
       margin: 0 auto 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       font-family: "IBM Plex Mono", monospace;
       font-size: 12px;
-      color: #d1d5db;
+      color: #c9ced8;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
     .toolbar a,
     .toolbar button {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 15px;
-      border-radius: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
       text-decoration: none;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 500;
       cursor: pointer;
+      transition: opacity 0.18s ease, border-color 0.18s ease;
     }
-    .toolbar .back-link {
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .toolbar .ghost-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #f4f2ee;
     }
+    .toolbar .ghost-btn:hover { border-color: var(--accent); }
     .toolbar .print-btn {
-      border: 1px solid #C84B28;
-      background: #C84B28;
+      border: 1px solid var(--accent);
+      background: var(--accent);
       color: #ffffff;
     }
+    .toolbar .print-btn:hover { opacity: 0.92; }
+
     .sheet {
-      max-width: 840px;
+      max-width: 850px;
       margin: 0 auto;
       background: var(--paper);
       color: var(--ink);
-      padding: 40px 46px;
+      padding: 40px 48px;
       border-radius: 6px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
     header {
       border-bottom: 2px solid var(--ink);
@@ -83,9 +96,10 @@
       font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--ink);
     }
     .role-line {
-      font-size: 13.5px;
+      font-size: 13.4px;
       font-weight: 600;
       color: var(--ink-2);
       margin-bottom: 8px;
@@ -93,28 +107,35 @@
     .contact-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
+      gap: 5px 14px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
+      font-size: 10.8px;
       color: var(--muted);
     }
     .contact-row a {
       color: var(--ink);
       text-decoration: none;
+      border-bottom: 1px dotted #9ca3af;
     }
-    .contact-row a:hover { text-decoration: underline; }
+    .contact-row a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
     section { margin-bottom: 16px; }
     h2 {
-      margin: 0 0 8px;
-      font-size: 11.5px;
+      margin: 0 0 9px;
+      font-size: 11px;
       font-family: "IBM Plex Mono", monospace;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: var(--ink);
       border-bottom: 1px solid var(--rule);
       padding-bottom: 4px;
     }
-    .entry { margin-bottom: 10px; }
+    .entry {
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .entry:last-child { margin-bottom: 0; }
     .entry-head {
       display: flex;
       flex-wrap: wrap;
@@ -122,30 +143,43 @@
       align-items: baseline;
       gap: 8px;
     }
-    .entry-title { font-weight: 700; font-size: 13.5px; color: var(--ink); }
-    .entry-date { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); }
-    .entry-sub { font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+    .entry-title { font-weight: 700; font-size: 13.4px; color: var(--ink); }
+    .entry-date { font-family: "IBM Plex Mono", monospace; font-size: 10.8px; color: var(--muted); }
+    .entry-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 1px; }
     .entry-body { margin: 4px 0 0; color: var(--ink-2); font-size: 12.6px; }
-    .tech-line {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      color: var(--muted);
+    .meta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
       margin-top: 3px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.6px;
+      color: var(--muted);
     }
-    .skill-row { margin-bottom: 5px; font-size: 12.6px; color: var(--ink-2); }
+    .meta-links a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .meta-links a:hover { text-decoration: underline; }
+    .skill-row { margin-bottom: 5px; font-size: 12.5px; color: var(--ink-2); }
     .skill-row strong { color: var(--ink); }
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 18px;
+    .cert-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 14px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--rule);
     }
+    .cert-row:last-child { border-bottom: 0; }
+
     @media (max-width: 640px) {
       .sheet { padding: 24px 20px; }
-      .cert-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      @page { margin: 0.45in; size: A4; }
-      body { background: #ffffff !important; padding: 0 !important; font-size: 10.5pt; }
+      @page { margin: 0.42in; size: A4 portrait; }
+      body { background: #ffffff !important; padding: 0 !important; font-size: 10pt; line-height: 1.42; }
       .toolbar { display: none !important; }
       .sheet {
         max-width: 100% !important;
@@ -153,18 +187,20 @@
         box-shadow: none !important;
         border-radius: 0 !important;
       }
-      a { color: #111317 !important; text-decoration: none !important; }
+      a { color: #111317 !important; text-decoration: none !important; border-bottom: 0 !important; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <a href="{% url 'home' %}" class="back-link">← Back to 3D Portfolio</a>
-    <span>ATS Single-Column White-Paper Format</span>
-    <button type="button" onclick="window.print()" class="print-btn">Print / Save as PDF</button>
+    <a href="{% url 'home' %}" class="ghost-btn">← Back to 3D Portfolio</a>
+    <div class="toolbar-actions">
+      <button type="button" id="copyAtsBtn" class="ghost-btn">Copy ATS Plain Text</button>
+      <button type="button" onclick="window.print()" class="print-btn">Print / Save A4 PDF</button>
+    </div>
   </div>
 
-  <article class="sheet">
+  <article id="atsResumeSheet" class="sheet">
     <header>
       <h1>{{ settings.full_name }}</h1>
       <div class="role-line">{{ settings.role_title }} · {{ about.location }}</div>
@@ -173,15 +209,29 @@
         {% if settings.whatsapp_number %}<span>+880 1615-869724</span>{% endif %}
         <a href="https://sakib-portfolio-green.vercel.app/">sakib-portfolio-green.vercel.app</a>
         {% if settings.github_url %}<a href="{{ settings.github_url }}">github.com/Sakib20050413</a>{% endif %}
-        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}">LinkedIn Profile</a>{% endif %}
+        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}">linkedin.com/in/md-najmus-sakib-rahatul-559a85285</a>{% endif %}
       </div>
     </header>
 
     <section>
-      <h2>Summary</h2>
+      <h2>Profile Summary</h2>
       <p class="entry-body" style="margin-top:0;">
         {{ about.bio_paragraph_1 }} {{ about.availability }}.
       </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">B.Sc. in Computer Science &amp; Engineering (CSE)</span>
+          <span class="entry-date">Feb 2024 – Feb 2028 (Expected)</span>
+        </div>
+        <div class="entry-sub">Bangladesh Army International University of Science and Technology (BAIUST), Cumilla</div>
+        <p class="entry-body">
+          Level 3, Term 2 Undergraduate (19th Batch). Coursework: Data Structures &amp; Algorithms, Database Management Systems, Operating Systems, Web Technologies, Data Communication, Microprocessors &amp; Embedded Systems, Object-Oriented Programming.
+        </p>
+      </div>
     </section>
 
     <section>
@@ -189,7 +239,7 @@
       {% for grp in skill_groups %}
       <div class="skill-row">
         <strong>{{ grp.name }}:</strong>
-        {% for s in grp.skills.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        {% for s in grp.skills.all %}{{ s.name }}{% if s.level_label == 'Learning' %} (learning){% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}
       </div>
       {% endfor %}
     </section>
@@ -200,19 +250,22 @@
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">{{ p.title }}</span>
-          <span class="entry-date">
-            {{ p.status }}{% if p.live_url %} · {{ p.live_url|cut:"https://"|cut:"/" }}{% endif %}
-          </span>
+          <span class="entry-date">{{ p.status }}</span>
         </div>
         <p class="entry-body">{{ p.summary }}</p>
-        <div class="tech-line">Stack: {{ p.tech_stack_csv }}</div>
+        <div class="meta-links">
+          <span>Stack: {{ p.tech_stack_csv }}</span>
+          {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer">Live: {{ p.live_url|cut:"https://" }}</a>{% endif %}
+          {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer">Code: {{ p.repo_url|cut:"https://" }}</a>{% endif %}
+        </div>
       </div>
       {% endfor %}
     </section>
 
     <section>
-      <h2>Experience &amp; Education</h2>
+      <h2>Leadership &amp; Experience</h2>
       {% for exp in experiences %}
+      {% if "B.Sc." not in exp.role_title %}
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">{{ exp.role_title }}</span>
@@ -221,20 +274,41 @@
         <div class="entry-sub">{{ exp.organization }}</div>
         <p class="entry-body">{{ exp.description }}</p>
       </div>
+      {% endif %}
       {% endfor %}
     </section>
 
+    {% if certificates %}
     <section style="margin-bottom:0;">
-      <h2>Verified Credentials &amp; Active Courses</h2>
-      <div class="cert-grid">
-        {% for cert in certificates %}
-        <div class="entry" style="margin-bottom:4px;">
-          <div class="entry-title" style="font-size:12.4px;">{{ cert.title }}</div>
-          <div class="entry-sub" style="font-size:11.2px;">{{ cert.issuer }} · {{ cert.issue_date }}</div>
+      <h2>Verified Credentials</h2>
+      {% for cert in certificates %}
+      <div class="cert-row">
+        <div>
+          <div class="entry-title" style="font-size:12.6px;">{{ cert.title }}</div>
+          <div class="entry-sub" style="font-size:11.4px;">
+            {{ cert.issuer }}{% if cert.credential_id %} · {{ cert.credential_id }}{% endif %}
+          </div>
         </div>
-        {% endfor %}
+        <div class="entry-date">
+          {{ cert.issue_date }}{% if cert.credential_url %} · <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" style="color:var(--ink);">Verify</a>{% endif %}
+        </div>
       </div>
+      {% endfor %}
     </section>
+    {% endif %}
   </article>
+
+  <script>
+    document.getElementById("copyAtsBtn")?.addEventListener("click", function () {
+      const sheet = document.getElementById("atsResumeSheet");
+      if (!sheet || !navigator.clipboard) return;
+      const text = sheet.innerText.replace(/\n{3,}/g, "\n\n").trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = this.textContent;
+        this.textContent = "Copied ATS Text ✓";
+        setTimeout(() => { this.textContent = orig; }, 2200);
+      }).catch(() => {});
+    });
+  </script>
 </body>
 </html>

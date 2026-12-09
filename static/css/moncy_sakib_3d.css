@@ -708,27 +708,41 @@ html[data-theme="light"] .studio-nav {
   color: var(--ink);
 }
 
+/* Mobile 3D Seated Desk Showcase Window (Allows Mobile Visitors to See 3D Sakib Typing at PC!) */
+.mobile-desk-stage-slot {
+  height: 310px;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .mobile-desk-stage-slot {
+    display: none;
+  }
+}
+
 /* ==========================================================================
-   8. MY CAREER & EXPERIENCE — GLOWING VERTICAL SCROLL TIMELINE SPINE
+   8. MY CAREER & EXPERIENCE — GLOWING VERTICAL SCROLL TIMELINE SPINE (MOBILE + DESKTOP!)
    ========================================================================== */
 .career-timeline {
   position: relative;
 }
 
 .career-spine-track {
-  display: none;
+  display: block;
+  position: absolute;
+  left: 11px;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background: var(--rule);
 }
 
 @media (min-width: 900px) {
   .career-spine-track {
-    display: block;
-    position: absolute;
     left: 50%;
     top: 0;
     bottom: 0;
-    width: 2px;
     transform: translateX(-50%);
-    background: var(--rule);
   }
 }
 
@@ -756,11 +770,25 @@ html[data-theme="light"] .studio-nav {
 }
 
 .career-row {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
-  padding: 2rem 0;
+  gap: 0.55rem;
+  padding: 1.65rem 0 1.65rem 2.5rem;
   border-bottom: 1px solid var(--rule);
+}
+
+.career-row::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 2.05rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 2px solid var(--accent-2);
+  z-index: 2;
 }
 
 @media (min-width: 900px) {
@@ -770,6 +798,9 @@ html[data-theme="light"] .studio-nav {
     align-items: start;
     border-bottom: 0;
     padding: 2.4rem 0;
+  }
+  .career-row::before {
+    display: none;
   }
 }
 
