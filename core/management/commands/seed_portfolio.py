@@ -14,17 +14,17 @@ def run_canonical_seed():
     """Seeds the database with Sakib's 100% verified, evidence-backed portfolio content."""
     # 1. Site Settings (Update or Create Singleton)
     settings_defaults = {
-        "site_name": "Sakib // AI Systems & Full-Stack",
+        "site_name": "sakib.dev",
         "full_name": "Md Najmus Sakib Rahatul",
-        "role_title": "AI Systems & Local LLM Builder · Full-Stack Engineer",
+        "role_title": "Aspiring AI Engineer · Full-Stack Developer",
         "tagline": (
-            "Architecting memory-budgeted local AI routers, multi-agent MCP workflows, "
-            "production Next.js & Django web platforms, and ESP32-S3 Edge-AI hardware."
+            "Building production Next.js & Django web platforms, ESP32-S3 embedded signal-processing hardware, "
+            "and automated 3D/video production pipelines."
         ),
-        "hero_photo_url": "https://avatars.githubusercontent.com/u/166808901?v=4",
+        "hero_photo_url": "/static/img/brand/sakib-portrait.webp",
         "resume_url": "/cv/",
-        "primary_email": "mdnajmussakib2003@gmail.com",
-        "secondary_email": "md.najmus.sakib.rahatul.2005@gmail.com",
+        "primary_email": "md.najmus.sakib.rahatul.2005@gmail.com",
+        "secondary_email": "mdnajmussakib2003@gmail.com",
         "whatsapp_number": "8801615869724",
         "github_url": "https://github.com/Sakib20050413",
         "linkedin_url": "https://www.linkedin.com/in/md-najmus-sakib-rahatul-559a85285/",
@@ -37,18 +37,17 @@ def run_canonical_seed():
         "upwork_url": "",
         "fiverr_url": "",
         "credly_url": "",
-        "seo_title": "Md Najmus Sakib Rahatul — AI Systems, Local LLMs & Full-Stack Engineer",
+        "seo_title": "Md Najmus Sakib Rahatul — Aspiring AI Engineer & Full-Stack Developer",
         "seo_description": (
-            "Portfolio of Md Najmus Sakib Rahatul (BAIUST CSE): On-device GGUF AI routing & MCP agent systems, "
-            "shipped Next.js 16 & Django 5 web platforms, ESP32-S3 TinyML hardware, and 3D NVENC pipelines."
+            "Portfolio of Md Najmus Sakib Rahatul (BAIUST CSE): Full-Stack Next.js 16 & Django 5 web applications, "
+            "ESP32-S3 embedded signal-processing hardware, and automated 3D/video engineering."
         ),
         "theme_toggle_enabled": True,
         "show_exploring_section": True,
-        "exploring_title": "On-Device Multi-Model AI & Edge DSP",
+        "exploring_title": "Applied AI & Edge Learning Path",
         "exploring_text": (
-            "Designing a cross-device memory-budgeted local AI engine where a ~398 MB resident Q4_K_M GGUF "
-            "Master Router hot-swaps task-specialist micro-models from disk within strict <1 GB mobile and "
-            "6 GB VRAM desktop pools (llama.cpp / Colibri MoE), alongside 512-point FFT & esp-dl on ESP32-S3."
+            "Building strong foundations in applied AI engineering—working with Python ML libraries, real-time "
+            "embedded signal processing (512-point FFT & esp-dl on ESP32-S3), and full-stack software architecture."
         ),
     }
     SiteSettings.objects.update_or_create(id=1, defaults=settings_defaults)
@@ -122,19 +121,18 @@ def run_canonical_seed():
             ],
         ),
         (
-            "AI Systems, Local LLMs & 3D Media",
+            "AI / ML & 3D Media Automation",
             4,
             [
-                ("Local LLM Quantization (GGUF)", "Used in projects", 1),
-                ("llama.cpp & Colibri MoE", "Used in projects", 2),
-                ("Model Context Protocol (MCP)", "Used in projects", 3),
-                ("Kokoro-82M & faster-whisper", "Used in projects", 4),
-                ("Blender 5.3 Python (bpy)", "Used in projects", 5),
-                ("Skia 2D & FFmpeg NVENC", "Used in projects", 6),
-                ("SQLite FTS5 & RAG Retrieval", "Used in projects", 7),
-                ("Unsloth LoRA Fine-Tuning", "Learning", 8),
-                ("PyTorch Fundamentals", "Learning", 9),
-                ("Three.js & GSAP/Lenis", "Used in projects", 10),
+                ("Three.js & WebGL", "Used in projects", 1),
+                ("GSAP & Lenis Motion", "Used in projects", 2),
+                ("Blender 5.3 Python (bpy)", "Used in projects", 3),
+                ("Skia 2D & FFmpeg NVENC", "Used in projects", 4),
+                ("faster-whisper & TTS Audio", "Used in projects", 5),
+                ("NumPy & Pandas", "Used in projects", 6),
+                ("PyTorch Fundamentals", "Learning", 7),
+                ("LLM API & Tool Integration", "Used in projects", 8),
+                ("RAG & Vector Search", "Learning", 9),
             ],
         ),
         (
@@ -281,33 +279,6 @@ def run_canonical_seed():
             "upvotes": 34,
         },
         {
-            "title": "AetherSwap — Memory-Budgeted On-Device Multi-Model AI Router",
-            "slug": "aetherswap-local-ai-router",
-            "category": "AI_ML",
-            "summary": "Cross-device local AI architecture hot-swapping quantized GGUF specialist micro-models via a ~398 MB resident Master Router within <1 GB mobile & 6 GB GPU pools.",
-            "description": (
-                "Problem & Motivation:\n"
-                "Running capable multi-domain AI locally on everyday smartphones (6–12 GB shared RAM) and mid-range PCs "
-                "(6 GB VRAM / 16 GB RAM) fails when monolithic models exceed resident memory or rely on paid cloud APIs.\n\n"
-                "Architecture & Capstone R&D Blueprint:\n"
-                "Conceived a unified single-chat orchestrator backed by a Policy/RBAC Gate and a pinned ~398 MB Q4_K_M GGUF "
-                "Master Router (SmolLM2-360M / Qwen2.5-0.5B) that classifies user intent and dynamically streams/swaps "
-                "task-specific specialist micro-models (Code, Signal-DSP, Motion/3D, Bilingual SQL) from flash/SSD into RAM.\n\n"
-                "Hardware Profiles & Current Status:\n"
-                "Designed around two shared runtime profiles—Mobile Edge (~1024 MB active ceiling via llama.cpp Metal/NPU) "
-                "and Desktop Workstation (GTX 1060 6 GB Vulkan + Colibri MoE expert streaming + SQLite FTS5 procedural recall). "
-                "Currently in active BAIUST Capstone & local Python orchestrator R&D."
-            ),
-            "tech_stack_csv": "Python, GGUF Q4_K_M, llama.cpp, Colibri MoE, SQLite FTS5, MCP Routing, Unsloth LoRA",
-            "repo_url": "https://github.com/Sakib20050413",
-            "live_url": "",
-            "cover_image_url": "/static/img/projects/ai-router-arch.webp",
-            "order": 5,
-            "featured": True,
-            "status": "Research",
-            "upvotes": 46,
-        },
-        {
             "title": "StormNet-Nano — IoT Rural Lightning Early Warning Box",
             "slug": "iot-rural-lightning-early-warning",
             "category": "EMBEDDED",
@@ -328,7 +299,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/IoT-Rural-Lightning-Early-Warning-System",
             "live_url": "",
             "cover_image_url": "/static/img/projects/stormnet-nano-3d.webp",
-            "order": 6,
+            "order": 5,
             "featured": True,
             "status": "Research",
             "upvotes": 41,
@@ -354,7 +325,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap",
             "live_url": "",
             "cover_image_url": "/static/img/projects/wingbeat-tinynet-3d.webp",
-            "order": 7,
+            "order": 6,
             "featured": True,
             "status": "Research",
             "upvotes": 52,
@@ -375,7 +346,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/smartspend_core",
             "live_url": "https://smartspendcore.vercel.app/",
             "cover_image_url": "/static/img/projects/smartspend.webp",
-            "order": 8,
+            "order": 7,
             "featured": False,
             "status": "Completed",
             "upvotes": 23,
@@ -397,7 +368,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/ICT_Fest_Hackathon_Preliminary",
             "live_url": "",
             "cover_image_url": "",
-            "order": 9,
+            "order": 8,
             "featured": False,
             "status": "Completed",
             "upvotes": 21,
@@ -418,7 +389,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/Library-Management-System",
             "live_url": "",
             "cover_image_url": "",
-            "order": 10,
+            "order": 9,
             "featured": False,
             "status": "Completed",
             "upvotes": 18,
@@ -500,7 +471,7 @@ def run_canonical_seed():
         for role, org, period, desc, badge, ord_num in experiences_data
     ])
 
-    # 6. Verified LinkedIn Certifications & Transparent In-Progress Tracks (ZERO Fake Links!)
+    # 6. Verified Ready Certificates ONLY (Zero In-Progress / Unverified Filler!)
     Certificate.objects.all().delete()
     certificates_data = [
         (
@@ -510,30 +481,6 @@ def run_canonical_seed():
             "LinkedIn Treasury #949028609",
             "https://www.linkedin.com/in/md-najmus-sakib-rahatul-559a85285/overlay/Certifications/949028609/treasury/?profileId=ACoAAEVkdNUBPvaLr_e0vMEZH9pVOIQ1gMrADeY",
             1,
-        ),
-        (
-            "CS50's Introduction to Programming with Python (CS50P)",
-            "HarvardX · Active Course Track",
-            "In Progress (2026)",
-            "Self-Paced OpenCourseWare",
-            "https://cs50.harvard.edu/python/",
-            2,
-        ),
-        (
-            "CS50's Introduction to Artificial Intelligence with Python (CS50AI)",
-            "HarvardX · Active Course Track",
-            "In Progress (2026)",
-            "Self-Paced OpenCourseWare",
-            "https://cs50.harvard.edu/ai/",
-            3,
-        ),
-        (
-            "CS50's Web Programming with Python and JavaScript (CS50W)",
-            "HarvardX · Active Course Track",
-            "In Progress (2026)",
-            "Self-Paced OpenCourseWare",
-            "https://cs50.harvard.edu/web/",
-            4,
         ),
     ]
 

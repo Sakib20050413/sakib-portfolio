@@ -1,37 +1,39 @@
-# DESIGN.md — Sakib Portfolio (Atelier Neural Studio v3.0)
+# DESIGN.md — Sakib Portfolio (3D Spatial Studio v4.0 — Clean-Room Moncy Architecture)
 
 ## 1. Brand Identity, Positioning & Visual Philosophy
-- **Direction:** **Atelier Neural Studio v3.0** — uniting **Anthropic / Cursor / Linear** AI-native architectural clarity with **Dennis Snellenberg / Rauno** Swiss-editorial typography and real local 3D/Skia/NVENC studio motion films.
-- **Bespoke Brand Mark ("Neural Routing Prism `S // N`"):**
-  - Mathematical `64×64` golden-grid geometric SVG monogram (`static/img/brand/sakib-mark.svg` & `sakib-mark-light.svg`): interlocking parallel S-ribbons bridged across a central terracotta Master-Router nexus node (`#C84B28`), automatically inverting between Warm Mineral Paper (`#F5F3EC`) and Dark Carbon (`#0D0D0C`), paired with a `1200×630` Skia-rendered OpenGraph brand card (`sakib-og-card.webp`).
-- **3 Hardware-Encoded Studio Videos (`static/video/`, GTX 1060 `h264_nvenc` `bt709` `yuv420p` `+faststart`, `video-audit` PASS):**
-  1. `sakib-studio-showreel.mp4` (`1280×800`, `12.0s` @ `30fps` loop): 4-act studio reel combining headless Blender 5.3.0 EEVEE 3D Neural Compute Core, live `AetherSwap` GGUF router telemetry, parallax shipped web platforms, and real `VAULT ZERO` cinema + `ESP32-S3` 512-pt FFT spectrum, with interactive 4-chapter scrub tabs & full-screen Cinema Theatre Modal.
-  2. `ai-memory-router.mp4` (`1280×720`, `8.0s` @ `30fps` loop): Live Skia architectural simulation inside `01 / AI Architecture & Local LLM Lab`.
-  3. `vault-3d-pipeline.mp4` (`1280×800`, `8.8s` @ `30fps` loop): Real rendered cinema montage cut from Sakib's `VAULT ZERO` & `Vault & Signal` films playing inline inside Flagship Card #04.
-- **Zero-AI-Slop Guarantees:** Zero `#6366f1` purple/neon glow gradients, zero emoji icons, zero fake proficiency `%` meters, zero generic 3-card equal shadow rows, zero broken images, and 100% honest separation of shipped systems vs. active R&D (`Research`).
+- **Direction:** **3D Animated Spatial Studio Portfolio (v4.0)** — a 100% clean-room original reconstruction inspired by the spatial cadence of `moncy.dev` (dual live WebGL canvases, minimal fixed navbar with double-roll hover links, fixed floating social rail & floating resume pill, corner-bracket dashed discipline cards, glowing vertical scroll career spine, horizontal project track, and interactive 3D physics tech spheres), engineered cleanly from scratch using MIT/free `Three.js v0.170.0` + `Lenis` (no proprietary assets, no GSAP Club trial plugins).
+- **Honest Positioning:** `Aspiring AI Engineer · Full-Stack Developer` (BAIUST CSE Level 3, Term 2 — Cumilla, BD). Zero fabricated claims, zero unbuilt AI concepts (`AetherSwap` removed), zero uncompleted `In Progress` certificates.
+- **Original Visual & 3D Media Assets (`static/img/brand/` & `static/video/`):**
+  - `sakib-3d-avatar.webp` (`40.4 KB`, `900×900`) + `sakib-3d-depth.webp` (`8.5 KB`, `900×900`): Original Pixar/Spline-grade 3D bust modeled after Sakib's real likeness & slate-blue blazer, rendered in real-time via a custom GLSL depth-map parallax & cursor-tracking terracotta/slate rim-light shader inside **WebGL Canvas #1 (`#heroAvatarCanvas`)**.
+  - `sakib-portrait.webp` (`57.2 KB`, `840×840`): Sakib's real dramatic dark-studio portrait from his Google profile (`md.najmus.sakib.rahatul.2005@gmail.com`), switchable live on the Hero stage (`3D Avatar ⇄ Real Photo` with smooth volumetric dome parallax) and framed prominently inside `#about`.
+  - `sakib-mark.svg` / `sakib-mark-light.svg`: Geometric `S // N` monogram logo mark + `sakib-og-card.webp` OpenGraph card.
+  - `vault-3d-pipeline.mp4`: Real rendered hardware-encoded `h264_nvenc` cinema montage playing live inside Project #04 (`Automated AI Video & 3D Motion Pipeline`).
+- **Zero-AI-Slop Guarantees:** Zero `#6366f1` purple neon slop, zero fake proficiency `%` meters, zero broken images, zero unverified claims, and full light/dark parity.
 
-## 2. Dual-Theme Token System (WCAG 2.2 AA/AAA)
-| Token | Warm Mineral Paper (`light`) | Dark Carbon (`dark`) | Usage |
+## 2. Dual-Theme Token System (Harmonized to Sakib's Slate Blazer Portrait)
+| Token | Obsidian Studio (`dark`, default) | Warm Paper (`light`) | Usage |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#F5F3EC` | `#0D0D0C` | Primary page canvas |
-| `--bg-elevated` | `#FAF9F5` | `#141412` | Subtle architectural shells |
-| `--surface` | `#FFFFFF` | `#181816` | Interactive simulator & sheets |
-| `--mat` | `#E8E5DC` | `#1E1E1B` | Double-bezel museum frames |
-| `--ink` | `#121210` | `#F3F1EA` | Display headings & proficient skills |
-| `--ink-2` | `#4A4A45` | `#A8A69E` | Editorial prose & descriptions |
-| `--ink-3` | `#72716A` | `#7A7870` | Monospace indices, clocks, metadata |
-| `--accent` | `#C84B28` | `#E2633E` | Terracotta routing nexus & live links |
-| `--ok` | `#1D7A4C` | `#38BD7E` | Live status & RBAC/memory verification |
+| `--bg` | `#050506` | `#F4F2EC` | Primary page canvas |
+| `--bg-2` | `#0C0D10` | `#EAE7DF` | Secondary containers & sheets |
+| `--surface` | `#121419` | `#FFFFFF` | Cards & interactive panels |
+| `--ink` | `#F4F2EE` | `#111214` | Display headings & primary copy |
+| `--ink-2` | `#A6AAB3` | `#4B4E56` | Editorial prose & descriptions |
+| `--ink-3` | `#6E737E` | `#747780` | Technical mono indices & metadata |
+| `--accent` | `#E55C34` | `#C84B28` | Terracotta ember rim & primary CTAs |
+| `--accent-2` | `#7FA6CC` | `#3A5E82` | Slate steel harmonized to blazer |
 
-## 3. Typography & Structural Rhythm
-- **Editorial Serif Accent:** `Instrument Serif` (italic emphasis).
-- **Display & Body:** `DM Sans` (`400–700`, `-0.042em` display tracking).
+## 3. Typography & 10-Section Spatial Flow
+- **Display & Headings:** `Syne` (`700–800`, crisp architectural tracking).
+- **UI & Body:** `Geist` / `Plus Jakarta Sans` (`400–600`).
 - **Technical Monospace:** `IBM Plex Mono` (`400–500`, tabular numerals).
-- **Page Flow:**
-  1. Sticky Studio Header with dynamic Brand Sigil + `⌘K` Quick Jump + Paper/Carbon toggle.
-  2. Refined Top Status & Discipline Pill Rail + Asymmetric 12-Col Hero (Editorial Pitch + Double-Bezel Live Showreel Monitor) + 4-Column "What I Actually Engineer" Architectural Strip.
-  3. `01 / AI Architecture & Local LLM Lab` (`AetherSwap` live video + interactive Mobile `1024 MB` / Desktop `6144 MB` memory-swap router sandbox).
-  4. `02 / Selected Work & Research` (`10` verified projects: 4 museum gallery cards incl. inline video reel + 6 Dennis Snellenberg floating-cursor archive rows + smart category auto-collapse).
-  5. `03 / Background, Experience & Verified Credentials` (sticky left card + Swiss ledger).
-  6. `04 / Technical Capabilities` (6-category honestly scoped ledger + live search).
-  7. `05 / Deep-Carbon Closing Stage` (Brand Seal + magnetic terracotta orb + direct channels + verified socials + AJAX contact form + `/cv/`, `/privacy/`, `/terms/`).
+- **Spatial Architecture:**
+  1. Cinema Preloader Curtain (`#preloader`, auto-dismisses smoothly).
+  2. Spring Magnetic Studio Cursor (`#studioCursor`, desktop fine-pointer only).
+  3. Minimal Frosted Fixed Header (Brand mark, copyable `md.najmus.sakib.rahatul.2005@gmail.com`, double-roll `ABOUT / WORK / CONTACT`, `⌘K`, Theme Toggle).
+  4. Fixed Floating Left Social Rail + Floating Bottom-Right `RESUME ↗` Pill (with guaranteed `88px` desktop gutter across every `.shell` so zero content overlaps).
+  5. **100svh 3D Human-Face Avatar Hero Stage (`Canvas #1`)**: Orbiting studio halo rings, dust embers, kinetic alternating slot-machine role switcher (`AI ENGINEER ⇄ FULL-STACK`), live `3D Avatar ⇄ Real Photo` pill toggle.
+  6. **About Me (`#about`)**: Real studio portrait stage + factual engineering introduction + quick stats + ATS Resume & WhatsApp floating pills.
+  7. **What I Do (`#whatido`)**: Dual corner-bracket dashed studio panels (`01 // FULL-STACK WEB — DEVELOP` & `02 // APPLIED AI, EDGE & 3D — ENGINEER`).
+  8. **My Career & Experience (`#career`)**: 3-column layout with glowing scroll-synced vertical spine + verified LinkedIn credential card (`Certificate of Appreciation — Volunteer (CSE Spring Fest 2026)`, Treasury `#949028609`).
+  9. **My Work (`#work`)**: Horizontal snap-scroll showcase across **9 verified real projects** with category filter pills (`All (9)`, `Full-Stack`, `Embedded & Edge AI`, `3D & Video`), live inline video on Card #04, Slide-Over Case Study Sheet, and upvote API.
+  10. **My Tech Stack (`#techstack`, `Canvas #2`) + Contact (`#contact`)**: Interactive 3D physics arena with 18 colliding metallic/ceramic tech spheres + searchable 6-category evidence ledger + 3-column Contact footer with AJAX form, honeypot, and rate limiting.
