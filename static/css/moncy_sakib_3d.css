@@ -104,20 +104,40 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
-/* Soft Volumetric Character Shoulder Rim Aura (Replaces Spinning Rings!) */
+/* Fixed Full-Viewport 3D Character Stage (Spans Hero -> About -> What I Do like moncy.dev!) */
+.character-stage-fixed {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform, opacity;
+  overflow: hidden;
+}
+
+.character-stage-fixed #heroAvatarCanvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: block;
+}
+
+/* Soft Volumetric Character Shoulder Rim Aura (Synced with 3D Character!) */
 .character-rim-aura {
   position: absolute;
   top: 52%;
   left: 50%;
-  width: clamp(320px, 42vw, 560px);
-  height: clamp(320px, 42vw, 560px);
+  width: clamp(320px, 44vw, 580px);
+  height: clamp(320px, 44vw, 580px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 48%, rgba(229, 92, 52, 0.24) 0%, rgba(127, 166, 204, 0.16) 40%, rgba(5, 5, 6, 0) 72%);
-  filter: blur(42px);
+  background: radial-gradient(circle at 50% 48%, rgba(229, 92, 52, 0.28) 0%, rgba(127, 166, 204, 0.18) 42%, rgba(5, 5, 6, 0) 72%);
+  filter: blur(46px);
   pointer-events: none;
-  z-index: 0;
-  transition: opacity 0.4s ease;
+  z-index: 1;
+  will-change: transform, opacity;
 }
 
 html[data-theme="light"] .character-rim-aura {
@@ -438,6 +458,7 @@ html[data-theme="light"] .studio-nav {
    ========================================================================== */
 .hero-3d-stage {
   position: relative;
+  z-index: 6;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -445,7 +466,41 @@ html[data-theme="light"] .studio-nav {
   justify-content: center;
   overflow: hidden;
   padding: 5.25rem 0 2rem;
-  background: radial-gradient(circle at 50% 48%, rgba(127, 166, 204, 0.11) 0%, rgba(229, 92, 52, 0.06) 28%, var(--bg) 68%);
+  background: transparent;
+}
+
+.stage-transparent-section {
+  position: relative;
+  z-index: 6;
+  background: transparent;
+}
+
+.stage-solid-section {
+  position: relative;
+  z-index: 12;
+  background-color: var(--bg);
+}
+
+/* Compact Editorial Portrait Pill inside Desktop #about (Coexists with Live 3D Character on Left!) */
+.about-author-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--rule-strong);
+}
+
+.about-author-chip img {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center top;
+  border: 1.5px solid var(--accent);
 }
 
 @media (min-width: 1024px) {
@@ -879,59 +934,119 @@ html[data-theme="light"] .studio-nav {
   cursor: grabbing;
 }
 
-/* Borderless Swiss Architectural Skill Index (Eliminates Generic 6-Box Card Slop!) */
-.skill-ledger-row {
+/* Refined Interactive Capability Showcase (Replaces Dry Dot-Lines & Clunky Box Walls!) */
+.cap-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
-  padding: 1.35rem 0;
-  border-top: 1px solid var(--rule);
-  transition: border-color 0.2s ease;
-}
-
-.skill-ledger-row:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-
-.skill-ledger-row:hover {
-  border-top-color: var(--accent);
+  gap: 1.75rem;
 }
 
 @media (min-width: 900px) {
-  .skill-ledger-row {
-    grid-template-columns: 300px 1fr;
-    gap: 2.25rem;
-    align-items: baseline;
+  .cap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
   }
 }
 
-.skill-ledger-list {
+.cap-panel {
+  position: relative;
+  padding: 1.5rem 0 1.35rem;
+  border-top: 1px solid var(--rule-strong);
+  transition: border-color 0.25s ease;
+}
+
+.cap-panel::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 34px;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cap-panel:hover {
+  border-top-color: var(--rule-strong);
+}
+
+.cap-panel:hover::before {
+  width: 100%;
+}
+
+.cap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.cap-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(229, 92, 52, 0.28);
+  flex-shrink: 0;
+}
+
+.cap-chips-wrap {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 1.1rem;
-  row-gap: 0.45rem;
+  gap: 0.5rem;
 }
 
-.skill-text-token {
+.cap-skill-badge {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  transition: color 0.18s ease;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.81rem;
+  line-height: 1.2;
+  background: var(--surface-glass);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.skill-text-token::after {
-  content: "·";
-  margin-left: 0.8rem;
-  color: var(--rule-strong);
-  font-weight: 400;
+.cap-skill-badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
 }
 
-.skill-text-token:last-child::after {
-  content: "";
-  margin-left: 0;
+.cap-skill-badge.is-proficient {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--rule-strong);
+}
+
+.cap-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.cap-dot-pro {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(229, 92, 52, 0.7);
+}
+
+.cap-dot-used {
+  background: var(--accent-2);
+}
+
+.cap-dot-learn {
+  border: 1.5px solid var(--ink-3);
+  background: transparent;
 }
 
 /* ==========================================================================
@@ -1060,17 +1175,18 @@ html[data-theme="light"] .studio-nav {
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .role-slot-track,
-  .preloader-marquee {
-    animation: none !important;
-  }
-  .reveal-glide {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Explicit user motion pause (never silently killed by Windows MinAnimate=0!) */
+html[data-motion="reduced"] .role-slot-track,
+html[data-motion="reduced"] .preloader-marquee {
+  animation: none !important;
+}
+html[data-motion="reduced"] .reveal-glide {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

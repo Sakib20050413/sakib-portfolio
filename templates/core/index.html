@@ -39,13 +39,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="{% static 'css/moncy_sakib_3d.css' %}?v=20261209v41" />
+  <link rel="stylesheet" href="{% static 'css/moncy_sakib_3d.css' %}?v=20261210v50" />
 
-  <!-- Native ES Importmap for Three.js v0.170.0 -->
+  <!-- Native ES Importmap for Three.js v0.170.0 + Addons (GLTFLoader & RoomEnvironment) -->
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     }
   }
   </script>
@@ -202,17 +203,20 @@
   <!-- Top Spatial Scroll Progress Hairline -->
   <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
 
+  <!-- =========================================================================
+       FIXED REAL RIGGED 3D CHARACTER & WORKSTATION STAGE (Canvas #1)
+       Spans smoothly across Hero -> About -> What I Do (Seated Typing Desk) -> Exits into Career!
+       ========================================================================= -->
+  <div id="characterStageWrap" class="character-stage-fixed" aria-hidden="true">
+    <div id="characterRimAura" class="character-rim-aura"></div>
+    <canvas id="heroAvatarCanvas" aria-label="Interactive rigged 3D character of Md Najmus Sakib Rahatul"></canvas>
+  </div>
+
   <main>
     <!-- =========================================================================
-         4. HERO STAGE — 100VH RIGID NON-DEFORMING 3D SAKIB CHARACTER (Canvas #1)
+         4. HERO STAGE — 100VH REAL RIGGED 3D SAKIB CHARACTER (Stage 1)
          ========================================================================= -->
     <section id="landingDiv" class="hero-3d-stage">
-      <!-- Volumetric Studio Rim-Light Aura behind 3D Character Shoulders (Zero Spinning Rings!) -->
-      <div id="characterRimAura" class="character-rim-aura" aria-hidden="true"></div>
-
-      <!-- Real-Time Three.js Non-Deforming 3D Character Stage -->
-      <canvas id="heroAvatarCanvas" aria-label="Interactive 3D character of Md Najmus Sakib Rahatul"></canvas>
-
       <div class="hero-overlay-grid">
         <!-- Left Flank: Greeting + Full Name -->
         <div id="heroLeftFlank" class="space-y-3 text-center lg:text-left" style="will-change: transform, opacity;">
@@ -225,7 +229,7 @@
           </div>
         </div>
 
-        <!-- Center Stage Window for 3D Human Character -->
+        <!-- Center Stage Window for Live 3D Rigged Character -->
         <div class="hero-center-spacer" aria-hidden="true"></div>
 
         <!-- Right Flank: Kinetic Alternating Role Slot-Machine -->
@@ -244,7 +248,7 @@
         </div>
       </div>
 
-      <!-- Clean Focused Primary CTA (Hick's Law & Von Restorff Isolation — No Double Avatar Toggle!) -->
+      <!-- Clean Focused Primary CTA -->
       <div class="hero-bottom-controls">
         <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">
           <span>Explore My Work</span>
@@ -255,14 +259,14 @@
     </section>
 
     <!-- =========================================================================
-         5. ABOUT ME — REAL STUDIO PORTRAIT + BORDERLESS EDITORIAL SPEC STRIP
+         5. ABOUT ME — LIVE 3D CHARACTER GLIDES LEFT (Stage 2) + REAL PORTRAIT & STORY RIGHT
          ========================================================================= -->
-    <section id="about" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
+    <section id="about" class="py-24 sm:py-32 stage-transparent-section reveal-glide">
       <div class="shell">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <!-- Left 5 Cols: Sakib's Real Dramatic Studio Portrait -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left 5 Cols: Open 3D Character Stage Window on Desktop; Full Real Portrait on Mobile! -->
           <div class="lg:col-span-5">
-            <div class="portrait-stage-frame">
+            <div class="portrait-stage-frame lg:hidden">
               <img
                 src="{% static 'img/brand/sakib-portrait.webp' %}"
                 alt="{{ settings.full_name }} personal studio portrait"
@@ -275,11 +279,29 @@
                 <span style="color: var(--accent);">● OPEN FOR ROLES</span>
               </div>
             </div>
+            <div class="hidden lg:block min-h-[420px]" aria-hidden="true"></div>
           </div>
 
-          <!-- Right 7 Cols: Clean Editorial Story + Borderless Architectural Specs (Zero Box Clutter!) -->
+          <!-- Right 7 Cols: Editorial Story + Real Studio Author Chip + Borderless Specs -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">ABOUT ME</div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">ABOUT ME</div>
+              <!-- Real Studio Portrait Author Pill visible cleanly on Desktop right beside About! -->
+              <div class="hidden lg:inline-flex about-author-chip">
+                <img
+                  src="{% static 'img/brand/sakib-portrait.webp' %}"
+                  alt="{{ settings.full_name }} studio portrait"
+                  width="108"
+                  height="108"
+                  loading="eager"
+                />
+                <div class="leading-tight">
+                  <div class="text-xs font-semibold" style="color: var(--ink);">Md Najmus Sakib Rahatul</div>
+                  <div class="font-mono-tech text-[10.5px] mt-0.5" style="color: var(--accent);">● Open for Internships &amp; Remote Roles</div>
+                </div>
+              </div>
+            </div>
+
             <h2 class="font-display-3d text-3xl sm:text-5xl font-bold tracking-tight leading-tight m-0" style="color: var(--ink);">
               Building real full-stack products &amp; practical edge hardware.
             </h2>
@@ -292,7 +314,7 @@
             </p>
             {% endif %}
 
-            <!-- Borderless Architectural Spec Strip (Gestalt Proximity + Zero Boxy AI Slop) -->
+            <!-- Borderless Architectural Spec Strip -->
             <div class="about-spec-strip">
               <div class="about-spec-item">
                 <div class="font-mono-tech text-[10.5px] uppercase tracking-widest" style="color: var(--ink-3);">Education</div>
@@ -311,7 +333,7 @@
               </div>
             </div>
 
-            <!-- Single Primary Focal CTA + Clean Editorial Text Links (Von Restorff Isolation) -->
+            <!-- Single Primary Focal CTA + Clean Editorial Text Links -->
             <div class="flex flex-wrap items-center gap-6 pt-1">
               <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">View Shipped Projects →</a>
               <a href="/cv/" class="inline-editorial-link hover-target">Printable ATS Resume ↗</a>
@@ -325,90 +347,94 @@
     </section>
 
     <!-- =========================================================================
-         6. WHAT I DO — SIGNATURE DASHED CORNER-BRACKET INTERACTIVE PANELS
+         6. WHAT I DO — 3D SAKIB SEATED TYPING AT GLOWING DESK LEFT (Stage 3) + DASHED CARDS RIGHT
          ========================================================================= -->
-    <section id="whatido" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
-      <div class="shell space-y-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">CORE DISCIPLINES</div>
-            <h2 class="font-display-3d text-4xl sm:text-6xl font-bold tracking-tight m-0 mt-2">
-              WHAT <span style="color: var(--accent-2);">I DO</span>
-            </h2>
+    <section id="whatido" class="py-24 sm:py-32 stage-transparent-section reveal-glide">
+      <div class="shell">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left 6 Cols: Open Live 3D Seated Desk & Typing Workstation Stage + Title -->
+          <div class="lg:col-span-6 flex flex-col justify-between lg:min-h-[560px]">
+            <div>
+              <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">CORE DISCIPLINES</div>
+              <h2 class="font-display-3d text-4xl sm:text-6xl font-bold tracking-tight m-0 mt-2">
+                WHAT<br /><span style="color: var(--accent-2);">I DO</span>
+              </h2>
+            </div>
+            <p class="text-sm max-w-xs m-0 mt-6 lg:mt-auto" style="color: var(--ink-2);">
+              Focused on dependable full-stack architecture, embedded DSP prototypes, and automated 3D media pipelines.
+            </p>
           </div>
-          <p class="text-sm max-w-md m-0" style="color: var(--ink-2);">
-            Focused on dependable software architecture, clean responsive interfaces, embedded DSP prototypes, and automated media workflows.
-          </p>
-        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <!-- Card 1: DEVELOP -->
-          <article class="dashed-box hover-target">
-            <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
-            <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-tech text-xs" style="color: var(--accent);">01 // FULL-STACK WEB</span>
-                <span class="font-mono-tech text-xs" style="color: var(--ink-3);">LIVE DEPLOYMENTS</span>
-              </div>
-              <h3 class="font-display-3d text-3xl sm:text-4xl font-bold m-0">DEVELOP</h3>
-              <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--ink-2);">
-                Designing and shipping complete web applications from PostgreSQL schema design and REST APIs to responsive frontends, authentication, and Vercel cloud deploys.
-              </p>
-              <div class="pt-3">
-                <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2.5" style="color: var(--ink-3);">Skillset &amp; tools</div>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tag-chip">Next.js 16</span>
-                  <span class="tag-chip">TypeScript</span>
-                  <span class="tag-chip">Django 5</span>
-                  <span class="tag-chip">FastAPI</span>
-                  <span class="tag-chip">PostgreSQL</span>
-                  <span class="tag-chip">Prisma ORM</span>
-                  <span class="tag-chip">Supabase &amp; Neon</span>
-                  <span class="tag-chip">Tailwind CSS</span>
-                  <span class="tag-chip">Docker</span>
+          <!-- Right 6 Cols: Iconic Stacked Moncy Corner-Bracket Dashed Panels -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Card 1: DEVELOP -->
+            <article class="dashed-box hover-target">
+              <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
+              <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-tech text-xs" style="color: var(--accent);">01 // FULL-STACK WEB</span>
+                  <span class="font-mono-tech text-xs" style="color: var(--ink-3);">LIVE DEPLOYMENTS</span>
+                </div>
+                <h3 class="font-display-3d text-2xl sm:text-3xl font-bold m-0">DEVELOP</h3>
+                <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--ink-2);">
+                  Designing and shipping complete web applications from PostgreSQL schema design and REST APIs to responsive frontends, authentication, and Vercel cloud deploys.
+                </p>
+                <div class="pt-2">
+                  <div class="font-mono-tech text-[10.5px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Skillset &amp; tools</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="tag-chip">Next.js 16</span>
+                    <span class="tag-chip">TypeScript</span>
+                    <span class="tag-chip">Django 5</span>
+                    <span class="tag-chip">FastAPI</span>
+                    <span class="tag-chip">PostgreSQL</span>
+                    <span class="tag-chip">Prisma ORM</span>
+                    <span class="tag-chip">Supabase &amp; Neon</span>
+                    <span class="tag-chip">Tailwind CSS</span>
+                    <span class="tag-chip">Docker</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Card 2: ENGINEER (AI, Hardware & 3D Media) -->
-          <article class="dashed-box hover-target">
-            <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
-            <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-tech text-xs" style="color: var(--accent-2);">02 // APPLIED AI, EDGE &amp; 3D</span>
-                <span class="font-mono-tech text-xs" style="color: var(--ink-3);">HARDWARE + MOTION</span>
-              </div>
-              <h3 class="font-display-3d text-3xl sm:text-4xl font-bold m-0">ENGINEER</h3>
-              <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--ink-2);">
-                Exploring applied AI engineering alongside dual-core ESP32-S3 sensor fusion (512-pt Radix-2 FFT &amp; esp-dl) and programmatic Blender 5.3, Skia &amp; GPU NVENC video automation.
-              </p>
-              <div class="pt-3">
-                <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2.5" style="color: var(--ink-3);">Skillset &amp; tools</div>
-                <div class="flex flex-wrap gap-2">
-                  <span class="tag-chip">Python</span>
-                  <span class="tag-chip">ESP32-S3 C++</span>
-                  <span class="tag-chip">512-Pt FFT</span>
-                  <span class="tag-chip">Three.js &amp; WebGL</span>
-                  <span class="tag-chip">Blender 5.3 bpy</span>
-                  <span class="tag-chip">FFmpeg NVENC</span>
-                  <span class="tag-chip">faster-whisper</span>
-                  <span class="tag-chip">KiCad PCB</span>
-                  <span class="tag-chip">PyTorch (Learning)</span>
+            <!-- Card 2: ENGINEER (AI, Hardware & 3D Media) -->
+            <article class="dashed-box hover-target">
+              <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
+              <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono-tech text-xs" style="color: var(--accent-2);">02 // APPLIED AI, EDGE &amp; 3D</span>
+                  <span class="font-mono-tech text-xs" style="color: var(--ink-3);">HARDWARE + MOTION</span>
+                </div>
+                <h3 class="font-display-3d text-2xl sm:text-3xl font-bold m-0">ENGINEER</h3>
+                <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--ink-2);">
+                  Exploring applied AI engineering alongside dual-core ESP32-S3 sensor fusion (512-pt Radix-2 FFT &amp; esp-dl) and programmatic Blender 5.3, Skia &amp; GPU NVENC video automation.
+                </p>
+                <div class="pt-2">
+                  <div class="font-mono-tech text-[10.5px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Skillset &amp; tools</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="tag-chip">Python</span>
+                    <span class="tag-chip">ESP32-S3 C++</span>
+                    <span class="tag-chip">512-Pt FFT</span>
+                    <span class="tag-chip">Three.js &amp; WebGL</span>
+                    <span class="tag-chip">Blender 5.3 bpy</span>
+                    <span class="tag-chip">FFmpeg NVENC</span>
+                    <span class="tag-chip">faster-whisper</span>
+                    <span class="tag-chip">KiCad PCB</span>
+                    <span class="tag-chip">PyTorch (Learning)</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         7. MY CAREER, EXPERIENCE & VERIFIED CERTIFICATE (GLOWING VERTICAL SPINE)
+         7. MY CAREER, EXPERIENCE & VERIFIED CERTIFICATE (Stage 4: Solid Surface Enters!)
          ========================================================================= -->
-    <section id="career" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
+    <section id="career" class="py-20 sm:py-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell space-y-14">
         <div class="text-center space-y-2 max-w-2xl mx-auto">
           <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">JOURNEY &amp; VERIFIED CREDENTIALS</div>
@@ -482,7 +508,7 @@
     <!-- =========================================================================
          8. MY WORK — HORIZONTAL SHOWCASE TRACK + FILTER PILLS + CASE STUDIES
          ========================================================================= -->
-    <section id="work" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule);">
+    <section id="work" class="py-20 sm:py-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell space-y-10">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
@@ -582,52 +608,89 @@
     </section>
 
     <!-- =========================================================================
-         9. MY TECH STACK — FULL-BLEED 3D PORCELAIN SPHERES (Canvas #2) + SWISS LEDGER
+         9. MY TECH STACK — FULL-BLEED 3D PORCELAIN SPHERES + INTERACTIVE CAPABILITY SHOWCASE
          ========================================================================= -->
-    <section id="techstack" class="pt-16 pb-24 sm:pt-24 sm:pb-28 reveal-glide" style="border-top: 1px solid var(--rule);">
-      <!-- Full-Bleed Borderless 3D Tech Sphere Stage (Exact Moncy Composition: Spheres Floating Over Giant Display Type!) -->
+    <section id="techstack" class="pt-16 pb-24 sm:pt-24 sm:pb-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule);">
+      <!-- Full-Bleed Borderless 3D Tech Sphere Stage (Always Alive — Click/Drag/Swipe!) -->
       <div class="tech-fullbleed-stage">
         <div class="tech-bg-headline" aria-hidden="true">
-          <div class="font-mono-tech text-xs uppercase tracking-[0.25em] mb-2" style="color: var(--accent);">INTERACTIVE 3D PHYSICS</div>
+          <div class="font-mono-tech text-xs uppercase tracking-[0.25em] mb-2" style="color: var(--accent);">INTERACTIVE 3D PHYSICS · MOVE OR CLICK</div>
           <h2>MY <span style="color: var(--accent-2);">TECHSTACK</span></h2>
         </div>
         <canvas id="techSpheresCanvas" aria-label="Interactive full-bleed 3D floating tech stack spheres"></canvas>
       </div>
 
-      <!-- Borderless Swiss Architectural Skill Ledger (Zero Generic Box Grids — High Signal, Low Clutter!) -->
-      <div class="shell pt-6 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="space-y-1">
-            <h3 class="font-mono-tech text-xs uppercase tracking-[0.2em] m-0" style="color: var(--accent);">CAPABILITY INDEX</h3>
-            <div class="font-mono-tech text-xs" style="color: var(--ink-3);">
-              <strong style="color: var(--ink);">Bright</strong> = Proficient · Standard = Used in real projects · <span style="color: var(--accent-2);">learning</span> = Currently studying (zero fake % bars)
+      <!-- Refined Interactive Capability Showcase (Zero Clunky Grey Boxes, Zero Plain-Text Drabness!) -->
+      <div class="shell pt-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="space-y-2">
+            <div class="font-mono-tech text-xs uppercase tracking-[0.22em]" style="color: var(--accent);">ENGINEERING CAPABILITIES</div>
+            <h3 class="font-display-3d text-2xl sm:text-4xl font-bold tracking-tight m-0" style="color: var(--ink);">
+              Verified Stack &amp; <span style="color: var(--accent-2);">Tooling</span>
+            </h3>
+            <div class="flex flex-wrap items-center gap-4 pt-1 font-mono-tech text-[11px]" style="color: var(--ink-3);">
+              <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-pro"></span> <strong style="color: var(--ink);">Proficient</strong></span>
+              <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-used"></span> Used in real projects</span>
+              <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-learn"></span> Currently learning</span>
             </div>
           </div>
+
           <input
             id="skillSearch"
             type="search"
-            placeholder="Filter skills (Python, Next.js, ESP32)..."
+            placeholder="Search stack (Python, Next.js, ESP32, Blender)..."
             aria-label="Filter technical skills"
-            class="w-full sm:w-72 min-h-[42px] px-4 rounded-full font-mono-tech text-xs outline-none"
-            style="background: transparent; border: 1px solid var(--rule-strong); color: var(--ink);"
+            class="w-full lg:w-80 min-h-[44px] px-4 rounded-full font-mono-tech text-xs outline-none"
+            style="background: var(--surface-glass); border: 1px solid var(--rule-strong); color: var(--ink);"
           />
         </div>
 
-        <div>
+        <!-- Category Quick-Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter capability domain">
+          <button type="button" class="filter-pill cap-cat-btn is-active hover-target" data-cap-group="ALL">All Domains ({{ skill_groups|length }})</button>
           {% for group in skill_groups %}
-          <div class="skill-ledger-row">
-            <div class="flex items-baseline gap-3">
-              <span class="font-mono-tech text-xs" style="color: var(--accent);">0{{ forloop.counter }}</span>
-              <h4 class="font-mono-tech text-xs uppercase tracking-[0.16em] m-0" style="color: var(--ink);">{{ group.name }}</h4>
+          <button type="button" class="filter-pill cap-cat-btn hover-target" data-cap-group="grp-{{ forloop.counter }}">0{{ forloop.counter }} · {{ group.name }}</button>
+          {% endfor %}
+        </div>
+
+        <!-- 2-Column Architectural Hairline Panels with Crisp Domain Icons & Status Dots -->
+        <div class="cap-grid">
+          {% for group in skill_groups %}
+          <div class="cap-panel" data-cap-id="grp-{{ forloop.counter }}">
+            <div class="cap-head">
+              <div class="flex items-center gap-3">
+                <span class="cap-icon-badge" aria-hidden="true">
+                  {% if forloop.counter == 1 %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3M14 5l-4 14"/></svg>
+                  {% elif forloop.counter == 2 %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path stroke-linecap="round" d="M8 20h8M12 18v2"/></svg>
+                  {% elif forloop.counter == 3 %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6"/></svg>
+                  {% elif forloop.counter == 4 %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path stroke-linecap="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                  {% elif forloop.counter == 5 %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path stroke-linecap="round" d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg>
+                  {% else %}
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                  {% endif %}
+                </span>
+                <div>
+                  <div class="font-mono-tech text-[10px] tracking-widest" style="color: var(--ink-3);">0{{ forloop.counter }} // DOMAIN</div>
+                  <h4 class="font-display-3d text-base sm:text-lg font-bold m-0" style="color: var(--ink);">{{ group.name }}</h4>
+                </div>
+              </div>
+              <span class="font-mono-tech text-[11px]" style="color: var(--ink-3);">{{ group.skills.all|length }}</span>
             </div>
-            <div class="skill-ledger-list">
+
+            <div class="cap-chips-wrap">
               {% for s in group.skills.all %}
               <span
-                class="skill-text-token"
-                data-skill="{{ s.name|lower }} {{ s.level_label|lower }}"
-                style="color: {% if s.level_label == 'Proficient' %}var(--ink){% else %}var(--ink-2){% endif %}; font-weight: {% if s.level_label == 'Proficient' %}600{% else %}400{% endif %};"
+                class="cap-skill-badge {% if s.level_label == 'Proficient' %}is-proficient{% endif %} hover-target"
+                data-skill="{{ s.name|lower }} {{ s.level_label|lower }} {{ group.name|lower }}"
               >
-                <span>{{ s.name }}</span>{% if s.level_label == 'Learning' %}<span class="font-mono-tech text-[10px]" style="color: var(--accent-2);">(learning)</span>{% endif %}
+                <span class="cap-dot {% if s.level_label == 'Proficient' %}cap-dot-pro{% elif s.level_label == 'Learning' %}cap-dot-learn{% else %}cap-dot-used{% endif %}"></span>
+                <span>{{ s.name }}</span>
+                {% if s.level_label == 'Learning' %}<span class="font-mono-tech text-[9.5px]" style="color: var(--accent-2);">learning</span>{% endif %}
               </span>
               {% endfor %}
             </div>
@@ -640,7 +703,7 @@
     <!-- =========================================================================
          10. CONTACT — MONCY-STYLE 3-COLUMN STUDIO FOOTER + AJAX CONTACT FORM
          ========================================================================= -->
-    <section id="contact" class="py-20 sm:py-28 reveal-glide" style="border-top: 1px solid var(--rule); background: var(--bg-2);">
+    <section id="contact" class="py-20 sm:py-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule); background: var(--bg-2);">
       <div class="shell space-y-14">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <h2 class="font-display-3d text-5xl sm:text-7xl font-bold tracking-tight m-0">CONTACT</h2>
@@ -810,13 +873,14 @@
         <a href="/cv/" class="cmdk-row cmdk-act"><span>Open Printable ATS Resume</span><span class="font-mono-tech text-xs" style="color: var(--accent);">/cv/</span></a>
         <button type="button" id="cmdkCopyEmail" class="cmdk-row"><span>Copy Email</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">{{ settings.primary_email }}</span></button>
         <button type="button" id="cmdkToggleTheme" class="cmdk-row"><span>Switch Theme (Obsidian / Paper)</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">Theme</span></button>
+        <button type="button" id="cmdkToggleMotion" class="cmdk-row"><span>Pause / Resume 3D Motion</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">Motion</span></button>
       </div>
     </div>
   </div>
 
   <!-- Smooth Scroll (Lenis) + Dual Three.js WebGL Stage Engine -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script type="module" src="{% static 'js/sakib_3d_stage.js' %}?v=20261209v41"></script>
+  <script type="module" src="{% static 'js/sakib_3d_stage.js' %}?v=20261210v50"></script>
 
   <script>
     (function () {
@@ -898,7 +962,7 @@
       updateScrollProgress();
 
       const revealEls = document.querySelectorAll(".reveal-glide");
-      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if ("IntersectionObserver" in window) {
         const revObs = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -908,18 +972,17 @@
               }
             });
           },
-          { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+          { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
         );
         revealEls.forEach((el) => revObs.observe(el));
       } else {
         revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
-      // 5. Spring Magnetic Cursor + Floating Button Magnetism
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // 5. Spring Magnetic Cursor + Floating Button Magnetism (Always active on desktop mouse!)
       const fine = window.matchMedia("(pointer: fine)").matches;
       const cursor = document.getElementById("studioCursor");
-      if (!reduced && fine && cursor) {
+      if (fine && cursor) {
         let cx = -100, cy = -100, tx = -100, ty = -100;
         window.addEventListener("pointermove", (e) => {
           tx = e.clientX;
@@ -980,17 +1043,28 @@
       document.getElementById("workPrevBtn")?.addEventListener("click", () => track?.scrollBy({ left: -560, behavior: "smooth" }));
       document.getElementById("workNextBtn")?.addEventListener("click", () => track?.scrollBy({ left: 560, behavior: "smooth" }));
 
-      // 8. Skills Search Filter (Borderless Swiss Ledger)
-      document.getElementById("skillSearch")?.addEventListener("input", (e) => {
-        const q = e.target.value.toLowerCase().trim();
-        document.querySelectorAll(".skill-ledger-row").forEach((row) => {
+      // 8. Interactive Capability Filter (Domain Tabs + Live Search)
+      let activeCapGroup = "ALL";
+      function applyCapFilter() {
+        const q = (document.getElementById("skillSearch")?.value || "").toLowerCase().trim();
+        document.querySelectorAll(".cap-panel").forEach((panel) => {
+          const gid = panel.getAttribute("data-cap-id");
+          const catMatch = activeCapGroup === "ALL" || gid === activeCapGroup;
           let vis = 0;
-          row.querySelectorAll(".skill-text-token").forEach((tok) => {
-            const match = !q || (tok.getAttribute("data-skill") || "").includes(q);
-            tok.style.display = match ? "inline-flex" : "none";
+          panel.querySelectorAll(".cap-skill-badge").forEach((badge) => {
+            const match = catMatch && (!q || (badge.getAttribute("data-skill") || "").includes(q));
+            badge.style.display = match ? "inline-flex" : "none";
             if (match) vis++;
           });
-          row.style.display = vis > 0 ? "" : "none";
+          panel.style.display = vis > 0 ? "" : "none";
+        });
+      }
+      document.getElementById("skillSearch")?.addEventListener("input", applyCapFilter);
+      document.querySelectorAll(".cap-cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCapGroup = btn.getAttribute("data-cap-group") || "ALL";
+          document.querySelectorAll(".cap-cat-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+          applyCapFilter();
         });
       });
 
@@ -1139,6 +1213,10 @@
       document.getElementById("footerCopyEmail")?.addEventListener("click", () => copyEmail(document.getElementById("footerEmailTxt")));
       document.getElementById("cmdkCopyEmail")?.addEventListener("click", () => { copyEmail(null); setCmdk(false); });
       document.getElementById("cmdkToggleTheme")?.addEventListener("click", () => { toggleTheme(); setCmdk(false); });
+      document.getElementById("cmdkToggleMotion")?.addEventListener("click", () => {
+        if (typeof window.__toggleStudioMotion === "function") window.__toggleStudioMotion();
+        setCmdk(false);
+      });
 
       window.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -1151,9 +1229,9 @@
         }
       });
 
-      // 11. Lenis Smooth Scroll
+      // 11. Lenis Smooth Scroll (Always active on wheel; never blocked by Windows MinAnimate=0!)
       window.addEventListener("load", () => {
-        if (!reduced && typeof window.Lenis === "function") {
+        if (typeof window.Lenis === "function") {
           window.__lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
           function raf(t) { window.__lenis.raf(t); requestAnimationFrame(raf); }
           requestAnimationFrame(raf);
