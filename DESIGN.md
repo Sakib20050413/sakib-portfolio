@@ -1,50 +1,37 @@
-# DESIGN.md — Sakib Portfolio (Atelier Editorial)
+# DESIGN.md — Sakib Portfolio (Atelier Neural Studio v3.0)
 
-## 1. Visual Philosophy & Positioning
-- **Direction:** **Atelier Editorial** — inspired by viral, human-crafted software engineer & design-engineer portfolios (`dennissnellenberg.com`, `rauno.me`, `emilkowal.ski`, `paco.me`, Awwwards SOTD / Godly.website editorial craft).
-- **Why This Beats "AI Slop":**
-  - Warm print paper canvas (`#F6F5F0`) with subtle paper grain texture as the default experience, paired with an equally refined Warm Charcoal dark toggle (`#111110`).
-  - Zero neon cyan/lime/purple glow gradients, zero background gridlines, zero synthetic 3D toy shapes, zero boxed card-soup, zero fake percentage meters, and zero emoji icons.
-  - Real shipped work takes center stage: museum-mat framed screenshots for the top 4 flagships (`#E9E7DF`), a Dennis Snellenberg spring-damped floating cursor preview ledger for Projects 05–09, a magazine split spread for Experience & Credentials, a Swiss typographic ledger for honestly scoped Capabilities, a `⌘K` quick command palette, a slide-over editorial Case Study Sheet, and a signature deep-charcoal `#141413` closing contact stage with a magnetic terracotta `#C84B28` orb.
-- **Visitor Modes:**
-  - *Read & Explore Mode* on `/` (`atelier_editorial.css`).
-  - *Print / ATS Mode* on `/cv/` (clean single-column white-paper résumé).
-  - *Operate Mode* on hidden `/studio-7f3k/` Django Admin CMS (`/admin/` returns `404`).
+## 1. Brand Identity, Positioning & Visual Philosophy
+- **Direction:** **Atelier Neural Studio v3.0** — uniting **Anthropic / Cursor / Linear** AI-native architectural clarity with **Dennis Snellenberg / Rauno** Swiss-editorial typography and real local 3D/Skia/NVENC studio motion films.
+- **Bespoke Brand Mark ("Neural Routing Prism `S // N`"):**
+  - Mathematical `64×64` golden-grid geometric SVG monogram (`static/img/brand/sakib-mark.svg` & `sakib-mark-light.svg`): interlocking parallel S-ribbons bridged across a central terracotta Master-Router nexus node (`#C84B28`), automatically inverting between Warm Mineral Paper (`#F5F3EC`) and Dark Carbon (`#0D0D0C`), paired with a `1200×630` Skia-rendered OpenGraph brand card (`sakib-og-card.webp`).
+- **3 Hardware-Encoded Studio Videos (`static/video/`, GTX 1060 `h264_nvenc` `bt709` `yuv420p` `+faststart`, `video-audit` PASS):**
+  1. `sakib-studio-showreel.mp4` (`1280×800`, `12.0s` @ `30fps` loop): 4-act studio reel combining headless Blender 5.3.0 EEVEE 3D Neural Compute Core, live `AetherSwap` GGUF router telemetry, parallax shipped web platforms, and real `VAULT ZERO` cinema + `ESP32-S3` 512-pt FFT spectrum, with interactive 4-chapter scrub tabs & full-screen Cinema Theatre Modal.
+  2. `ai-memory-router.mp4` (`1280×720`, `8.0s` @ `30fps` loop): Live Skia architectural simulation inside `01 / AI Architecture & Local LLM Lab`.
+  3. `vault-3d-pipeline.mp4` (`1280×800`, `8.8s` @ `30fps` loop): Real rendered cinema montage cut from Sakib's `VAULT ZERO` & `Vault & Signal` films playing inline inside Flagship Card #04.
+- **Zero-AI-Slop Guarantees:** Zero `#6366f1` purple/neon glow gradients, zero emoji icons, zero fake proficiency `%` meters, zero generic 3-card equal shadow rows, zero broken images, and 100% honest separation of shipped systems vs. active R&D (`Research`).
 
-## 2. Color System (WCAG 2.2 AA/AAA Verified)
-### Light Mode (Default — Warm Editorial Paper)
-| Token | Value | Usage |
-| :--- | :--- | :--- |
-| `--bg` | `#F6F5F0` | Warm architectural paper canvas |
-| `--surface` | `#FFFFFF` | Elevated sheets, search input, command palette |
-| `--mat` | `#E9E7DF` | Museum gallery framing mat around project previews |
-| `--ink` | `#111110` | Primary headlines, proficient skills, primary buttons |
-| `--ink-2` | `#52524D` | Editorial prose & descriptions |
-| `--ink-3` | `#767670` | Monospace metadata, indices, dates, labels |
-| `--accent` | `#C84B28` | Terracotta editorial highlight (live links, verified dates, contact orb) |
-| `--rule` | `rgba(17, 17, 16, 0.10)` | Hairline Swiss ledger dividers |
+## 2. Dual-Theme Token System (WCAG 2.2 AA/AAA)
+| Token | Warm Mineral Paper (`light`) | Dark Carbon (`dark`) | Usage |
+| :--- | :--- | :--- | :--- |
+| `--bg` | `#F5F3EC` | `#0D0D0C` | Primary page canvas |
+| `--bg-elevated` | `#FAF9F5` | `#141412` | Subtle architectural shells |
+| `--surface` | `#FFFFFF` | `#181816` | Interactive simulator & sheets |
+| `--mat` | `#E8E5DC` | `#1E1E1B` | Double-bezel museum frames |
+| `--ink` | `#121210` | `#F3F1EA` | Display headings & proficient skills |
+| `--ink-2` | `#4A4A45` | `#A8A69E` | Editorial prose & descriptions |
+| `--ink-3` | `#72716A` | `#7A7870` | Monospace indices, clocks, metadata |
+| `--accent` | `#C84B28` | `#E2633E` | Terracotta routing nexus & live links |
+| `--ok` | `#1D7A4C` | `#38BD7E` | Live status & RBAC/memory verification |
 
-### Dark Mode (Optional — Warm Charcoal)
-| Token | Value | Usage |
-| :--- | :--- | :--- |
-| `--bg` | `#111110` | Warm charcoal ink canvas (never harsh `#000` or bluish slate) |
-| `--surface` | `#191917` | Elevated sheets & command dialog |
-| `--mat` | `#1E1E1B` | Gallery framing mat |
-| `--ink` | `#F4F2EC` | Warm ivory headings & primary text |
-| `--ink-2` | `#A8A69E` | Secondary prose |
-| `--ink-3` | `#78766E` | Metadata & dates |
-| `--accent` | `#E0633F` | Warm terracotta highlight for dark backgrounds |
-
-### Signature Closing Stage (Always Deep Charcoal)
-- `--dark-stage: #141413` with `--dark-ink: #F4F2EC`, `--dark-ink-2: #A6A49C`, and terracotta magnetic orb (`#C84B28`) so the contact section lands with dramatic typographic authority.
-
-## 3. Typography & Layout Rhythm
-- **Editorial Serif Accent:** `Instrument Serif` (italic emphasis on single key words in display headings).
-- **Grotesque Display & Body:** `DM Sans` (`400–700`, tight `-0.04em` display tracking).
-- **Technical Monospace:** `IBM Plex Mono` (`400–500`, indices `01`–`09`, live Dhaka UTC+6 clock, stack tags, dates).
-- **Container:** `.wrap` (`width: min(92vw, 1380px)`) balancing generous editorial breathing room with wide visual gallery scale and `0px` horizontal overflow from `360px` mobile to `1920px` desktop.
-
-## 4. Interactive Micro-Craft & Accessibility
-- **Smooth Motion:** `Lenis` inertial scrolling, spring-damped floating cursor preview on desktop archive rows (`pointer: fine`), magnetic terracotta CTA orb, slide-over Case Study Sheet with live upvote API, and `⌘K` Quick Command Palette.
-- **Smart Filtering:** Category filters auto-collapse empty gallery/archive sub-sections; capability search auto-collapses empty ledger rows.
-- **Accessibility:** Full keyboard operability (`Enter`/`Space` on cards, `Esc` closes modals/drawers, `⌘K`/`Ctrl+K` opens palette), `>=44px` mobile tap targets, zero broken `<img>` elements, and full `prefers-reduced-motion: reduce` support.
+## 3. Typography & Structural Rhythm
+- **Editorial Serif Accent:** `Instrument Serif` (italic emphasis).
+- **Display & Body:** `DM Sans` (`400–700`, `-0.042em` display tracking).
+- **Technical Monospace:** `IBM Plex Mono` (`400–500`, tabular numerals).
+- **Page Flow:**
+  1. Sticky Studio Header with dynamic Brand Sigil + `⌘K` Quick Jump + Paper/Carbon toggle.
+  2. Refined Top Status & Discipline Pill Rail + Asymmetric 12-Col Hero (Editorial Pitch + Double-Bezel Live Showreel Monitor) + 4-Column "What I Actually Engineer" Architectural Strip.
+  3. `01 / AI Architecture & Local LLM Lab` (`AetherSwap` live video + interactive Mobile `1024 MB` / Desktop `6144 MB` memory-swap router sandbox).
+  4. `02 / Selected Work & Research` (`10` verified projects: 4 museum gallery cards incl. inline video reel + 6 Dennis Snellenberg floating-cursor archive rows + smart category auto-collapse).
+  5. `03 / Background, Experience & Verified Credentials` (sticky left card + Swiss ledger).
+  6. `04 / Technical Capabilities` (6-category honestly scoped ledger + live search).
+  7. `05 / Deep-Carbon Closing Stage` (Brand Seal + magnetic terracotta orb + direct channels + verified socials + AJAX contact form + `/cv/`, `/privacy/`, `/terms/`).

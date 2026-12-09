@@ -14,12 +14,12 @@ def run_canonical_seed():
     """Seeds the database with Sakib's 100% verified, evidence-backed portfolio content."""
     # 1. Site Settings (Update or Create Singleton)
     settings_defaults = {
-        "site_name": "NSR // Engineering & Edge AI",
+        "site_name": "Sakib // AI Systems & Full-Stack",
         "full_name": "Md Najmus Sakib Rahatul",
-        "role_title": "Full-Stack Engineer · Applied AI & Embedded Systems",
+        "role_title": "AI Systems & Local LLM Builder · Full-Stack Engineer",
         "tagline": (
-            "Building production Next.js & Django web platforms, ESP32-S3 Edge-AI hardware, "
-            "and automated 3D/motion media pipelines."
+            "Architecting memory-budgeted local AI routers, multi-agent MCP workflows, "
+            "production Next.js & Django web platforms, and ESP32-S3 Edge-AI hardware."
         ),
         "hero_photo_url": "https://avatars.githubusercontent.com/u/166808901?v=4",
         "resume_url": "/cv/",
@@ -37,18 +37,18 @@ def run_canonical_seed():
         "upwork_url": "",
         "fiverr_url": "",
         "credly_url": "",
-        "seo_title": "Md Najmus Sakib Rahatul — Full-Stack Engineer & Applied Edge-AI",
+        "seo_title": "Md Najmus Sakib Rahatul — AI Systems, Local LLMs & Full-Stack Engineer",
         "seo_description": (
-            "Portfolio of Md Najmus Sakib Rahatul (BAIUST CSE): Full-Stack Next.js & Django web systems, "
-            "ESP32-S3 TinyML hardware research, and automated 3D/video engineering."
+            "Portfolio of Md Najmus Sakib Rahatul (BAIUST CSE): On-device GGUF AI routing & MCP agent systems, "
+            "shipped Next.js 16 & Django 5 web platforms, ESP32-S3 TinyML hardware, and 3D NVENC pipelines."
         ),
         "theme_toggle_enabled": True,
         "show_exploring_section": True,
-        "exploring_title": "Applied Research & Local AI",
+        "exploring_title": "On-Device Multi-Model AI & Edge DSP",
         "exploring_text": (
-            "Exploring low-VRAM (6 GB GPU / 16 GB RAM) local open-weight LLM inference and modular routing "
-            "with quantized GGUF models, alongside real-time embedded signal processing (512-point FFT & esp-dl) "
-            "on dual-core ESP32-S3 microcontrollers."
+            "Designing a cross-device memory-budgeted local AI engine where a ~398 MB resident Q4_K_M GGUF "
+            "Master Router hot-swaps task-specialist micro-models from disk within strict <1 GB mobile and "
+            "6 GB VRAM desktop pools (llama.cpp / Colibri MoE), alongside 512-point FFT & esp-dl on ESP32-S3."
         ),
     }
     SiteSettings.objects.update_or_create(id=1, defaults=settings_defaults)
@@ -122,18 +122,19 @@ def run_canonical_seed():
             ],
         ),
         (
-            "AI / ML & 3D Media Automation",
+            "AI Systems, Local LLMs & 3D Media",
             4,
             [
-                ("Three.js & WebGL", "Used in projects", 1),
-                ("GSAP & Lenis Motion", "Used in projects", 2),
-                ("Blender 5.3 Python (bpy)", "Used in projects", 3),
-                ("FFmpeg NVENC Pipelines", "Used in projects", 4),
-                ("faster-whisper & TTS Audio", "Used in projects", 5),
-                ("PyTorch Fundamentals", "Learning", 6),
-                ("Local LLM Quantization (GGUF)", "Used in projects", 7),
-                ("RAG & Vector Retrieval", "Learning", 8),
-                ("NumPy & Pandas", "Used in projects", 9),
+                ("Local LLM Quantization (GGUF)", "Used in projects", 1),
+                ("llama.cpp & Colibri MoE", "Used in projects", 2),
+                ("Model Context Protocol (MCP)", "Used in projects", 3),
+                ("Kokoro-82M & faster-whisper", "Used in projects", 4),
+                ("Blender 5.3 Python (bpy)", "Used in projects", 5),
+                ("Skia 2D & FFmpeg NVENC", "Used in projects", 6),
+                ("SQLite FTS5 & RAG Retrieval", "Used in projects", 7),
+                ("Unsloth LoRA Fine-Tuning", "Learning", 8),
+                ("PyTorch Fundamentals", "Learning", 9),
+                ("Three.js & GSAP/Lenis", "Used in projects", 10),
             ],
         ),
         (
@@ -280,6 +281,33 @@ def run_canonical_seed():
             "upvotes": 34,
         },
         {
+            "title": "AetherSwap — Memory-Budgeted On-Device Multi-Model AI Router",
+            "slug": "aetherswap-local-ai-router",
+            "category": "AI_ML",
+            "summary": "Cross-device local AI architecture hot-swapping quantized GGUF specialist micro-models via a ~398 MB resident Master Router within <1 GB mobile & 6 GB GPU pools.",
+            "description": (
+                "Problem & Motivation:\n"
+                "Running capable multi-domain AI locally on everyday smartphones (6–12 GB shared RAM) and mid-range PCs "
+                "(6 GB VRAM / 16 GB RAM) fails when monolithic models exceed resident memory or rely on paid cloud APIs.\n\n"
+                "Architecture & Capstone R&D Blueprint:\n"
+                "Conceived a unified single-chat orchestrator backed by a Policy/RBAC Gate and a pinned ~398 MB Q4_K_M GGUF "
+                "Master Router (SmolLM2-360M / Qwen2.5-0.5B) that classifies user intent and dynamically streams/swaps "
+                "task-specific specialist micro-models (Code, Signal-DSP, Motion/3D, Bilingual SQL) from flash/SSD into RAM.\n\n"
+                "Hardware Profiles & Current Status:\n"
+                "Designed around two shared runtime profiles—Mobile Edge (~1024 MB active ceiling via llama.cpp Metal/NPU) "
+                "and Desktop Workstation (GTX 1060 6 GB Vulkan + Colibri MoE expert streaming + SQLite FTS5 procedural recall). "
+                "Currently in active BAIUST Capstone & local Python orchestrator R&D."
+            ),
+            "tech_stack_csv": "Python, GGUF Q4_K_M, llama.cpp, Colibri MoE, SQLite FTS5, MCP Routing, Unsloth LoRA",
+            "repo_url": "https://github.com/Sakib20050413",
+            "live_url": "",
+            "cover_image_url": "/static/img/projects/ai-router-arch.webp",
+            "order": 5,
+            "featured": True,
+            "status": "Research",
+            "upvotes": 46,
+        },
+        {
             "title": "StormNet-Nano — IoT Rural Lightning Early Warning Box",
             "slug": "iot-rural-lightning-early-warning",
             "category": "EMBEDDED",
@@ -300,7 +328,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/IoT-Rural-Lightning-Early-Warning-System",
             "live_url": "",
             "cover_image_url": "/static/img/projects/stormnet-nano-3d.webp",
-            "order": 5,
+            "order": 6,
             "featured": True,
             "status": "Research",
             "upvotes": 41,
@@ -326,7 +354,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap",
             "live_url": "",
             "cover_image_url": "/static/img/projects/wingbeat-tinynet-3d.webp",
-            "order": 6,
+            "order": 7,
             "featured": True,
             "status": "Research",
             "upvotes": 52,
@@ -347,7 +375,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/smartspend_core",
             "live_url": "https://smartspendcore.vercel.app/",
             "cover_image_url": "/static/img/projects/smartspend.webp",
-            "order": 7,
+            "order": 8,
             "featured": False,
             "status": "Completed",
             "upvotes": 23,
@@ -369,7 +397,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/ICT_Fest_Hackathon_Preliminary",
             "live_url": "",
             "cover_image_url": "",
-            "order": 8,
+            "order": 9,
             "featured": False,
             "status": "Completed",
             "upvotes": 21,
@@ -390,7 +418,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/Library-Management-System",
             "live_url": "",
             "cover_image_url": "",
-            "order": 9,
+            "order": 10,
             "featured": False,
             "status": "Completed",
             "upvotes": 18,

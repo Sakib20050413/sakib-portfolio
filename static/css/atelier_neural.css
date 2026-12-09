@@ -1,0 +1,961 @@
+/* ==========================================================================
+   ATELIER NEURAL STUDIO v3.0 — Sakib Rahatul Engineering & AI Portfolio
+   Aesthetic: Anthropic / Cursor / Linear / Dennis Snellenberg Swiss-Editorial
+   Zero Neon Slop · Zero Purple Gradients · Real 3D/Skia/NVENC Video Craft
+   ========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  --bg: #F5F3EC;
+  --bg-elevated: #FAF9F5;
+  --surface: #FFFFFF;
+  --mat: #E8E5DC;
+  --mat-strong: #DEDAD0;
+  --ink: #121210;
+  --ink-2: #4A4A45;
+  --ink-3: #72716A;
+  --rule: rgba(18, 18, 16, 0.11);
+  --rule-strong: rgba(18, 18, 16, 0.22);
+  --accent: #C84B28;
+  --accent-soft: rgba(200, 75, 40, 0.10);
+  --accent-border: rgba(200, 75, 40, 0.28);
+  --ok: #1D7A4C;
+  --ok-soft: rgba(29, 122, 76, 0.11);
+  --header-bg: rgba(245, 243, 236, 0.86);
+  --shadow-card: 0 18px 44px -18px rgba(18, 18, 16, 0.12), 0 1px 2px rgba(18, 18, 16, 0.05);
+  --shadow-float: 0 28px 70px -16px rgba(18, 18, 16, 0.24);
+}
+
+html[data-theme="dark"] {
+  --bg: #0D0D0C;
+  --bg-elevated: #141412;
+  --surface: #181816;
+  --mat: #1E1E1B;
+  --mat-strong: #272723;
+  --ink: #F3F1EA;
+  --ink-2: #A8A69E;
+  --ink-3: #7A7870;
+  --rule: rgba(243, 241, 234, 0.11);
+  --rule-strong: rgba(243, 241, 234, 0.22);
+  --accent: #E2633E;
+  --accent-soft: rgba(226, 99, 62, 0.14);
+  --accent-border: rgba(226, 99, 62, 0.34);
+  --ok: #38BD7E;
+  --ok-soft: rgba(56, 189, 126, 0.14);
+  --header-bg: rgba(13, 13, 12, 0.86);
+  --shadow-card: 0 22px 52px -18px rgba(0, 0, 0, 0.55);
+  --shadow-float: 0 32px 80px -14px rgba(0, 0, 0, 0.72);
+}
+
+:root {
+  --dark-stage: #121210;
+  --dark-surface: #1A1A17;
+  --dark-ink: #F4F2EC;
+  --dark-ink-2: #A5A39B;
+  --dark-rule: rgba(244, 242, 236, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+/* Subtle organic editorial paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Typography Utilities */
+.font-serif-ed {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-ed {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: min(93vw, 1420px);
+  margin-inline: auto;
+}
+
+.hero-display {
+  font-size: clamp(2.35rem, 4.7vw, 4.55rem);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  font-weight: 600;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.hero-display em,
+.section-heading em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  padding-right: 0.04em;
+}
+
+.section-heading {
+  font-size: clamp(1.95rem, 3.4vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   1. STICKY STUDIO NAVIGATION & BESPOKE BRAND MARK
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.72rem;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 44px;
+}
+
+.brand-mark-svg {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-lockup:hover .brand-mark-svg {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.brand-mark-svg .sigil-box {
+  fill: var(--ink);
+  transition: fill 0.25s ease;
+}
+
+.brand-mark-svg .sigil-ribbon,
+.brand-mark-svg .sigil-dot-top {
+  stroke: var(--bg);
+  transition: stroke 0.25s ease, fill 0.25s ease;
+}
+
+.brand-mark-svg .sigil-dot-top {
+  fill: var(--bg);
+  stroke: none;
+}
+
+.nav-item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.82rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  color: var(--ink);
+  background: var(--mat);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px var(--ok-soft);
+  display: inline-block;
+  animation: pulseDot 2.6s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.16); opacity: 0.78; }
+}
+
+/* ==========================================================================
+   2. REFINED EYEBROW RAIL, BUTTONS & STUDIO SHOWREEL MONITOR
+   ========================================================================== */
+.eyebrow-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.eyebrow-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(18, 18, 16, 0.04);
+}
+
+.eyebrow-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.70rem;
+  color: var(--ink-2);
+  letter-spacing: -0.01em;
+}
+
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0 1.35rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-ink:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-line:hover {
+  background: var(--mat);
+  border-color: var(--ink-3);
+  transform: translateY(-1px);
+}
+
+/* Double-Bezel Hero Showreel Stage */
+.showreel-stage {
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.showreel-bezel {
+  background: #141412;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 243, 236, 0.12);
+}
+
+.showreel-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.58rem 0.85rem;
+  background: #181816;
+  border-bottom: 1px solid rgba(245, 243, 236, 0.09);
+  color: #F4F2EC;
+}
+
+.showreel-video-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  background: #121210;
+  overflow: hidden;
+}
+
+.showreel-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.showreel-chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #161614;
+  border-top: 1px solid rgba(245, 243, 236, 0.09);
+}
+
+.reel-chap-btn {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid rgba(245, 243, 236, 0.08);
+  background: transparent;
+  color: #A5A39B;
+  padding: 0.55rem 0.4rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+  text-align: center;
+  min-height: 36px;
+}
+
+.reel-chap-btn:last-child {
+  border-right: 0;
+}
+
+.reel-chap-btn:hover,
+.reel-chap-btn.is-active {
+  color: #F4F2EC;
+  background: rgba(200, 75, 40, 0.22);
+}
+
+/* ==========================================================================
+   3. 4-PILLAR "WHAT I ACTUALLY ENGINEER" ARCHITECTURAL STRIP
+   ========================================================================== */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 640px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pillar-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.45rem 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.2s ease;
+}
+
+@media (min-width: 1024px) {
+  .pillar-cell {
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+    padding: 1.65rem 1.45rem;
+  }
+  .pillar-cell:last-child {
+    border-right: 0;
+  }
+}
+
+.pillar-cell:hover {
+  background: var(--bg-elevated);
+}
+
+.pillar-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mat);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pillar-cell:hover .pillar-icon {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   4. SECTION 01: INTERACTIVE AI ARCHITECTURE & ON-DEVICE ROUTER LAB
+   ========================================================================== */
+.ai-lab-shell {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  box-shadow: var(--shadow-card);
+}
+
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 1.25rem;
+}
+
+.sim-profile-tab {
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+  min-height: 36px;
+  transition: all 0.18s ease;
+}
+
+.sim-profile-tab.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.sim-prompt-btn {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 0.72rem 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+
+.sim-prompt-btn:hover {
+  border-color: var(--ink-3);
+}
+
+.sim-prompt-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.sim-stage-pill {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.sim-stage-pill.is-hot {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ram-bar-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--mat-strong);
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+}
+
+.ram-seg-master {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ram-seg-expert {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   5. SELECTED WORK GALLERY & DENNIS SNELLENBERG ARCHIVE LEDGER
+   ========================================================================== */
+.ed-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 0 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ed-tab:hover {
+  color: var(--ink);
+  background: var(--mat);
+}
+
+.ed-tab.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.gallery-item {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gallery-mat {
+  position: relative;
+  background: var(--mat);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: clamp(12px, 1.6vw, 22px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover .gallery-mat {
+  border-color: var(--rule-strong);
+  transform: translateY(-3px);
+}
+
+.gallery-frame {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #141412;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.28);
+}
+
+.gallery-frame img,
+.gallery-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover .gallery-frame img,
+.gallery-item:hover .gallery-frame video {
+  transform: scale(1.022);
+}
+
+.gallery-pill-corner {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(18, 18, 16, 0.82);
+  color: #F5F3EC;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.gallery-item:hover .gallery-pill-corner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.video-live-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(18, 18, 16, 0.82);
+  color: #F5F3EC;
+  border: 1px solid rgba(245, 243, 236, 0.16);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.67rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Archive Rows */
+.archive-row {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 0.75rem 1rem;
+  align-items: baseline;
+  padding: 1.4rem 0.6rem;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background-color 0.18s ease, padding-inline 0.22s ease;
+}
+
+.archive-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 860px) {
+  .archive-row {
+    grid-template-columns: 52px minmax(0, 1.8fr) minmax(160px, 0.7fr) auto;
+    align-items: center;
+  }
+}
+
+.archive-row:hover {
+  background: var(--bg-elevated);
+  padding-inline: 1rem;
+}
+
+.row-title {
+  font-size: clamp(1.12rem, 1.65vw, 1.42rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.archive-row:hover .row-title {
+  color: var(--accent);
+}
+
+/* Floating Spring Cursor Preview */
+#cursorPreview {
+  position: fixed;
+  width: 340px;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  padding: 7px;
+  background: #141412;
+  border: 1px solid rgba(245, 243, 236, 0.18);
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#cursorPreview.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#cursorPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  display: block;
+}
+
+/* ==========================================================================
+   6. SWISS LEDGER ROWS (EXPERIENCE, CREDENTIALS & CAPABILITIES)
+   ========================================================================== */
+.ledger-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem 1.75rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 768px) {
+  .ledger-row {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   7. SIGNATURE DEEP-CARBON CLOSING STAGE
+   ========================================================================== */
+.closing-stage {
+  background: var(--dark-stage);
+  color: var(--dark-ink);
+  border-top: 1px solid var(--dark-rule);
+}
+
+.magnetic-orb {
+  width: 144px;
+  height: 144px;
+  border-radius: 999px;
+  background: #C84B28;
+  color: #FFFFFF;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  box-shadow: 0 20px 50px -12px rgba(200, 75, 40, 0.45);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.magnetic-orb:hover {
+  background: #D95732;
+}
+
+.dark-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--dark-rule);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--dark-ink);
+  font-size: 0.84rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.dark-pill:hover {
+  border-color: rgba(244, 242, 236, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark-field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 242, 236, 0.22);
+  padding: 0.72rem 0;
+  color: var(--dark-ink);
+  font-family: inherit;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.dark-field::placeholder {
+  color: rgba(165, 163, 155, 0.62);
+}
+
+.dark-field:focus {
+  border-bottom-color: #E2633E;
+}
+
+/* ==========================================================================
+   8. MODALS: SHOWREEL THEATRE, SLIDE-OVER CASE STUDY SHEET & ⌘K PALETTE
+   ========================================================================== */
+.sheet-backdrop,
+.cmdk-backdrop,
+.theatre-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 12, 11, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.sheet-backdrop.is-open,
+.cmdk-backdrop.is-open,
+.theatre-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sheet-backdrop {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sheet-panel {
+  width: min(100vw, 680px);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--ink);
+  border-left: 1px solid var(--rule);
+  padding: clamp(1.35rem, 3vw, 2.4rem);
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-backdrop.is-open .sheet-panel {
+  transform: translateX(0);
+}
+
+.cmdk-backdrop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 11vh 1rem 1rem;
+}
+
+.cmdk-dialog {
+  width: min(100%, 560px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transition: transform 0.22s ease;
+}
+
+.cmdk-backdrop.is-open .cmdk-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.cmdk-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.72rem 1.1rem;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.cmdk-row:hover,
+.cmdk-row:focus-visible {
+  background: var(--mat);
+}
+
+/* Full-Screen Cinema Showreel Theatre Modal */
+.theatre-backdrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  background: rgba(10, 10, 9, 0.86);
+}
+
+.theatre-dialog {
+  width: min(100%, 1080px);
+  background: #141412;
+  border: 1px solid rgba(245, 243, 236, 0.16);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+}
+
+/* Mobile Full-Screen Drawer */
+.mobile-nav-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: #121210;
+  color: #F4F2EC;
+  padding: 5.5rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.mobile-nav-sheet.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

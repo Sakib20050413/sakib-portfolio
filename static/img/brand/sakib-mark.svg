@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Architectural Squircle Seal -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#121210"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="#F5F3EC" stroke-opacity="0.14" stroke-width="1.5"/>
+  <!-- Upper Geometric S-Prism Ribbon -->
+  <path d="M43 17H24.5C20.3579 17 17 20.3579 17 24.5C17 28.6421 20.3579 32 24.5 32H33" stroke="#F5F3EC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lower Geometric S-Prism Ribbon -->
+  <path d="M21 47H39.5C43.6421 47 47 43.6421 47 39.5C47 35.3579 43.6421 32 39.5 32H31" stroke="#F5F3EC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Diagonal Neural Routing Bridge -->
+  <path d="M42 17L22 47" stroke="#F5F3EC" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+  <!-- Signature Terracotta Master Router Nexus Node -->
+  <circle cx="32" cy="32" r="5" fill="#C84B28"/>
+  <circle cx="43" cy="17" r="2.6" fill="#F5F3EC"/>
+  <circle cx="21" cy="47" r="2.6" fill="#C84B28"/>
+</svg>

@@ -14,31 +14,32 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ settings.full_name }} — Software &amp; Systems Engineer</title>
+  <title>{{ settings.full_name }} — AI Systems, Local LLMs &amp; Full-Stack Engineer</title>
   <meta name="description" content="{{ settings.seo_description }}" />
   <link rel="canonical" href="https://sakib-portfolio-green.vercel.app/" />
   {% if google_site_verification %}
   <meta name="google-site-verification" content="{{ google_site_verification }}" />
   {% endif %}
 
-  <!-- OpenGraph & Twitter -->
+  <!-- OpenGraph & Twitter (Custom Brand Card) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sakib-portfolio-green.vercel.app/" />
-  <meta property="og:title" content="{{ settings.full_name }} — Software &amp; Systems Engineer" />
+  <meta property="og:title" content="{{ settings.full_name }} — AI Systems, Local LLMs &amp; Full-Stack Engineer" />
   <meta property="og:description" content="{{ settings.seo_description }}" />
-  <meta property="og:image" content="https://sakib-portfolio-green.vercel.app/static/img/projects/aloron-shop.webp" />
+  <meta property="og:image" content="https://sakib-portfolio-green.vercel.app/static/img/brand/sakib-og-card.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Minimal Monogram Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%23141413'/><text x='50' y='65' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23F6F5F0' text-anchor='middle'>S</text></svg>" />
+  <!-- Bespoke Neural Routing Prism Brand Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/brand/sakib-mark.svg' %}" />
+  <link rel="apple-touch-icon" href="{% static 'img/brand/sakib-mark.svg' %}" />
 
-  <!-- Swiss Editorial Typography: Instrument Serif + DM Sans + IBM Plex Mono -->
+  <!-- Editorial Typography: Instrument Serif + DM Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="{% static 'css/atelier_editorial.css' %}?v=20261209" />
+  <link rel="stylesheet" href="{% static 'css/atelier_neural.css' %}?v=20261209v3" />
 
   <!-- Structured Data: Person -->
   <script type="application/ld+json">
@@ -47,6 +48,7 @@
     "@type": "Person",
     "name": "{{ settings.full_name|escapejs }}",
     "url": "https://sakib-portfolio-green.vercel.app/",
+    "image": "https://sakib-portfolio-green.vercel.app/static/img/brand/sakib-og-card.webp",
     "jobTitle": "{{ settings.role_title|escapejs }}",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
@@ -69,59 +71,72 @@
     <img id="cursorPreviewImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" />
   </div>
 
-  <!-- Mobile Full-Screen Dark Editorial Drawer -->
-  <div id="mobileNavSheet" class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <!-- Mobile Full-Screen Editorial Drawer -->
+  <div id="mobileNavSheet" class="mobile-nav-sheet" role="dialog" aria-modal="true" aria-label="Navigation Menu" aria-hidden="true">
     <div class="space-y-2">
-      <div class="font-mono-ed text-xs uppercase tracking-widest pb-4" style="color: var(--dark-ink-2); border-bottom: 1px solid var(--dark-rule);">Navigation</div>
-      <a href="#work" class="mobile-link block text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">Selected Work</a>
-      <a href="#about" class="mobile-link block text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">About &amp; Experience</a>
-      <a href="#capabilities" class="mobile-link block text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">Capabilities</a>
-      <a href="#contact" class="mobile-link block text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">Get in Touch</a>
-      <a href="/cv/" class="mobile-link block text-4xl font-serif-ed italic py-2.5 no-underline" style="color: var(--accent);">Resume / CV ↗</a>
+      <div class="font-mono-ed text-xs uppercase tracking-widest pb-4" style="color: var(--dark-ink-2); border-bottom: 1px solid var(--dark-rule);">Directory</div>
+      <a href="#ai-lab" class="mobile-link block text-3xl sm:text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">01 · AI Systems Lab</a>
+      <a href="#work" class="mobile-link block text-3xl sm:text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">02 · Selected Work</a>
+      <a href="#about" class="mobile-link block text-3xl sm:text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">03 · Background</a>
+      <a href="#capabilities" class="mobile-link block text-3xl sm:text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">04 · Capabilities</a>
+      <a href="#contact" class="mobile-link block text-3xl sm:text-4xl font-medium py-2.5 no-underline" style="color: var(--dark-ink);">05 · Contact</a>
+      <a href="/cv/" class="mobile-link block text-3xl sm:text-4xl font-serif-ed italic py-2.5 no-underline" style="color: #E2633E;">Printable ATS Resume ↗</a>
     </div>
     <div class="pt-6 space-y-3" style="border-top: 1px solid var(--dark-rule);">
       <div class="flex flex-wrap gap-2">
-        {% if settings.github_url %}<a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" class="dark-pill">GitHub</a>{% endif %}
-        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="dark-pill">LinkedIn</a>{% endif %}
-        {% if settings.whatsapp_number %}<a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="dark-pill">WhatsApp</a>{% endif %}
+        {% if settings.github_url %}<a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" class="dark-pill">GitHub ↗</a>{% endif %}
+        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="dark-pill">LinkedIn ↗</a>{% endif %}
+        {% if settings.whatsapp_number %}<a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="dark-pill">WhatsApp ↗</a>{% endif %}
       </div>
       <div class="font-mono-ed text-xs" style="color: var(--dark-ink-2);">{{ settings.primary_email }}</div>
     </div>
   </div>
 
   <!-- =========================================================================
-       1. WHISPER-QUIET STUDIO NAVIGATION BAR
+       1. STUDIO NAVIGATION BAR WITH BESPOKE NEURAL ROUTING PRISM LOGO
        ========================================================================= -->
   <header class="site-header">
-    <div class="wrap flex items-center justify-between h-16 sm:h-[74px] gap-4">
-      <a href="#top" class="flex items-center gap-3 min-h-[44px] no-underline" style="color: var(--ink);">
-        <span class="font-medium text-[15px] tracking-tight">{{ settings.full_name }}</span>
-        <span class="hidden md:inline-flex items-center gap-2 font-mono-ed text-[11px] pl-3" style="color: var(--ink-3); border-left: 1px solid var(--rule);">
-          <span class="status-dot"></span>
-          <span>Available · Cumilla, BD</span>
-        </span>
+    <div class="wrap flex items-center justify-between h-16 sm:h-[74px] gap-3">
+      <!-- Custom Geometric Brand Lockup -->
+      <a href="#top" class="brand-lockup" aria-label="{{ settings.full_name }} Home">
+        <svg class="brand-mark-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect class="sigil-box" x="2" y="2" width="60" height="60" rx="15"/>
+          <path d="M42 17L22 47" stroke="#C84B28" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+          <path class="sigil-ribbon" d="M43 17H24.5C20.3579 17 17 20.3579 17 24.5C17 28.6421 20.3579 32 24.5 32H33" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="sigil-ribbon" d="M21 47H39.5C43.6421 47 47 43.6421 47 39.5C47 35.3579 43.6421 32 39.5 32H31" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="5.2" fill="#C84B28"/>
+          <circle class="sigil-dot-top" cx="43" cy="17" r="2.6"/>
+          <circle cx="21" cy="47" r="2.6" fill="#C84B28"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-semibold text-[15px] tracking-tight">{{ settings.full_name }}</div>
+          <div class="hidden sm:block font-mono-ed text-[10.5px]" style="color: var(--ink-3);">AI Systems · Full-Stack · Edge DSP</div>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+      <!-- Center Editorial Nav -->
+      <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary Navigation">
+        <a href="#ai-lab" class="nav-item">AI Lab</a>
         <a href="#work" class="nav-item">Work</a>
-        <a href="#about" class="nav-item">About</a>
+        <a href="#about" class="nav-item">Background</a>
         <a href="#capabilities" class="nav-item">Capabilities</a>
         <a href="/cv/" class="nav-item">Resume</a>
         <a href="#contact" class="nav-item">Contact</a>
       </nav>
 
+      <!-- Right Controls: Command Palette, Theme Toggle & Mobile Menu -->
       <div class="flex items-center gap-2">
-        <button id="cmdkTrigger" type="button" aria-label="Open command menu" class="hidden sm:inline-flex items-center gap-2 min-h-[38px] px-3 rounded-full font-mono-ed text-xs cursor-pointer transition-colors" style="border: 1px solid var(--rule); background: transparent; color: var(--ink-2);">
-          <span>Menu</span>
+        <button id="cmdkTrigger" type="button" aria-label="Open quick command palette" class="hidden sm:inline-flex items-center gap-2 min-h-[38px] px-3 rounded-full font-mono-ed text-xs cursor-pointer transition-colors" style="border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink-2);">
+          <span>Quick jump</span>
           <kbd class="text-[10px] px-1.5 py-0.5 rounded" style="background: var(--mat); color: var(--ink);">⌘K</kbd>
         </button>
 
-        <button id="themeToggle" type="button" aria-label="Toggle paper or dark mode" class="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full cursor-pointer transition-colors" style="border: 1px solid var(--rule); background: transparent; color: var(--ink);">
-          <svg id="iconMoon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <button id="themeToggle" type="button" aria-label="Switch between warm paper and dark carbon mode" class="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full cursor-pointer transition-colors" style="border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink);">
+          <svg id="iconMoon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="iconSun" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         </button>
 
-        <button id="mobileMenuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full cursor-pointer" style="border: 1px solid var(--rule); background: transparent; color: var(--ink);">
+        <button id="mobileMenuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full cursor-pointer" style="border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink);">
           <svg id="mobOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
           <svg id="mobClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12"/></svg>
         </button>
@@ -131,67 +146,335 @@
 
   <main id="top">
     <!-- =========================================================================
-         2. EDITORIAL OPENING HERO (TYPOGRAPHY-FIRST, HUMAN, ZERO GIMMICKS)
+         2. ASYMMETRIC STUDIO HERO + REFINED EYEBROW RAIL + LIVE SHOWREEL MONITOR
          ========================================================================= -->
-    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
-      <div class="wrap space-y-12 lg:space-y-16">
-        <div class="max-w-[1180px] space-y-7">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">
-            <span>Software Engineer &amp; CSE Undergraduate</span>
-            <span>/</span>
-            <span>BAIUST · Level 3 Term 2</span>
-            <span>/</span>
-            <span id="liveDhakaTime">Dhaka --:--</span>
+    <section class="pt-9 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div class="wrap space-y-10 lg:space-y-14">
+
+        <!-- Refined Top Status & Discipline Telemetry Rail -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5" style="border-bottom: 1px solid var(--rule);">
+          <div class="eyebrow-rail">
+            <span class="eyebrow-status-pill">
+              <span class="status-dot"></span>
+              <span>Available for AI &amp; Full-Stack Roles</span>
+            </span>
+            <span class="eyebrow-chip">Local LLMs &amp; MCP Agents</span>
+            <span class="eyebrow-chip hidden sm:inline-flex">Next.js 16 &amp; Django 5</span>
+            <span class="eyebrow-chip hidden md:inline-flex">ESP32-S3 Edge TinyML</span>
           </div>
 
-          <h1 class="hero-display" style="color: var(--ink);">
-            Building <em>dependable</em> web platforms, applied AI pipelines &amp; real embedded hardware.
-          </h1>
+          <div class="font-mono-ed text-xs flex items-center gap-2" style="color: var(--ink-3);">
+            <span>BAIUST CSE · L3T2</span>
+            <span>·</span>
+            <span id="liveDhakaTime">Dhaka --:-- UTC+6</span>
+          </div>
         </div>
 
-        <!-- Bottom Hero Asymmetric Metadata & Direct Actions -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-6" style="border-top: 1px solid var(--rule);">
-          <div class="lg:col-span-6">
-            <p class="text-base sm:text-lg leading-relaxed max-w-[54ch] m-0" style="color: var(--ink-2);">
-              I design and ship full-stack applications in Next.js, TypeScript, Django 5, and PostgreSQL, alongside ESP32-S3 signal processing prototypes and automated Blender/FFmpeg media workflows.
+        <!-- 12-Column Split: Editorial Narrative (Left 7) + Live Studio Showreel Video (Right 5) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-11 items-center">
+          <div class="lg:col-span-7 space-y-7">
+            <h1 class="hero-display" style="color: var(--ink);">
+              Architecting <em>autonomous</em> AI workflows, on-device LLM routers &amp; shipped web systems.
+            </h1>
+
+            <p class="text-base sm:text-[17.5px] leading-relaxed max-w-[60ch] m-0" style="color: var(--ink-2);">
+              I build memory-budgeted local GGUF inference engines and multi-agent MCP toolchains alongside deployed Next.js 16 &amp; Django 5 production web platforms, dual-core ESP32-S3 signal-processing hardware, and GPU-accelerated Blender/Skia video pipelines.
             </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#ai-lab" class="btn-ink">
+                <span>Explore AI Lab &amp; Work</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
+              </a>
+              <button id="openTheatreBtn" type="button" class="btn-line">
+                <span class="inline-block w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+                <span>Watch Studio Reel (0:12)</span>
+              </button>
+              <a href="/cv/" class="btn-line">ATS Resume ↗</a>
+            </div>
           </div>
 
-          <div class="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-3">
-            <a href="#work" class="btn-ink">
-              <span>Selected work</span>
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
-            </a>
-            <a href="#contact" class="btn-line">Get in touch</a>
-            <a href="/cv/" class="btn-line">ATS Resume ↗</a>
+          <!-- Right 5 Cols: Double-Bezel Live Studio Video Monitor -->
+          <div class="lg:col-span-5">
+            <div class="showreel-stage">
+              <div class="showreel-bezel">
+                <div class="showreel-topbar">
+                  <div class="flex items-center gap-2 font-mono-ed text-[11px]">
+                    <span class="inline-block w-2 h-2 rounded-full" style="background: #C84B28;"></span>
+                    <span>STUDIO REEL // 3D · GGUF · NVENC</span>
+                  </div>
+                  <button id="expandReelTopBtn" type="button" aria-label="Expand studio showreel in cinema view" class="font-mono-ed text-[11px] px-2 py-0.5 rounded cursor-pointer border-0" style="background: rgba(245,243,236,0.1); color: #F4F2EC;">
+                    Expand ⤢
+                  </button>
+                </div>
+
+                <div class="showreel-video-wrap">
+                  <video
+                    id="heroReelVideo"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="{% static 'img/projects/showreel-poster.webp' %}"
+                  >
+                    <source src="{% static 'video/sakib-studio-showreel.mp4' %}" type="video/mp4" />
+                  </video>
+                </div>
+
+                <!-- Interactive 4-Chapter Video Scrub Rail -->
+                <div class="showreel-chapters" role="group" aria-label="Jump to showreel chapter">
+                  <button type="button" class="reel-chap-btn is-active" data-seek="0">01 · 3D Core</button>
+                  <button type="button" class="reel-chap-btn" data-seek="3.05">02 · Local AI</button>
+                  <button type="button" class="reel-chap-btn" data-seek="6.05">03 · Web Apps</button>
+                  <button type="button" class="reel-chap-btn" data-seek="9.05">04 · Edge FFT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Architectural Discipline Strip: "What I Actually Engineer" -->
+        <div class="pillars-grid" aria-label="Core engineering disciplines">
+          <a href="#ai-lab" class="pillar-cell">
+            <div class="flex items-center justify-between">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2l2.8 2.8m0-12.8l-2.8 2.8m-7.2 7.2l-2.8 2.8"/></svg>
+              </span>
+              <span class="font-mono-ed text-xs" style="color: var(--ink-3);">01 / AI SYSTEMS</span>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-base font-semibold tracking-tight m-0" style="color: var(--ink);">On-Device LLMs &amp; Agent Routing</h2>
+              <p class="text-[13.5px] leading-relaxed m-0" style="color: var(--ink-2);">
+                Memory-budgeted GGUF model hot-swapping (&lt;1 GB mobile / 6 GB GPU), Colibri MoE &amp; dynamic MCP orchestration.
+              </p>
+            </div>
+          </a>
+
+          <a href="#work" data-jump-filter="WEB" class="pillar-cell pillar-filter-jump">
+            <div class="flex items-center justify-between">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path stroke-linecap="round" d="M3 9h18M8 14h4"/></svg>
+              </span>
+              <span class="font-mono-ed text-xs" style="color: var(--ink-3);">02 / FULL-STACK</span>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-base font-semibold tracking-tight m-0" style="color: var(--ink);">Production Web Platforms</h2>
+              <p class="text-[13.5px] leading-relaxed m-0" style="color: var(--ink-2);">
+                Shipped Next.js 16, TypeScript, Django 5 &amp; PostgreSQL/Supabase systems with OAuth, checkout &amp; test suites.
+              </p>
+            </div>
+          </a>
+
+          <a href="#work" data-jump-filter="EMBEDDED" class="pillar-cell pillar-filter-jump">
+            <div class="flex items-center justify-between">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><rect x="7" y="7" width="10" height="10" rx="2"/><path stroke-linecap="round" d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg>
+              </span>
+              <span class="font-mono-ed text-xs" style="color: var(--ink-3);">03 / EDGE HARDWARE</span>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-base font-semibold tracking-tight m-0" style="color: var(--ink);">TinyML &amp; Embedded DSP</h2>
+              <p class="text-[13.5px] leading-relaxed m-0" style="color: var(--ink-2);">
+                Dual-core ESP32-S3 prototypes executing 512-pt Radix-2 FFT bio-acoustics, esp-dl storm fusion &amp; KiCad PCBs.
+              </p>
+            </div>
+          </a>
+
+          <a href="#work" data-jump-filter="VIDEO_3D" class="pillar-cell pillar-filter-jump">
+            <div class="flex items-center justify-between">
+              <span class="pillar-icon" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span class="font-mono-ed text-xs" style="color: var(--ink-3);">04 / 3D &amp; MEDIA</span>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-base font-semibold tracking-tight m-0" style="color: var(--ink);">Programmatic 3D &amp; Video Studio</h2>
+              <p class="text-[13.5px] leading-relaxed m-0" style="color: var(--ink-2);">
+                Headless Blender 5.3, Skia 2D motion, Kokoro-82M voice &amp; GTX 1060 NVENC broadcast pipelines (14.1k+ views).
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. SECTION 01: AI SYSTEMS & ON-DEVICE MULTI-MODEL ROUTER LAB (#ai-lab)
+         ========================================================================= -->
+    <section id="ai-lab" class="py-14 sm:py-22">
+      <div class="wrap space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6" style="border-bottom: 1px solid var(--rule);">
+          <div class="space-y-2">
+            <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--accent);">01 / AI Architecture &amp; Local LLM Lab</span>
+            <h2 class="section-heading m-0" style="color: var(--ink);">
+              Sovereign on-device AI, <em>engineered for real memory limits.</em>
+            </h2>
+          </div>
+          <div class="font-mono-ed text-xs px-3.5 py-1.5 rounded-full self-start md:self-auto" style="background: var(--mat); color: var(--ink-2); border: 1px solid var(--rule);">
+            Capstone R&amp;D Blueprint + Active Local Orchestrator
+          </div>
+        </div>
+
+        <div class="ai-lab-shell">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            <!-- Left 6 Cols: Live Looping AI Router Video + 2 Architectural Pillars -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="showreel-bezel">
+                <div class="showreel-topbar">
+                  <span class="font-mono-ed text-[11px]">LIVE TELEMETRY // AETHERSWAP GGUF HOT-SWAP ENGINE</span>
+                  <span class="font-mono-ed text-[10.5px]" style="color: #E2633E;">Q4_K_M · OFFLINE</span>
+                </div>
+                <div style="aspect-ratio: 16 / 9; background: #141412;">
+                  <video
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="{% static 'img/projects/ai-router-arch.webp' %}"
+                    class="w-full h-full object-cover block"
+                  >
+                    <source src="{% static 'video/ai-memory-router.mp4' %}" type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sim-card space-y-2">
+                  <div class="font-mono-ed text-[11px] uppercase tracking-wider" style="color: var(--accent);">Capstone R&amp;D Architecture</div>
+                  <h3 class="text-base font-semibold m-0" style="color: var(--ink);">AetherSwap Multi-Model Router</h3>
+                  <p class="text-[13.5px] leading-relaxed m-0" style="color: var(--ink-2);">
+                    Keeps a compact ~398 MB Q4_K_M GGUF Master Router pinned in RAM and dynamically streams task-specialist micro-models (Code, Signal-DSP, 3D/Motion, SQL) from disk within &lt;1 GB mobile or 6 GB GPU pools.
+                  </p>
+                </div>
+
+                <div class="sim-card space-y-2">
+                  <div class="font-mono-ed text-[11px] uppercase tracking-wider" style="color: var(--ok);">Daily Local Workflow Stack</div>
+                  <h3 class="text-base font-semibold m-0" style="color: var(--ink);">4-Layer MCP &amp; Self-Learning Brain</h3>
+                  <p class="text-[13.5px] leading-relaxed m-0" style="color: var(--ink-2);">
+                    Combines &lt;50ms 4-level prompt decomposition, SQLite FTS5 procedural recall, zero-restart dynamic MCP server loading, and local Kokoro-82M / Blender 5.3 / NVENC tool execution.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 6 Cols: Interactive On-Device Memory-Swap Simulator -->
+            <div class="lg:col-span-6">
+              <div class="sim-card space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3" style="border-bottom: 1px solid var(--rule);">
+                  <div>
+                    <div class="font-mono-ed text-[11px] uppercase tracking-wider" style="color: var(--ink-3);">Interactive Architecture Sandbox</div>
+                    <div class="text-base font-semibold" style="color: var(--ink);">Test Memory-Budgeted Model Routing</div>
+                  </div>
+                  <div class="flex items-center gap-1.5" role="group" aria-label="Select hardware memory profile">
+                    <button type="button" class="sim-profile-tab is-active" data-profile="mobile">Mobile (1024 MB)</button>
+                    <button type="button" class="sim-profile-tab" data-profile="desktop">PC GPU (6144 MB)</button>
+                  </div>
+                </div>
+
+                <!-- 4 Clickable Test Prompts -->
+                <div class="space-y-2" role="listbox" aria-label="Sample prompts for AI router">
+                  <button type="button" class="sim-prompt-btn is-active" data-sim-idx="0">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px]" style="color: var(--accent);">
+                      <span>PROMPT 01 · BACKEND &amp; CODE</span>
+                      <span>Click to route →</span>
+                    </div>
+                    <div class="text-sm font-medium mt-0.5">"Generate FastAPI multi-tenant JWT refresh rotation middleware"</div>
+                  </button>
+
+                  <button type="button" class="sim-prompt-btn" data-sim-idx="1">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px]" style="color: var(--ink-3);">
+                      <span>PROMPT 02 · EMBEDDED DSP &amp; TINYML</span>
+                      <span>Click to route →</span>
+                    </div>
+                    <div class="text-sm font-medium mt-0.5">"Classify 486 Hz female mosquito wingbeat harmonic ratio from I2S DMA"</div>
+                  </button>
+
+                  <button type="button" class="sim-prompt-btn" data-sim-idx="2">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px]" style="color: var(--ink-3);">
+                      <span>PROMPT 03 · 3D &amp; GENERATIVE STUDIO</span>
+                      <span>Click to route →</span>
+                    </div>
+                    <div class="text-sm font-medium mt-0.5">"Script headless Blender 5.3 EEVEE + Skia 2D scene &amp; -14 LUFS master"</div>
+                  </button>
+
+                  <button type="button" class="sim-prompt-btn" data-sim-idx="3">
+                    <div class="flex items-center justify-between font-mono-ed text-[11px]" style="color: var(--ink-3);">
+                      <span>PROMPT 04 · BILINGUAL FULL-STACK</span>
+                      <span>Click to route →</span>
+                    </div>
+                    <div class="text-sm font-medium mt-0.5">"Verify Bengali Next.js 16 Prisma checkout validation &amp; Supabase schema"</div>
+                  </button>
+                </div>
+
+                <!-- 4-Stage Pipeline Indicator -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono-ed text-[11px]">
+                  <div class="sim-stage-pill is-hot">
+                    <div style="color: var(--ink-3);">01 · INPUT</div>
+                    <div class="font-medium mt-0.5" style="color: var(--ink);">Unified UI</div>
+                  </div>
+                  <div class="sim-stage-pill is-hot">
+                    <div style="color: var(--ink-3);">02 · GATE</div>
+                    <div class="font-medium mt-0.5" style="color: var(--ok);">RBAC + FTS5</div>
+                  </div>
+                  <div class="sim-stage-pill is-hot">
+                    <div style="color: var(--ink-3);">03 · MASTER</div>
+                    <div id="simMasterLabel" class="font-medium mt-0.5" style="color: var(--ink);">398 MB GGUF</div>
+                  </div>
+                  <div class="sim-stage-pill is-hot">
+                    <div style="color: var(--ink-3);">04 · HOT-SWAP</div>
+                    <div id="simExpertShort" class="font-medium mt-0.5" style="color: var(--accent);">Coder 408 MB</div>
+                  </div>
+                </div>
+
+                <!-- Live Resident Memory Gauge -->
+                <div class="space-y-2 pt-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2 font-mono-ed text-xs">
+                    <span style="color: var(--ink);">Resident Pool: <strong id="simRamEquation">398 MB + 408 MB = 806 MB / 1024 MB</strong></span>
+                    <span id="simRuntimeTag" style="color: var(--ok);">llama.cpp Metal · 218 MB Free</span>
+                  </div>
+                  <div class="ram-bar-track" aria-hidden="true">
+                    <div id="simBarMaster" class="ram-seg-master" style="width: 38.8%;"></div>
+                    <div id="simBarExpert" class="ram-seg-expert" style="width: 39.8%;"></div>
+                  </div>
+                  <p id="simDecisionNote" class="text-xs leading-relaxed m-0 pt-1" style="color: var(--ink-2);">
+                    Pinned SmolLM2/Qwen2.5-0.5B router classifies coding intent in ~14ms, evicts idle weights, and streams Qwen2.5-Coder-0.5B (Q4_K_M) from flash without exceeding the 1 GB mobile working budget.
+                  </p>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         3. SELECTED WORK — GALLERY PRINTS + DENNIS SNELLENBERG ARCHIVE INDEX
+         4. SECTION 02: SELECTED WORK — GALLERY + VIDEO + HOVER ARCHIVE (#work)
          ========================================================================= -->
-    <section id="work" class="py-12 sm:py-20">
+    <section id="work" class="py-14 sm:py-22">
       <div class="wrap space-y-14">
-        <!-- Header & Minimal Filter Bar -->
+        <!-- Header & Category Filter Pills -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6" style="border-bottom: 1px solid var(--rule);">
           <div class="space-y-2">
-            <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">01 / Selected Work</span>
+            <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">02 / Selected Work &amp; Research</span>
             <h2 class="section-heading m-0" style="color: var(--ink);">
-              Real shipped systems, <em>not templates.</em>
+              Shipped platforms, <em>real hardware &amp; video pipelines.</em>
             </h2>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter projects">
+          <div class="flex flex-wrap items-center gap-1.5" role="toolbar" aria-label="Filter projects by discipline">
             <button type="button" class="ed-tab is-active" data-filter="ALL">All ({{ projects|length }})</button>
+            <button type="button" class="ed-tab" data-filter="AI_ML">AI &amp; Agents</button>
             <button type="button" class="ed-tab" data-filter="WEB">Full-Stack</button>
-            <button type="button" class="ed-tab" data-filter="EMBEDDED">Embedded &amp; AI</button>
+            <button type="button" class="ed-tab" data-filter="EMBEDDED">Embedded &amp; Edge AI</button>
             <button type="button" class="ed-tab" data-filter="VIDEO_3D">3D &amp; Media</button>
           </div>
         </div>
 
-        <!-- Museum Gallery Grid — Top 4 Visual Flagships -->
+        <!-- Museum Gallery Grid — Top 4 Visual Flagships (Card #4 Plays Real Rendered Video!) -->
         <div id="galleryGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-14">
           {% for p in projects|slice:":4" %}
           <article
@@ -203,7 +486,18 @@
           >
             <div class="gallery-mat">
               <div class="gallery-frame">
-                {% if p.cover_display_url %}
+                {% if p.slug == 'ai-video-3d-motion-pipeline' %}
+                <video
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="{{ p.cover_display_url }}"
+                >
+                  <source src="{% static 'video/vault-3d-pipeline.mp4' %}" type="video/mp4" />
+                </video>
+                {% elif p.cover_display_url %}
                 <img
                   src="{{ p.cover_display_url }}"
                   alt="{{ p.title }} interface preview"
@@ -213,7 +507,13 @@
                 />
                 {% endif %}
               </div>
-              <span class="gallery-pill-corner">Case Study ↗</span>
+              {% if p.slug == 'ai-video-3d-motion-pipeline' %}
+              <span class="video-live-badge">
+                <span class="inline-block w-1.5 h-1.5 rounded-full" style="background: #E2633E;"></span>
+                <span>REAL RENDER REEL · NVENC</span>
+              </span>
+              {% endif %}
+              <span class="gallery-pill-corner">Inspect Architecture ↗</span>
             </div>
 
             <div class="space-y-2 px-0.5">
@@ -224,7 +524,7 @@
                 </span>
               </div>
 
-              <p class="text-sm sm:text-[15px] leading-relaxed m-0 max-w-[60ch]" style="color: var(--ink-2);">
+              <p class="text-sm sm:text-[15px] leading-relaxed m-0 max-w-[62ch]" style="color: var(--ink-2);">
                 {{ p.summary }}
               </p>
 
@@ -232,7 +532,7 @@
                 <div style="color: var(--ink-3);">{{ p.tech_stack_csv }}</div>
                 <div class="flex flex-wrap items-center gap-4">
                   {% if p.live_url %}
-                  <a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer" class="stop-prop font-medium no-underline hover:underline" style="color: var(--accent);">Visit site ↗</a>
+                  <a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer" class="stop-prop font-medium no-underline hover:underline" style="color: var(--accent);">Visit live ↗</a>
                   {% endif %}
                   {% if p.repo_url %}
                   <a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer" class="stop-prop no-underline hover:underline" style="color: var(--ink);">GitHub ↗</a>
@@ -245,13 +545,13 @@
           {% endfor %}
         </div>
 
-        <!-- Dennis Snellenberg Signature Typographic Archive Index (Projects 05–09) -->
-        <div id="archiveWrap" class="pt-8 space-y-6">
+        <!-- Dennis Snellenberg Signature Typographic Archive Index (Projects 05–10) -->
+        <div id="archiveWrap" class="pt-6 space-y-5">
           <div class="flex flex-wrap items-baseline justify-between gap-3">
             <h3 class="font-mono-ed text-xs uppercase tracking-widest m-0" style="color: var(--ink-3);">
-              Embedded Research, Backend APIs &amp; Engineering Archive
+              AI Research, Embedded Hardware &amp; Backend Engineering Archive
             </h3>
-            <span class="hidden md:inline font-mono-ed text-xs" style="color: var(--ink-3);">Hover to preview · Click for architecture</span>
+            <span class="hidden md:inline font-mono-ed text-xs" style="color: var(--ink-3);">Hover row to preview · Click for full architecture</span>
           </div>
 
           <div id="archiveList">
@@ -265,13 +565,13 @@
                 data-category="{{ p.category }}"
                 data-preview="{{ p.cover_display_url }}"
               >
-                <span class="font-mono-ed text-xs" style="color: var(--ink-3);">0{{ forloop.counter }}</span>
+                <span class="font-mono-ed text-xs" style="color: var(--ink-3);">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
                 <div>
                   <div class="row-title">{{ p.title }}</div>
                   <p class="text-sm m-0 mt-1" style="color: var(--ink-2);">{{ p.summary }}</p>
                 </div>
                 <div class="row-meta font-mono-ed text-xs" style="color: var(--ink-3);">
-                  {{ p.get_category_display }} · {{ p.status }}
+                  {{ p.get_category_display }} · <span style="color: {% if p.status == 'Research' %}var(--accent){% else %}var(--ink-2){% endif %};">{{ p.status }}</span>
                 </div>
                 <div class="row-links flex items-center gap-4 font-mono-ed text-xs">
                   {% if p.live_url %}
@@ -290,30 +590,39 @@
     </section>
 
     <!-- =========================================================================
-         4. ABOUT, EXPERIENCE & VERIFIED CREDENTIALS (MAGAZINE SPLIT SPREAD)
+         5. SECTION 03: BACKGROUND, TIMELINE & VERIFIED CREDENTIALS (#about)
          ========================================================================= -->
-    <section id="about" class="py-20 sm:py-28">
+    <section id="about" class="py-18 sm:py-26">
       <div class="wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <!-- Sticky Left Editorial Column -->
+          <!-- Sticky Left Identity Card -->
           <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-            <span class="font-mono-ed text-xs uppercase tracking-widest block" style="color: var(--ink-3);">02 / Background</span>
+            <span class="font-mono-ed text-xs uppercase tracking-widest block" style="color: var(--ink-3);">03 / Background &amp; Proof</span>
             <h2 class="section-heading m-0" style="color: var(--ink);">
-              Engineering with <em>clarity</em> and proof.
+              Engineering with <em>clarity</em> and verifiable output.
             </h2>
             <p class="text-sm leading-relaxed m-0" style="color: var(--ink-2);">
               {{ about.availability }}.
             </p>
-            <div class="pt-3 space-y-1.5 font-mono-ed text-xs" style="color: var(--ink-3); border-top: 1px solid var(--rule);">
-              <div>{{ about.education }}</div>
-              <div>{{ about.location }}</div>
+            <div class="sim-card space-y-2.5 font-mono-ed text-xs" style="color: var(--ink-2);">
+              <div class="flex items-center justify-between">
+                <span style="color: var(--ink-3);">Institution</span>
+                <span style="color: var(--ink);">BAIUST, Cumilla</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span style="color: var(--ink-3);">Standing</span>
+                <span style="color: var(--ink);">B.Sc. CSE · L3T2 (2024–2028)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span style="color: var(--ink-3);">Timezone</span>
+                <span style="color: var(--ink);">Dhaka / Cumilla (UTC+6)</span>
+              </div>
             </div>
           </div>
 
           <!-- Right Narrative + Experience + Certificates Ledger -->
           <div class="lg:col-span-8 space-y-16">
-            <!-- Bio Story -->
-            <div class="space-y-5 max-w-[64ch]">
+            <div class="space-y-5 max-w-[65ch]">
               <p class="text-lg sm:text-xl leading-relaxed m-0" style="color: var(--ink);">
                 {{ about.bio_paragraph_1 }}
               </p>
@@ -323,21 +632,26 @@
               </p>
               {% endif %}
               {% if settings.show_exploring_section %}
-              <p class="text-sm leading-relaxed m-0 pt-4" style="color: var(--ink-2); border-top: 1px solid var(--rule);">
+              <div class="sim-card text-sm leading-relaxed" style="color: var(--ink-2);">
                 <strong style="color: var(--ink);">{{ settings.exploring_title }}:</strong> {{ settings.exploring_text }}
-              </p>
+              </div>
               {% endif %}
             </div>
 
             <!-- Experience & Education Ledger -->
             <div class="space-y-4">
-              <div class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">Experience &amp; Education</div>
+              <div class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">Experience, Leadership &amp; Education</div>
               <div>
                 {% for exp in experiences %}
                 <div class="ledger-row">
                   <div class="font-mono-ed text-xs pt-0.5" style="color: var(--ink-3);">{{ exp.period }}</div>
                   <div class="space-y-1">
-                    <div class="text-base font-medium" style="color: var(--ink);">{{ exp.role_title }}</div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="text-base font-medium" style="color: var(--ink);">{{ exp.role_title }}</div>
+                      {% if exp.badge_metric %}
+                      <span class="font-mono-ed text-[11px] px-2.5 py-0.5 rounded-full" style="background: var(--mat); color: var(--ink-2);">{{ exp.badge_metric }}</span>
+                      {% endif %}
+                    </div>
                     <div class="text-sm" style="color: var(--ink-3);">{{ exp.organization }}</div>
                     <p class="text-sm leading-relaxed m-0 pt-1" style="color: var(--ink-2);">{{ exp.description }}</p>
                   </div>
@@ -346,10 +660,10 @@
               </div>
             </div>
 
-            <!-- Verified Credentials & Active Courses Ledger -->
+            <!-- Verified Credentials & Active Coursework -->
             <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">Verified Credentials &amp; Coursework</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">Verified Credentials &amp; Active Coursework</span>
                 {% if settings.linkedin_url %}
                 <a href="{{ settings.linkedin_url }}details/certifications/" target="_blank" rel="noopener noreferrer" class="font-mono-ed text-xs no-underline hover:underline" style="color: var(--accent);">
                   LinkedIn Certifications ↗
@@ -383,13 +697,13 @@
     </section>
 
     <!-- =========================================================================
-         5. TECHNICAL CAPABILITIES (SWISS TYPOGRAPHIC LEDGER — ZERO % BARS)
+         6. SECTION 04: TECHNICAL CAPABILITIES (SWISS LEDGER — ZERO % BARS)
          ========================================================================= -->
     <section id="capabilities" class="py-16 sm:py-24">
       <div class="wrap space-y-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="space-y-2">
-            <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">03 / Capabilities</span>
+            <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">04 / Technical Capabilities</span>
             <h2 class="section-heading m-0" style="color: var(--ink);">
               Stack &amp; tools, <em>honestly scoped.</em>
             </h2>
@@ -401,7 +715,7 @@
           <input
             id="skillFilter"
             type="search"
-            placeholder="Filter stack (Next.js, ESP32, Blender)..."
+            placeholder="Filter stack (GGUF, MCP, Next.js, ESP32)..."
             aria-label="Filter technical capabilities"
             class="w-full md:w-80 min-h-[44px] px-4 rounded-full font-mono-ed text-xs outline-none"
             style="border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink);"
@@ -429,29 +743,32 @@
     </section>
 
     <!-- =========================================================================
-         6. SIGNATURE DEEP-CHARCOAL CLOSING STAGE (CONTACT, SOCIALS & FOOTER)
+         7. SECTION 05: SIGNATURE DEEP-CARBON CLOSING STAGE (#contact)
          ========================================================================= -->
     <section id="contact" class="closing-stage pt-16 pb-10 sm:pt-24 sm:pb-12">
       <div class="wrap space-y-16">
-        <!-- Headline + Magnetic Orb -->
+        <!-- Brand Seal + Headline + Magnetic Orb -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-12" style="border-bottom: 1px solid var(--dark-rule);">
           <div class="space-y-4 max-w-2xl">
-            <span class="font-mono-ed text-xs uppercase tracking-widest block" style="color: var(--dark-ink-2);">04 / Contact</span>
-            <h2 class="hero-display m-0" style="color: var(--dark-ink); font-size: clamp(2.4rem, 5.2vw, 4.75rem);">
-              Let's work <em>together.</em>
+            <div class="flex items-center gap-3">
+              <img src="{% static 'img/brand/sakib-mark-light.svg' %}" alt="" width="30" height="30" class="rounded-lg" />
+              <span class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--dark-ink-2);">05 / Initiate Collaboration</span>
+            </div>
+            <h2 class="hero-display m-0" style="color: var(--dark-ink); font-size: clamp(2.35rem, 5vw, 4.65rem);">
+              Let's build <em>something real.</em>
             </h2>
-            <p class="text-base m-0 max-w-[52ch]" style="color: var(--dark-ink-2);">
-              Open to part-time remote software engineering roles (evening/night UTC+6), AI/ML internships, Next.js/Django builds, and short-form 2D/3D video automation.
+            <p class="text-base m-0 max-w-[54ch]" style="color: var(--dark-ink-2);">
+              Open to part-time remote AI &amp; software engineering roles (evening/night UTC+6), internships, Next.js/Django product builds, and automated 2D/3D video production.
             </p>
           </div>
 
           <a href="mailto:{{ settings.primary_email }}" class="magnetic-orb shrink-0">
             <span>Email me</span>
-            <span class="font-mono-ed text-xs opacity-80">↗</span>
+            <span class="font-mono-ed text-xs opacity-85">↗</span>
           </a>
         </div>
 
-        <!-- Direct Contact & Minimal Form -->
+        <!-- Direct Channels, Verified Socials & Accessible AJAX Form -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div class="lg:col-span-5 space-y-8">
             <div class="space-y-3">
@@ -469,7 +786,7 @@
             </div>
 
             <div class="space-y-3">
-              <div class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--dark-ink-2);">Social Networks</div>
+              <div class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--dark-ink-2);">Verified Profiles</div>
               <div class="flex flex-wrap gap-2">
                 {% if settings.github_url %}<a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" class="dark-pill">GitHub ↗</a>{% endif %}
                 {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="dark-pill">LinkedIn ↗</a>{% endif %}
@@ -506,7 +823,7 @@
 
               <div>
                 <label for="cMessage" class="block font-mono-ed text-xs uppercase tracking-wider mb-1" style="color: var(--dark-ink-2);">Message *</label>
-                <textarea id="cMessage" name="message" rows="3" required class="dark-field" placeholder="Tell me about the role, project, or timeline..."></textarea>
+                <textarea id="cMessage" name="message" rows="3" required class="dark-field" placeholder="Tell me about the AI system, web product, or engineering role..."></textarea>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
@@ -535,7 +852,38 @@
   </main>
 
   <!-- =========================================================================
-       EDITORIAL SLIDE-OVER CASE STUDY SHEET
+       FULL-SCREEN CINEMA SHOWREEL THEATRE MODAL (#reelModal)
+       ========================================================================= -->
+  <div id="reelModal" class="theatre-backdrop" role="dialog" aria-modal="true" aria-label="Studio Showreel Cinema Player" aria-hidden="true">
+    <div class="theatre-dialog">
+      <div class="showreel-topbar">
+        <div class="flex items-center gap-2.5 font-mono-ed text-xs">
+          <img src="{% static 'img/brand/sakib-mark-light.svg' %}" alt="" width="22" height="22" />
+          <span>SAKIB RAHATUL // 2026 ENGINEERING &amp; AI SHOWREEL</span>
+        </div>
+        <button id="closeTheatreBtn" type="button" aria-label="Close showreel player" class="font-mono-ed text-xs px-3 py-1 rounded-full cursor-pointer border-0" style="background: rgba(245,243,236,0.12); color: #F4F2EC;">
+          Close ESC ✕
+        </button>
+      </div>
+      <div style="aspect-ratio: 16 / 10; background: #121210;">
+        <video
+          id="theatreVideo"
+          controls
+          loop
+          muted
+          playsinline
+          preload="none"
+          poster="{% static 'img/projects/showreel-poster.webp' %}"
+          class="w-full h-full object-cover block"
+        >
+          <source src="{% static 'video/sakib-studio-showreel.mp4' %}" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       EDITORIAL SLIDE-OVER CASE STUDY SHEET (#caseSheet)
        ========================================================================= -->
   <div id="caseSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
     <div class="sheet-panel space-y-6">
@@ -546,9 +894,15 @@
           </div>
           <h3 id="sheetTitle" class="text-2xl sm:text-3xl font-medium tracking-tight m-0" style="color: var(--ink);">Title</h3>
         </div>
-        <button id="closeSheet" type="button" aria-label="Close case study" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full cursor-pointer" style="border: 1px solid var(--rule); background: transparent; color: var(--ink);">
+        <button id="closeSheet" type="button" aria-label="Close case study" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-full cursor-pointer" style="border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink);">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12"/></svg>
         </button>
+      </div>
+
+      <div id="sheetVideoWrap" class="gallery-mat !p-3 hidden">
+        <div class="gallery-frame">
+          <video id="sheetVideo" autoplay loop muted playsinline class="w-full h-full object-cover block"></video>
+        </div>
       </div>
 
       <div id="sheetMedia" class="gallery-mat !p-3 hidden">
@@ -560,7 +914,7 @@
       <p id="sheetSummary" class="text-base sm:text-lg leading-relaxed m-0" style="color: var(--ink);"></p>
 
       <div class="space-y-2 pt-4" style="border-top: 1px solid var(--rule);">
-        <div class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">Architecture &amp; Engineering Notes</div>
+        <div class="font-mono-ed text-xs uppercase tracking-widest" style="color: var(--ink-3);">Architecture &amp; Engineering Decisions</div>
         <div id="sheetDesc" class="text-sm sm:text-[15px] leading-relaxed whitespace-pre-line" style="color: var(--ink-2);"></div>
       </div>
 
@@ -582,26 +936,28 @@
   </div>
 
   <!-- =========================================================================
-       ⌘K QUICK COMMAND PALETTE (RAUNO / PACO INTERACTIVE CRAFT)
+       ⌘K QUICK COMMAND PALETTE (#cmdkModal)
        ========================================================================= -->
   <div id="cmdkModal" class="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="Quick Command Menu" aria-hidden="true">
     <div class="cmdk-dialog">
       <div class="flex items-center gap-3 px-4 py-3" style="border-bottom: 1px solid var(--rule);">
         <svg class="w-4 h-4 shrink-0" style="color: var(--ink-3);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-        <input id="cmdkInput" type="text" placeholder="Type a command or jump to a section..." class="w-full bg-transparent border-0 outline-none text-sm" style="color: var(--ink);" />
+        <input id="cmdkInput" type="text" placeholder="Type a command or jump to AI Lab, Work, CV..." class="w-full bg-transparent border-0 outline-none text-sm" style="color: var(--ink);" />
         <kbd class="font-mono-ed text-[10px] px-1.5 py-0.5 rounded" style="background: var(--mat); color: var(--ink-3);">ESC</kbd>
       </div>
-      <div id="cmdkList" class="py-2 max-h-[420px] overflow-y-auto">
-        <a href="#work" class="cmdk-row cmdk-act"><span>Jump to Selected Work</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">Section</span></a>
-        <a href="#about" class="cmdk-row cmdk-act"><span>Jump to About &amp; Experience</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">Section</span></a>
-        <a href="#capabilities" class="cmdk-row cmdk-act"><span>Jump to Technical Capabilities</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">Section</span></a>
-        <a href="#contact" class="cmdk-row cmdk-act"><span>Jump to Contact &amp; Hire</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">Section</span></a>
+      <div id="cmdkList" class="py-2 max-h-[440px] overflow-y-auto">
+        <a href="#ai-lab" class="cmdk-row cmdk-act"><span>Explore AI Systems &amp; On-Device Router Lab</span><span class="font-mono-ed text-xs" style="color: var(--accent);">01 · AI Lab</span></a>
+        <button type="button" id="cmdkOpenReel" class="cmdk-row"><span>Play 2026 Studio Showreel (Cinema View)</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">Video</span></button>
+        <a href="#work" class="cmdk-row cmdk-act"><span>Jump to Selected Work &amp; Research (10)</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">02 · Work</span></a>
+        <a href="#about" class="cmdk-row cmdk-act"><span>Jump to Background &amp; Verified Credentials</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">03 · Bio</span></a>
+        <a href="#capabilities" class="cmdk-row cmdk-act"><span>Search Technical Capabilities Ledger</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">04 · Stack</span></a>
+        <a href="#contact" class="cmdk-row cmdk-act"><span>Contact &amp; Initiate Collaboration</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">05 · Hire</span></a>
         <a href="/cv/" class="cmdk-row cmdk-act"><span>Open Printable ATS Resume / CV</span><span class="font-mono-ed text-xs" style="color: var(--accent);">/cv/</span></a>
         <button type="button" id="cmdkCopyEmail" class="cmdk-row"><span>Copy Email Address</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">{{ settings.primary_email }}</span></button>
         {% if settings.whatsapp_number %}
         <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="cmdk-row cmdk-act"><span>Chat on WhatsApp</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">+880 1615-869724</span></a>
         {% endif %}
-        <button type="button" id="cmdkToggleTheme" class="cmdk-row"><span>Switch Theme (Paper / Dark)</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">Theme</span></button>
+        <button type="button" id="cmdkToggleTheme" class="cmdk-row"><span>Switch Theme (Warm Paper / Dark Carbon)</span><span class="font-mono-ed text-xs" style="color: var(--ink-3);">Theme</span></button>
       </div>
     </div>
   </div>
@@ -615,12 +971,14 @@
         {% for p in projects %}
         {
           id: {{ p.id }},
+          slug: "{{ p.slug|escapejs }}",
           title: "{{ p.title|escapejs }}",
           category: "{{ p.get_category_display|escapejs }}",
           status: "{{ p.status|escapejs }}",
           summary: "{{ p.summary|escapejs }}",
           description: "{{ p.description|escapejs }}",
           coverUrl: "{{ p.cover_display_url|escapejs }}",
+          videoUrl: "{% if p.slug == 'ai-video-3d-motion-pipeline' %}{% static 'video/vault-3d-pipeline.mp4' %}{% elif p.slug == 'aetherswap-local-ai-router' %}{% static 'video/ai-memory-router.mp4' %}{% endif %}",
           techStack: [{% for t in p.tech_tags %}"{{ t|escapejs }}"{% if not forloop.last %},{% endif %}{% endfor %}],
           repoUrl: "{{ p.repo_url|escapejs }}",
           liveUrl: "{{ p.live_url|escapejs }}",
@@ -629,7 +987,7 @@
         {% endfor %}
       ];
 
-      // 1. Dhaka Local Clock
+      // 1. Live Dhaka Clock
       function updateDhakaTime() {
         const el = document.getElementById("liveDhakaTime");
         if (!el) return;
@@ -641,7 +999,7 @@
       updateDhakaTime();
       setInterval(updateDhakaTime, 15000);
 
-      // 2. Theme Toggle (Paper Light <-> Warm Charcoal Dark)
+      // 2. Dual Theme Toggle (Warm Paper <-> Dark Carbon)
       const themeBtn = document.getElementById("themeToggle");
       const iconSun = document.getElementById("iconSun");
       const iconMoon = document.getElementById("iconMoon");
@@ -683,64 +1041,186 @@
       if (mobBtn) mobBtn.addEventListener("click", () => setMobileNav(!mobState));
       document.querySelectorAll(".mobile-link").forEach((a) => a.addEventListener("click", () => setMobileNav(false)));
 
-      // 4. Lenis Smooth Scroll + Tactile Magnetic Orb (Respects reduced-motion)
-      window.addEventListener("load", function () {
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!reduced && typeof window.Lenis === "function") {
-          const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
-          function raf(t) {
-            lenis.raf(t);
-            requestAnimationFrame(raf);
+      // 4. Hero Showreel Chapter Scrubbing & Full-Screen Cinema Theatre Modal
+      const heroVid = document.getElementById("heroReelVideo");
+      const chapBtns = document.querySelectorAll(".reel-chap-btn");
+      chapBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sec = parseFloat(btn.getAttribute("data-seek") || "0");
+          if (heroVid) {
+            try { heroVid.currentTime = sec; heroVid.play().catch(() => {}); } catch (e) {}
           }
-          requestAnimationFrame(raf);
-        }
+          chapBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+      if (heroVid) {
+        heroVid.addEventListener("timeupdate", () => {
+          const t = heroVid.currentTime || 0;
+          const activeIdx = t < 3 ? 0 : t < 6 ? 1 : t < 9 ? 2 : 3;
+          chapBtns.forEach((b, idx) => b.classList.toggle("is-active", idx === activeIdx));
+        });
+      }
 
-        if (!reduced && window.matchMedia("(pointer: fine)").matches) {
-          document.querySelectorAll(".magnetic-orb").forEach((orb) => {
-            orb.addEventListener("mousemove", (e) => {
-              const r = orb.getBoundingClientRect();
-              const x = (e.clientX - r.left - r.width / 2) * 0.25;
-              const y = (e.clientY - r.top - r.height / 2) * 0.25;
-              orb.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-            });
-            orb.addEventListener("mouseleave", () => { orb.style.transform = ""; });
-          });
+      const reelModal = document.getElementById("reelModal");
+      const theatreVid = document.getElementById("theatreVideo");
+      let theatreOpen = false;
+      function setTheatre(open) {
+        theatreOpen = open;
+        if (!reelModal) return;
+        reelModal.classList.toggle("is-open", open);
+        reelModal.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+        if (theatreVid) {
+          if (open) {
+            try { theatreVid.currentTime = 0; theatreVid.play().catch(() => {}); } catch (e) {}
+          } else {
+            try { theatreVid.pause(); } catch (e) {}
+          }
         }
+      }
+      document.getElementById("openTheatreBtn")?.addEventListener("click", () => setTheatre(true));
+      document.getElementById("expandReelTopBtn")?.addEventListener("click", () => setTheatre(true));
+      document.getElementById("closeTheatreBtn")?.addEventListener("click", () => setTheatre(false));
+      reelModal?.addEventListener("click", (e) => { if (e.target === reelModal) setTheatre(false); });
+
+      // 5. Interactive On-Device Memory-Swap AI Router Simulator (#ai-lab)
+      const SIM_DATA = {
+        mobile: {
+          ceiling: 1024,
+          masterMb: 398,
+          masterShort: "398 MB GGUF",
+          runtime: "llama.cpp Metal",
+          cases: [
+            {
+              short: "Coder 408 MB",
+              expMb: 408,
+              note: "Pinned SmolLM2/Qwen2.5-0.5B router classifies coding intent in ~14ms, evicts idle weights, and streams Qwen2.5-Coder-0.5B (Q4_K_M) from flash without exceeding the 1 GB mobile working budget."
+            },
+            {
+              short: "DSP 342 MB",
+              expMb: 342,
+              note: "Master Router routes bio-acoustic telemetry to the 342 MB quantized Signal-DSP & harmonic verifier, keeping 284 MB free headroom for real-time FFT buffers."
+            },
+            {
+              short: "Motion 446 MB",
+              expMb: 446,
+              note: "Hot-swaps the 446 MB Story & Motion scene planner LoRA to emit structured Skia/Blender timeline JSON while preserving zero cloud latency."
+            },
+            {
+              short: "Bangla-SQL 390 MB",
+              expMb: 390,
+              note: "Loads the 390 MB bilingual Bengali/English SQL & Prisma schema auditor on demand, then releases memory back to the OS pool upon completion."
+            }
+          ]
+        },
+        desktop: {
+          ceiling: 6144,
+          masterMb: 640,
+          masterShort: "640 MB Router",
+          runtime: "GTX 1060 Vulkan + Colibri",
+          cases: [
+            {
+              short: "Qwen3-Coder 3.4 GB",
+              expMb: 3480,
+              note: "Desktop workstation profile keeps a 640 MB Vulkan dispatcher resident and streams Qwen3-Coder-30B-A3B active MoE experts via Colibri within the 6 GB GTX 1060 VRAM ceiling."
+            },
+            {
+              short: "ESP-DL Sim 1.8 GB",
+              expMb: 1840,
+              note: "Loads acoustic HumBugDB + storm-fusion evaluation weights alongside dynamic KiCad/serial MCP tools while keeping 3.6 GB VRAM free."
+            },
+            {
+              short: "Director+TTS 2.9 GB",
+              expMb: 2920,
+              note: "Co-schedules Kokoro-82M voice synthesis, faster-whisper alignment, and scene planning while leaving dedicated VRAM for Blender 5.3 EEVEE & h264_nvenc."
+            },
+            {
+              short: "Full-Stack 3.1 GB",
+              expMb: 3150,
+              note: "Activates quantized bilingual reasoning + Playwright QA MCP server on the fly, auto-unloading idle servers after 5 minutes to keep 16 GB system RAM lean."
+            }
+          ]
+        }
+      };
+
+      let simProfile = "mobile";
+      let simIdx = 0;
+      const profBtns = document.querySelectorAll(".sim-profile-tab");
+      const promptBtns = document.querySelectorAll(".sim-prompt-btn");
+
+      function renderSim() {
+        const cfg = SIM_DATA[simProfile];
+        const item = cfg.cases[simIdx];
+        const used = cfg.masterMb + item.expMb;
+        const free = Math.max(0, cfg.ceiling - used);
+        document.getElementById("simMasterLabel").textContent = cfg.masterShort;
+        document.getElementById("simExpertShort").textContent = item.short;
+        document.getElementById("simRamEquation").textContent =
+          cfg.masterMb + " MB + " + item.expMb + " MB = " + used + " MB / " + cfg.ceiling + " MB";
+        document.getElementById("simRuntimeTag").textContent = cfg.runtime + " · " + free + " MB Free";
+        document.getElementById("simBarMaster").style.width = ((cfg.masterMb / cfg.ceiling) * 100).toFixed(1) + "%";
+        document.getElementById("simBarExpert").style.width = ((item.expMb / cfg.ceiling) * 100).toFixed(1) + "%";
+        document.getElementById("simDecisionNote").textContent = item.note;
+      }
+
+      profBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          simProfile = b.getAttribute("data-profile") || "mobile";
+          profBtns.forEach((x) => x.classList.toggle("is-active", x === b));
+          renderSim();
+        });
       });
 
-      // 5. Work Filter Tabs (auto-collapses empty gallery/archive group)
+      promptBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          simIdx = parseInt(b.getAttribute("data-sim-idx") || "0", 10);
+          promptBtns.forEach((x) => x.classList.toggle("is-active", x === b));
+          renderSim();
+        });
+      });
+
+      // 6. Work Filter Tabs + Discipline Pillar Jump Filters
       const tabs = document.querySelectorAll(".ed-tab");
       const workItems = document.querySelectorAll(".work-item");
       const galleryGrid = document.getElementById("galleryGrid");
       const archiveWrap = document.getElementById("archiveWrap");
+
+      function applyWorkFilter(cat) {
+        tabs.forEach((t) => t.classList.toggle("is-active", t.getAttribute("data-filter") === cat));
+        let galleryCount = 0;
+        let archiveCount = 0;
+        workItems.forEach((item) => {
+          const match = cat === "ALL" || item.getAttribute("data-category") === cat;
+          item.style.display = match ? "" : "none";
+          if (match) {
+            if (item.classList.contains("gallery-item")) galleryCount++;
+            if (item.classList.contains("archive-row")) archiveCount++;
+          }
+        });
+        if (galleryGrid) galleryGrid.style.display = galleryCount > 0 ? "" : "none";
+        if (archiveWrap) archiveWrap.style.display = archiveCount > 0 ? "" : "none";
+      }
+
       tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          const cat = tab.getAttribute("data-filter");
-          tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
-          let galleryCount = 0;
-          let archiveCount = 0;
-          workItems.forEach((item) => {
-            const match = cat === "ALL" || item.getAttribute("data-category") === cat;
-            item.style.display = match ? "" : "none";
-            if (match) {
-              if (item.classList.contains("gallery-item")) galleryCount++;
-              if (item.classList.contains("archive-row")) archiveCount++;
-            }
-          });
-          if (galleryGrid) galleryGrid.style.display = galleryCount > 0 ? "" : "none";
-          if (archiveWrap) archiveWrap.style.display = archiveCount > 0 ? "" : "none";
+        tab.addEventListener("click", () => applyWorkFilter(tab.getAttribute("data-filter") || "ALL"));
+      });
+
+      document.querySelectorAll(".pillar-filter-jump").forEach((link) => {
+        link.addEventListener("click", () => {
+          const cat = link.getAttribute("data-jump-filter");
+          if (cat) applyWorkFilter(cat);
         });
       });
 
-      // 6. Dennis Snellenberg Spring-Damped Floating Cursor Preview
+      // 7. Dennis Snellenberg Spring-Damped Floating Cursor Preview
       const preview = document.getElementById("cursorPreview");
       const previewImg = document.getElementById("cursorPreviewImg");
       if (preview && previewImg && window.matchMedia("(pointer: fine)").matches) {
         let px = 0, py = 0, tx = 0, ty = 0, active = false;
         function animatePreview() {
           if (active) {
-            px += (tx - px) * 0.14;
-            py += (ty - py) * 0.14;
+            px += (tx - px) * 0.15;
+            py += (ty - py) * 0.15;
             preview.style.left = px + "px";
             preview.style.top = py + "px";
           }
@@ -769,7 +1249,7 @@
         });
       }
 
-      // 7. Capabilities Search Filter (auto-collapses empty category rows)
+      // 8. Capabilities Search Filter (auto-collapses empty rows)
       const skillFilter = document.getElementById("skillFilter");
       if (skillFilter) {
         skillFilter.addEventListener("input", (e) => {
@@ -787,7 +1267,7 @@
         });
       }
 
-      // 8. Editorial Slide-Over Case Study Sheet + Upvote API
+      // 9. Slide-Over Case Study Sheet (Supports Video OR Image Preview!)
       const sheet = document.getElementById("caseSheet");
       const closeSheetBtn = document.getElementById("closeSheet");
       let activeProject = null;
@@ -803,14 +1283,27 @@
         document.getElementById("sheetDesc").textContent = p.description;
         document.getElementById("sheetUpvotes").textContent = p.upvotes;
 
+        const vidWrap = document.getElementById("sheetVideoWrap");
+        const vidEl = document.getElementById("sheetVideo");
         const mediaWrap = document.getElementById("sheetMedia");
         const img = document.getElementById("sheetImg");
-        if (p.coverUrl) {
-          img.src = p.coverUrl;
-          img.alt = p.title;
-          mediaWrap.classList.remove("hidden");
-        } else {
+
+        if (p.videoUrl) {
+          vidEl.src = p.videoUrl;
+          vidWrap.classList.remove("hidden");
           mediaWrap.classList.add("hidden");
+          vidEl.play().catch(() => {});
+        } else {
+          vidEl.pause();
+          vidEl.removeAttribute("src");
+          vidWrap.classList.add("hidden");
+          if (p.coverUrl) {
+            img.src = p.coverUrl;
+            img.alt = p.title;
+            mediaWrap.classList.remove("hidden");
+          } else {
+            mediaWrap.classList.add("hidden");
+          }
         }
 
         const stackEl = document.getElementById("sheetStack");
@@ -840,6 +1333,8 @@
         if (!sheet) return;
         sheet.classList.remove("is-open");
         sheet.setAttribute("aria-hidden", "true");
+        const vidEl = document.getElementById("sheetVideo");
+        if (vidEl) vidEl.pause();
         document.body.style.overflow = "";
       }
 
@@ -853,30 +1348,27 @@
           }
         });
       });
-      if (closeSheetBtn) closeSheetBtn.addEventListener("click", closeSheet);
-      if (sheet) sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
+      closeSheetBtn?.addEventListener("click", closeSheet);
+      sheet?.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
 
-      const upvoteBtn = document.getElementById("sheetUpvoteBtn");
-      if (upvoteBtn) {
-        upvoteBtn.addEventListener("click", () => {
-          if (!activeProject) return;
-          const csrf = document.querySelector("[name=csrfmiddlewaretoken]");
-          fetch("/api/projects/" + activeProject.id + "/upvote/", {
-            method: "POST",
-            headers: { "X-CSRFToken": csrf ? csrf.value : "" }
+      document.getElementById("sheetUpvoteBtn")?.addEventListener("click", () => {
+        if (!activeProject) return;
+        const csrf = document.querySelector("[name=csrfmiddlewaretoken]");
+        fetch("/api/projects/" + activeProject.id + "/upvote/", {
+          method: "POST",
+          headers: { "X-CSRFToken": csrf ? csrf.value : "" }
+        })
+          .then((r) => r.json())
+          .then((d) => {
+            if (d && d.ok) {
+              activeProject.upvotes = d.upvotes;
+              document.getElementById("sheetUpvotes").textContent = d.upvotes;
+            }
           })
-            .then((r) => r.json())
-            .then((d) => {
-              if (d && d.ok) {
-                activeProject.upvotes = d.upvotes;
-                document.getElementById("sheetUpvotes").textContent = d.upvotes;
-              }
-            })
-            .catch(() => {});
-        });
-      }
+          .catch(() => {});
+      });
 
-      // 9. ⌘K Command Palette
+      // 10. ⌘K Command Palette
       const cmdk = document.getElementById("cmdkModal");
       const cmdkBtn = document.getElementById("cmdkTrigger");
       const cmdkInput = document.getElementById("cmdkInput");
@@ -894,28 +1386,24 @@
         }
       }
 
-      if (cmdkBtn) cmdkBtn.addEventListener("click", () => setCmdk(true));
-      if (cmdk) cmdk.addEventListener("click", (e) => { if (e.target === cmdk) setCmdk(false); });
+      cmdkBtn?.addEventListener("click", () => setCmdk(true));
+      cmdk?.addEventListener("click", (e) => { if (e.target === cmdk) setCmdk(false); });
       document.querySelectorAll(".cmdk-act").forEach((el) => el.addEventListener("click", () => setCmdk(false)));
+      document.getElementById("cmdkOpenReel")?.addEventListener("click", () => { setCmdk(false); setTheatre(true); });
+      document.getElementById("cmdkToggleTheme")?.addEventListener("click", () => { toggleTheme(); setCmdk(false); });
 
-      if (cmdkInput) {
-        cmdkInput.addEventListener("input", (e) => {
-          const q = e.target.value.toLowerCase().trim();
-          document.querySelectorAll("#cmdkList .cmdk-row").forEach((row) => {
-            row.style.display = !q || row.textContent.toLowerCase().includes(q) ? "flex" : "none";
-          });
+      cmdkInput?.addEventListener("input", (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        document.querySelectorAll("#cmdkList .cmdk-row").forEach((row) => {
+          row.style.display = !q || row.textContent.toLowerCase().includes(q) ? "flex" : "none";
         });
-      }
-
-      const cmdkTheme = document.getElementById("cmdkToggleTheme");
-      if (cmdkTheme) cmdkTheme.addEventListener("click", () => { toggleTheme(); setCmdk(false); });
+      });
 
       const copyEmailAction = () => {
         const email = "{{ settings.primary_email|escapejs }}";
         if (navigator.clipboard) navigator.clipboard.writeText(email);
       };
-      const cmdkCopy = document.getElementById("cmdkCopyEmail");
-      if (cmdkCopy) cmdkCopy.addEventListener("click", () => { copyEmailAction(); setCmdk(false); });
+      document.getElementById("cmdkCopyEmail")?.addEventListener("click", () => { copyEmailAction(); setCmdk(false); });
 
       window.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -925,22 +1413,44 @@
           closeSheet();
           if (cmdkOpen) setCmdk(false);
           if (mobState) setMobileNav(false);
+          if (theatreOpen) setTheatre(false);
         }
       });
 
-      // 10. Copy Email Pill
+      // 11. Copy Email Pill
       const copyBtn = document.getElementById("copyEmailBtn");
       const copyTxt = document.getElementById("copyEmailText");
       if (copyBtn && copyTxt) {
         copyBtn.addEventListener("click", () => {
           copyEmailAction();
           const orig = copyTxt.textContent;
-          copyTxt.textContent = "Copied to clipboard";
+          copyTxt.textContent = "Copied to clipboard ✓";
           setTimeout(() => { copyTxt.textContent = orig; }, 2200);
         });
       }
 
-      // 11. Accessible AJAX Contact Form
+      // 12. Lenis Smooth Scroll + Magnetic Orb
+      window.addEventListener("load", function () {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduced && typeof window.Lenis === "function") {
+          const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+          function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+          requestAnimationFrame(raf);
+        }
+        if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+          document.querySelectorAll(".magnetic-orb").forEach((orb) => {
+            orb.addEventListener("mousemove", (e) => {
+              const r = orb.getBoundingClientRect();
+              const x = (e.clientX - r.left - r.width / 2) * 0.24;
+              const y = (e.clientY - r.top - r.height / 2) * 0.24;
+              orb.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+            });
+            orb.addEventListener("mouseleave", () => { orb.style.transform = ""; });
+          });
+        }
+      });
+
+      // 13. Accessible AJAX Contact Form
       const form = document.getElementById("contactForm");
       const statusEl = document.getElementById("cStatus");
       const submitEl = document.getElementById("cSubmit");
