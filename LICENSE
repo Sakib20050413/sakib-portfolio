@@ -1,0 +1,39 @@
+ALL RIGHTS RESERVED — PERSONAL PORTFOLIO & ACADEMIC SHOWCASE LICENSE
+
+Copyright (c) 2026 Md. Najmus Sakib Rahatul (GitHub: @Sakib20050413)
+All rights reserved.
+
+1. PUBLIC VISIBILITY & PERMITTED REVIEW
+This repository is publicly visible on GitHub solely for:
+  - Academic assessment and coursework evaluation (BAIUST CSE 323/324 — Web Technologies);
+  - Technical inspection, architecture review, and recruitment evaluation by hiring teams,
+    professors, peers, and collaborators.
+
+2. GITHUB FORKING NOTICE
+In accordance with the GitHub Terms of Service, users may view this public repository and
+create a GitHub fork for personal reading or reference. Creating a fork or viewing the
+source code does NOT grant any license, ownership, or permission to reuse, publish, deploy,
+or redistribute any part of this project.
+
+3. RESTRICTIONS (NO COPYING, REBRANDING, OR DEPLOYMENT)
+Without prior written permission from the copyright holder, you may NOT:
+  - Copy, clone, modify, rebrand, host, publish, or deploy this website, its layout, or any
+    substantial portion of its source code as your own portfolio, template, or commercial work;
+  - Extract, redistribute, or reuse any personal brand or original creative assets in this
+    repository, including but not limited to:
+      * Custom Blender 5.3 sculpted 3D avatar, chair, and desk model (static/models/sakib_studio_3d.glb)
+      * Personal photography and studio portraits (static/img/brand/sakib-portrait.webp)
+      * Custom brand monograms and Open Graph graphics (sakib-mark*.svg, sakib-og-card.webp)
+      * Original rendered showreel videos (static/video/*)
+      * Written engineering biography, case studies, and resume content
+
+4. THIRD-PARTY OPEN-SOURCE DEPENDENCIES
+Open-source frameworks and libraries referenced by this project (including Django, Three.js,
+Lenis, WhiteNoise, django-axes, and psycopg) remain the property of their respective authors
+and are governed by their individual upstream licenses.
+
+5. PERMISSION & CONTACT
+For academic inquiries, licensing questions, or collaboration requests, contact:
+  Md. Najmus Sakib Rahatul
+  Email: md.najmus.sakib.rahatul.2005@gmail.com
+  Live Portfolio: https://sakib-portfolio-green.vercel.app/
