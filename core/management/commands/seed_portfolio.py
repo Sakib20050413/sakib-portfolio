@@ -52,19 +52,19 @@ def run_canonical_seed():
     }
     SiteSettings.objects.update_or_create(id=1, defaults=settings_defaults)
 
-    # 2. About Section (Update or Create Singleton)
+    # 2. About Section (Deduplicated All-Rounder Global Positioning — Zero Classroom Framing!)
     about_defaults = {
-        "headline": "Building dependable software across web platforms, embedded hardware, and 3D media.",
+        "headline": "Shipping full-stack web products, applied AI workflows, and embedded edge systems.",
         "bio_paragraph_1": (
-            "I am a 3rd-year Computer Science & Engineering student at Bangladesh Army International "
-            "University of Science and Technology (BAIUST), Cumilla (Feb 2024 – Feb 2028). I build working "
-            "full-stack web apps with Next.js, Django 5, and PostgreSQL/Supabase, alongside ESP32-S3 hardware "
-            "prototypes that run real-time signal processing."
+            "I am an all-rounder software builder and aspiring AI engineer focused on taking products from "
+            "database schema and API design to live cloud deployment. I build production web applications using "
+            "Next.js 16, TypeScript, Django 5, FastAPI, and PostgreSQL/Supabase, alongside real-time ESP32-S3 "
+            "hardware prototypes."
         ),
         "bio_paragraph_2": (
-            "Outside class, I automate 2D and 3D video production using Blender Python, Skia, and GPU-accelerated "
-            "FFmpeg pipelines. I am available for part-time remote software roles (evening/night UTC+6), "
-            "internships, and freelance web engineering work."
+            "Beyond web and embedded systems, I engineer automated 2D/3D video pipelines with Blender Python, "
+            "Skia, and GPU NVENC while advancing in PyTorch and RAG architectures. Open to global remote "
+            "software roles, technical internships, and freelance engineering builds."
         ),
         "education": "B.Sc. in CSE · BAIUST, Cumilla (Level 3, Term 2 · Feb 2024 – Feb 2028)",
         "location": "Cumilla / Dhaka, Bangladesh (UTC+6)",
@@ -212,7 +212,7 @@ def run_canonical_seed():
                 "Introductory CS students lose momentum when learning loops, conditionals, and data structures through dry "
                 "text-only terminals without visual feedback.\n\n"
                 "Role & Architecture:\n"
-                "Architected and shipped as a CSE 323/324 flagship platform using Django 5, HTML5 Canvas, Three.js, Tailwind CSS, "
+                "Sole full-stack architect. Engineered with Django 5, HTML5 Canvas, Three.js, Tailwind CSS, "
                 "and sandboxed cloud compiler APIs (Judge0 / Piston) with live AST-checked challenges and QR-verifiable certificates.\n\n"
                 "Key Engineering Decisions:\n"
                 "Separated client-side 60fps simulation rendering from sandboxed backend code execution, supporting Python, C, "
@@ -237,7 +237,7 @@ def run_canonical_seed():
                 "Fragmented posts across unofficial university Facebook groups left misplaced ID cards, calculators, and lab "
                 "gear unclaimed across 14 BAIUST campus zones.\n\n"
                 "Role & Architecture:\n"
-                "Team Leader (Team 03, BAIUST Computer Club Django Internship). Built with Django 5 MVT, Supabase PostgreSQL "
+                "Team Leader (3-member engineering squad, BAIUST Computer Club Django Program). Built with Django 5 MVT, Supabase PostgreSQL "
                 "(with resilient serverless SQLite fallback), WhiteNoise, and Bootstrap 5.\n\n"
                 "Key Engineering Decisions:\n"
                 "Engineered a 0–100% multi-factor matching heuristic scoring item category (30%), campus zone (25%), date "
@@ -256,7 +256,7 @@ def run_canonical_seed():
             "title": "Automated AI Video & 3D Motion Pipeline",
             "slug": "ai-video-3d-motion-pipeline",
             "category": "VIDEO_3D",
-            "summary": "End-to-end Python, Blender 5.3, Skia 2D & GTX 1060 NVENC studio pipeline automating broadcast-loudness 1080p vertical & long-form videos.",
+            "summary": "Automated Python, Blender 5.3, Skia & NVENC studio pipeline producing broadcast-loudness 1080p videos.",
             "description": (
                 "Problem & Motivation:\n"
                 "Manual short-form and documentary video editing slows down publishing when running multiple visual channels.\n\n"
@@ -286,7 +286,7 @@ def run_canonical_seed():
                 "Problem & Motivation:\n"
                 "Sudden cloud-to-ground lightning strikes cause preventable casualties among rural farmers working in open "
                 "agricultural fields across Bangladesh without localized alerts.\n\n"
-                "Role & Hardware Architecture (CSE 301 IDP — Team BlackBerry):\n"
+                "Role & Hardware Architecture (Team Lead — Embedded Edge Systems):\n"
                 "Team Leader working under Supervisor Arifur Rahaman. Designed around an ESP32-S3 N16R8 fusing I2C sensors "
                 "(BH1750 optical darkening, MLX90614 sky IR, BMP280 barometric drop, AHT20, SH1106 OLED) with an AS3935 RF "
                 "lightning detector (IRQ GPIO 4), MAX98357A I2S 3W Bangla voice alert, and SIM800L GSM SMS uplink.\n\n"
@@ -312,7 +312,7 @@ def run_canonical_seed():
                 "Problem & Motivation:\n"
                 "Broad-spectrum chemical pesticides harm beneficial pollinators and drive insecticide resistance in residential "
                 "and agricultural ecosystems.\n\n"
-                "Role & Hardware Architecture (CSE 326 — Team BlackBerry):\n"
+                "Role & Hardware Architecture (Team Lead — Acoustic DSP & TinyML):\n"
                 "Team Leader under Supervisor Md. Fahim Kabir Chowdhury. Captures 16 kHz audio via an INMP441 MEMS I2S "
                 "microphone (GPIO 4/5/6) with DMA into an ESP32-S3 running a 512-point Hann-windowed Radix-2 FFT to inspect "
                 "the 350–620 Hz female wingbeat fundamental and H2/H1 harmonic ratio.\n\n"
@@ -413,7 +413,7 @@ def run_canonical_seed():
         ),
         (
             "Team Leader — Team BlackBerry (IoT & TinyML Research)",
-            "Dept. of CSE, BAIUST (CSE 301 & CSE 326)",
+            "BAIUST Hardware & Edge AI Research Team",
             "2026 – Present",
             (
                 "Coordinating dual embedded hardware-software prototypes (StormNet-Nano lightning warning box and "
@@ -427,8 +427,7 @@ def run_canonical_seed():
             "BAIUST Computer Club",
             "Jul 2026",
             (
-                "Verified LinkedIn volunteering role: contributed to event operations, technical logistics, and "
-                "cross-team coordination for BAIUST CSE Spring Fest 2026."
+                "Coordinated event operations, technical logistics, and cross-team execution for BAIUST CSE Spring Fest 2026."
             ),
             "Verified on LinkedIn",
             3,

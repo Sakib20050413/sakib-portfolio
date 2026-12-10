@@ -5,20 +5,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ settings.full_name }} — Universal ATS Engineering Resume</title>
-  <meta name="description" content="Universal ATS-ready Engineering Resume of {{ settings.full_name }} — Aspiring AI Engineer &amp; Full-Stack Developer (BAIUST CSE)." />
+  <meta name="description" content="Universal ATS-ready Software Engineering &amp; AI Resume of {{ settings.full_name }} — Full-Stack Web (Next.js, Django, FastAPI), ESP32-S3 Embedded AI &amp; 3D Automation." />
   <link rel="icon" type="image/svg+xml" href="{% static 'img/brand/sakib-mark.svg' %}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #ffffff;
-      --ink: #111317;
-      --ink-2: #2d3440;
-      --muted: #525866;
+      --ink: #141518;
+      --ink-2: #2d323d;
+      --muted: #515866;
       --rule: #d5d9e2;
-      --accent: #C84B28;
-      --backdrop: #0C0D10;
+      --accent: #BA3E1A;
+      --backdrop: #0C0F16;
     }
     * { box-sizing: border-box; }
     body {
@@ -27,8 +27,8 @@
       background-color: var(--backdrop);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 13.4px;
-      line-height: 1.48;
+      font-size: 13.2px;
+      line-height: 1.46;
       -webkit-font-smoothing: antialiased;
     }
     .toolbar {
@@ -39,7 +39,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 12px;
       color: #c9ced8;
     }
@@ -54,11 +54,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
-      padding: 0 14px;
+      min-height: 44px;
+      padding: 0 16px;
       border-radius: 999px;
       text-decoration: none;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
@@ -66,8 +66,8 @@
     }
     .toolbar .ghost-btn {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f4f2ee;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f6f3ed;
     }
     .toolbar .ghost-btn:hover { border-color: var(--accent); }
     .toolbar .print-btn {
@@ -82,14 +82,14 @@
       margin: 0 auto;
       background: var(--paper);
       color: var(--ink);
-      padding: 40px 48px;
+      padding: 38px 46px;
       border-radius: 6px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
     }
     header {
       border-bottom: 2px solid var(--ink);
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
     }
     h1 {
       margin: 0 0 4px;
@@ -99,7 +99,7 @@
       color: var(--ink);
     }
     .role-line {
-      font-size: 13.4px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-2);
       margin-bottom: 8px;
@@ -107,9 +107,10 @@
     .contact-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px 14px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.8px;
+      align-items: center;
+      gap: 4px 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.6px;
       color: var(--muted);
     }
     .contact-row a {
@@ -118,17 +119,20 @@
       border-bottom: 1px dotted #9ca3af;
     }
     .contact-row a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+    .sep { color: #9aa1af; user-select: none; }
 
-    section { margin-bottom: 16px; }
+    section { margin-bottom: 14px; }
     h2 {
-      margin: 0 0 9px;
+      margin: 0 0 8px;
       font-size: 11px;
-      font-family: "IBM Plex Mono", monospace;
+      font-family: "JetBrains Mono", monospace;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--ink);
       border-bottom: 1px solid var(--rule);
       padding-bottom: 4px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
     .entry {
       margin-bottom: 10px;
@@ -143,17 +147,24 @@
       align-items: baseline;
       gap: 8px;
     }
-    .entry-title { font-weight: 700; font-size: 13.4px; color: var(--ink); }
-    .entry-date { font-family: "IBM Plex Mono", monospace; font-size: 10.8px; color: var(--muted); }
+    .entry-title { font-weight: 700; font-size: 13.2px; color: var(--ink); }
+    .entry-date { font-family: "JetBrains Mono", monospace; font-size: 10.6px; color: var(--muted); }
     .entry-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 1px; }
-    .entry-body { margin: 4px 0 0; color: var(--ink-2); font-size: 12.6px; }
+    .entry-body { margin: 4px 0 0; color: var(--ink-2); font-size: 12.4px; }
+    .entry-bullets {
+      margin: 4px 0 0;
+      padding-left: 17px;
+      color: var(--ink-2);
+      font-size: 12.2px;
+    }
+    .entry-bullets li { margin-bottom: 2px; }
     .meta-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
+      gap: 4px 12px;
       margin-top: 3px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10.6px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.4px;
       color: var(--muted);
     }
     .meta-links a {
@@ -161,7 +172,7 @@
       text-decoration: none;
     }
     .meta-links a:hover { text-decoration: underline; }
-    .skill-row { margin-bottom: 5px; font-size: 12.5px; color: var(--ink-2); }
+    .skill-row { margin-bottom: 4px; font-size: 12.3px; color: var(--ink-2); }
     .skill-row strong { color: var(--ink); }
     .cert-row {
       display: flex;
@@ -175,11 +186,11 @@
     .cert-row:last-child { border-bottom: 0; }
 
     @media (max-width: 640px) {
-      .sheet { padding: 24px 20px; }
+      .sheet { padding: 22px 18px; }
     }
     @media print {
-      @page { margin: 0.42in; size: A4 portrait; }
-      body { background: #ffffff !important; padding: 0 !important; font-size: 10pt; line-height: 1.42; }
+      @page { margin: 0.38in 0.44in; size: A4 portrait; }
+      body { background: #ffffff !important; padding: 0 !important; font-size: 9.5pt; line-height: 1.38; }
       .toolbar { display: none !important; }
       .sheet {
         max-width: 100% !important;
@@ -187,7 +198,8 @@
         box-shadow: none !important;
         border-radius: 0 !important;
       }
-      a { color: #111317 !important; text-decoration: none !important; border-bottom: 0 !important; }
+      section { margin-bottom: 10px; }
+      a { color: #141518 !important; text-decoration: none !important; border-bottom: 0 !important; }
     }
   </style>
 </head>
@@ -203,20 +215,21 @@
   <article id="atsResumeSheet" class="sheet">
     <header>
       <h1>{{ settings.full_name }}</h1>
-      <div class="role-line">{{ settings.role_title }} · {{ about.location }}</div>
+      <div class="role-line">Aspiring AI Engineer | Full-Stack Software Developer (Next.js, Django, FastAPI, ESP32-S3) · Cumilla / Dhaka, Bangladesh (UTC+6 · Remote-Ready)</div>
       <div class="contact-row">
         <a href="mailto:{{ settings.primary_email }}">{{ settings.primary_email }}</a>
-        {% if settings.whatsapp_number %}<span>+880 1615-869724</span>{% endif %}
-        <a href="https://sakib-portfolio-green.vercel.app/">sakib-portfolio-green.vercel.app</a>
-        {% if settings.github_url %}<a href="{{ settings.github_url }}">github.com/Sakib20050413</a>{% endif %}
-        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}">linkedin.com/in/md-najmus-sakib-rahatul-559a85285</a>{% endif %}
+        {% if settings.whatsapp_number %}<span class="sep">|</span><span>+880 1615-869724</span>{% endif %}
+        <span class="sep">|</span><a href="https://sakib-portfolio-green.vercel.app/">sakib-portfolio-green.vercel.app</a>
+        {% if settings.github_url %}<span class="sep">|</span><a href="{{ settings.github_url }}">github.com/Sakib20050413</a>{% endif %}
+        {% if settings.linkedin_url %}<span class="sep">|</span><a href="{{ settings.linkedin_url }}">linkedin.com/in/md-najmus-sakib-rahatul-559a85285</a>{% endif %}
+        {% if settings.leetcode_url %}<span class="sep">|</span><a href="{{ settings.leetcode_url }}">leetcode.com/u/Sakib20050413</a>{% endif %}
       </div>
     </header>
 
     <section>
       <h2>Profile Summary</h2>
       <p class="entry-body" style="margin-top:0;">
-        {{ about.bio_paragraph_1 }} {{ about.availability }}.
+        Full-Stack Software Developer and CS undergraduate shipping production web platforms (Next.js 16, TypeScript, Django 5, FastAPI, PostgreSQL), real-time ESP32-S3 embedded DSP hardware, and automated Python/Blender/FFmpeg media pipelines. Experienced in REST API architecture, JWT/OAuth2 authentication, Dockerized backends, and automated testing (Pytest, Playwright). Open to global remote software roles, technical internships, and freelance engineering builds (UTC+6).
       </p>
     </section>
 
@@ -229,7 +242,7 @@
         </div>
         <div class="entry-sub">Bangladesh Army International University of Science and Technology (BAIUST), Cumilla</div>
         <p class="entry-body">
-          Level 3, Term 2 Undergraduate (19th Batch). Coursework: Data Structures &amp; Algorithms, Database Management Systems, Operating Systems, Web Technologies, Data Communication, Microprocessors &amp; Embedded Systems, Object-Oriented Programming.
+          3rd-Year Undergraduate (Level 3, Term 2) · Relevant Coursework: Data Structures &amp; Algorithms, Database Management Systems, Operating Systems, Web Technologies, Data Communication, Microprocessors &amp; Embedded Systems, Object-Oriented Programming.
         </p>
       </div>
     </section>
@@ -252,11 +265,43 @@
           <span class="entry-title">{{ p.title }}</span>
           <span class="entry-date">{{ p.status }}</span>
         </div>
+        {% if p.slug == 'aloron-shop' %}
+        <ul class="entry-bullets">
+          <li>Engineered a Bengali-first e-commerce storefront with Next.js 16 App Router, dynamic variant pricing, instant debounced search, and persistent cart state.</li>
+          <li>Implemented NextAuth v5 JWT/Google auth, bKash/COD checkout validation, WhatsApp order handoff, and automated Node/TSX test suites deployed on Vercel.</li>
+        </ul>
+        {% elif p.slug == 'codequest-bd' %}
+        <ul class="entry-bullets">
+          <li>Architected an interactive learning platform combining 60fps HTML5 Canvas and Three.js rover challenges with sandboxed multi-language execution (Python, C, C++, JS).</li>
+          <li>Built AST-checked coding tracks, an instructor CRUD curriculum portal, and QR-verifiable completion certificates.</li>
+        </ul>
+        {% elif p.slug == 'campus-lost-and-found' %}
+        <ul class="entry-bullets">
+          <li>Led a 3-member engineering squad building a centralized campus item recovery portal across 14 zones with resilient Supabase PostgreSQL / SQLite persistence.</li>
+          <li>Engineered a 0–100% 4-factor weighted matching engine (category 30%, zone 25%, date proximity 15%, keyword similarity 30%) and private claim handoffs.</li>
+        </ul>
+        {% elif p.slug == 'ai-video-3d-motion-pipeline' %}
+        <ul class="entry-bullets">
+          <li>Built an automated local render orchestrator combining headless Blender 5.3 scenes, Skia 2D motion graphics, and faster-whisper word-level caption timing.</li>
+          <li>Enforced BT.709 color integrity, -14/-16 LUFS audio mastering with BGM ducking, GTX 1060 NVENC encoding, and automated visual/API publishing gates.</li>
+        </ul>
+        {% elif p.slug == 'iot-rural-lightning-early-warning' %}
+        <ul class="entry-bullets">
+          <li>Led hardware-software architecture on ESP32-S3 N16R8 fusing AS3935 RF lightning strike detection (IRQ GPIO 4) with I2C optical, sky-IR, and barometric sensors.</li>
+          <li>Integrated dual LM2596S power rails (5.0V logic + 4.1V GSM burst), MAX98357A I2S 3W Bangla voice warnings, SIM800L SMS alerts, KiCad schematics, and esp-dl fusion.</li>
+        </ul>
+        {% elif p.slug == 'bio-acoustic-mosquito-trap' %}
+        <ul class="entry-bullets">
+          <li>Built a 16 kHz I2S DMA audio pipeline on ESP32-S3 executing a 512-point Hann-windowed Radix-2 FFT to isolate 350–620 Hz female wingbeats and H2/H1 ratios.</li>
+          <li>Paired acoustic screening with 6x 395nm UV lures, dual LM393 IR entry gates, and selective fan relay actuation to avoid capturing non-target insects.</li>
+        </ul>
+        {% else %}
         <p class="entry-body">{{ p.summary }}</p>
+        {% endif %}
         <div class="meta-links">
           <span>Stack: {{ p.tech_stack_csv }}</span>
-          {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer">Live: {{ p.live_url|cut:"https://" }}</a>{% endif %}
-          {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer">Code: {{ p.repo_url|cut:"https://" }}</a>{% endif %}
+          {% if p.live_url %}<a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer">Live: {{ p.live_url|cut:"https://"|cut:"http://" }}</a>{% endif %}
+          {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer">Code: {{ p.repo_url|cut:"https://"|cut:"http://" }}</a>{% endif %}
         </div>
       </div>
       {% endfor %}
@@ -284,13 +329,13 @@
       {% for cert in certificates %}
       <div class="cert-row">
         <div>
-          <div class="entry-title" style="font-size:12.6px;">{{ cert.title }}</div>
-          <div class="entry-sub" style="font-size:11.4px;">
+          <div class="entry-title" style="font-size:12.4px;">{{ cert.title }}</div>
+          <div class="entry-sub" style="font-size:11.2px;">
             {{ cert.issuer }}{% if cert.credential_id %} · {{ cert.credential_id }}{% endif %}
           </div>
         </div>
         <div class="entry-date">
-          {{ cert.issue_date }}{% if cert.credential_url %} · <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" style="color:var(--ink);">Verify</a>{% endif %}
+          {{ cert.issue_date }}{% if cert.credential_url %} · <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" data-full-url="{{ cert.credential_url }}" style="color:var(--ink);">Verify</a>{% endif %}
         </div>
       </div>
       {% endfor %}
@@ -299,11 +344,55 @@
   </article>
 
   <script>
+    // Structured ATS Plain-Text Serializer (100% clean paste for Workday, Lever, Greenhouse, LinkedIn & Bdjobs!)
     document.getElementById("copyAtsBtn")?.addEventListener("click", function () {
       const sheet = document.getElementById("atsResumeSheet");
       if (!sheet || !navigator.clipboard) return;
-      const text = sheet.innerText.replace(/\n{3,}/g, "\n\n").trim();
-      navigator.clipboard.writeText(text).then(() => {
+      const lines = [];
+      const h1 = sheet.querySelector("h1")?.textContent.trim() || "";
+      const role = sheet.querySelector(".role-line")?.textContent.trim() || "";
+      const contacts = [...sheet.querySelectorAll(".contact-row a, .contact-row > span:not(.sep)")]
+        .map((el) => el.textContent.trim())
+        .filter(Boolean)
+        .join(" | ");
+      lines.push(h1.toUpperCase(), role, contacts, "");
+
+      sheet.querySelectorAll("section").forEach((sec) => {
+        const title = sec.querySelector("h2")?.textContent.trim().toUpperCase() || "";
+        lines.push(title, "------------------------------------------------------------");
+        sec.querySelectorAll(".skill-row").forEach((sr) => {
+          lines.push(sr.textContent.replace(/\s+/g, " ").trim());
+        });
+        sec.querySelectorAll(".entry").forEach((ent) => {
+          const et = ent.querySelector(".entry-title")?.textContent.trim() || "";
+          const ed = ent.querySelector(".entry-date")?.textContent.trim() || "";
+          const es = ent.querySelector(".entry-sub")?.textContent.trim() || "";
+          if (et) lines.push(ed ? `${et} (${ed})` : et);
+          if (es) lines.push(es);
+          ent.querySelectorAll(".entry-body").forEach((p) => lines.push(p.textContent.replace(/\s+/g, " ").trim()));
+          ent.querySelectorAll(".entry-bullets li").forEach((li) => lines.push("- " + li.textContent.replace(/\s+/g, " ").trim()));
+          const meta = [...ent.querySelectorAll(".meta-links > *")]
+            .map((m) => (m.tagName === "A" ? m.textContent.trim() + " (" + m.href + ")" : m.textContent.trim()))
+            .join(" | ");
+          if (meta) lines.push(meta);
+          lines.push("");
+        });
+        sec.querySelectorAll(".cert-row").forEach((cr) => {
+          const ct = cr.querySelector(".entry-title")?.textContent.trim() || "";
+          const cs = cr.querySelector(".entry-sub")?.textContent.trim() || "";
+          const cd = cr.querySelector(".entry-date")?.textContent.replace(/\s+/g, " ").trim() || "";
+          const link = cr.querySelector("a[data-full-url]")?.getAttribute("data-full-url") || "";
+          lines.push(`${ct} — ${cs} (${cd})${link ? " | " + link : ""}`);
+        });
+        if (!sec.querySelector(".entry") && !sec.querySelector(".skill-row") && !sec.querySelector(".cert-row")) {
+          const body = sec.querySelector(".entry-body")?.textContent.replace(/\s+/g, " ").trim();
+          if (body) lines.push(body);
+        }
+        lines.push("");
+      });
+
+      const plain = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+      navigator.clipboard.writeText(plain).then(() => {
         const orig = this.textContent;
         this.textContent = "Copied ATS Text ✓";
         setTimeout(() => { this.textContent = orig; }, 2200);

@@ -26,20 +26,20 @@
   <meta property="og:url" content="https://sakib-portfolio-green.vercel.app/" />
   <meta property="og:title" content="{{ settings.full_name }} — Aspiring AI Engineer &amp; Full-Stack Developer" />
   <meta property="og:description" content="{{ settings.seo_description }}" />
-  <meta property="og:image" content="https://sakib-portfolio-green.vercel.app/static/img/brand/sakib-portrait.webp" />
+  <meta property="og:image" content="https://sakib-portfolio-green.vercel.app/static/img/brand/sakib-og-card.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Bespoke Brand Logo Favicon -->
   <link rel="icon" type="image/svg+xml" href="{% static 'img/brand/sakib-mark.svg' %}" />
   <link rel="apple-touch-icon" href="{% static 'img/brand/sakib-mark.svg' %}" />
 
-  <!-- Typography: Geist + Syne + IBM Plex Mono -->
+  <!-- Typography: Space Grotesk + Plus Jakarta Sans + JetBrains Mono (12-Rule Futuristic-Editorial Pairing) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="{% static 'css/moncy_sakib_3d.css' %}?v=20261210v51" />
+  <link rel="stylesheet" href="{% static 'css/moncy_sakib_3d.css' %}?v=20261210v60" />
 
   <!-- Native ES Importmap for Three.js v0.170.0 + Addons (GLTFLoader & RoomEnvironment) -->
   <script type="importmap">
@@ -108,9 +108,9 @@
     </div>
     <div class="pt-5 space-y-3" style="border-top: 1px solid var(--rule);">
       <div class="flex flex-wrap gap-2">
-        {% if settings.github_url %}<a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" class="float-pill !min-h-[38px] !px-3.5 text-xs">GitHub ↗</a>{% endif %}
-        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="float-pill !min-h-[38px] !px-3.5 text-xs">LinkedIn ↗</a>{% endif %}
-        {% if settings.whatsapp_number %}<a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="float-pill !min-h-[38px] !px-3.5 text-xs">WhatsApp ↗</a>{% endif %}
+        {% if settings.github_url %}<a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" class="float-pill !px-3.5 text-xs">GitHub ↗</a>{% endif %}
+        {% if settings.linkedin_url %}<a href="{{ settings.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="float-pill !px-3.5 text-xs">LinkedIn ↗</a>{% endif %}
+        {% if settings.whatsapp_number %}<a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="float-pill !px-3.5 text-xs">WhatsApp ↗</a>{% endif %}
       </div>
       <div class="font-mono-tech text-xs" style="color: var(--ink-3);">{{ settings.primary_email }}</div>
     </div>
@@ -141,11 +141,11 @@
         </nav>
 
         <div class="flex items-center gap-2">
-          <button id="cmdkTrigger" type="button" aria-label="Open command menu" class="hidden sm:inline-flex items-center gap-1.5 float-pill !min-h-[38px] !px-3 font-mono-tech text-[11px] hover-target">
+          <button id="cmdkTrigger" type="button" aria-label="Open command menu" class="hidden sm:inline-flex items-center gap-1.5 float-pill !px-3.5 font-mono-tech text-xs hover-target">
             <span>⌘K</span>
           </button>
 
-          <button id="themeToggle" type="button" aria-label="Toggle dark or light theme" class="inline-flex items-center justify-center float-pill !min-h-[40px] !w-[40px] !p-0 hover-target">
+          <button id="themeToggle" type="button" aria-label="Toggle dark or cream theme" class="inline-flex items-center justify-center float-pill !w-[44px] !p-0 hover-target">
             <svg id="iconSun" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
             <svg id="iconMoon" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           </button>
@@ -219,13 +219,13 @@
     <section id="landingDiv" class="hero-3d-stage">
       <div class="hero-overlay-grid">
         <!-- Left Flank: Greeting + Full Name -->
-        <div id="heroLeftFlank" class="space-y-3 text-center lg:text-left" style="will-change: transform, opacity;">
+        <div id="heroLeftFlank" class="space-y-2.5 text-center lg:text-left" style="will-change: transform, opacity;">
           <div class="hero-intro-kicker">Hello! I'm</div>
           <h1 class="hero-name-stack">
             MD NAJMUS<br />SAKIB RAHATUL
           </h1>
-          <div class="font-mono-tech text-xs pt-1" style="color: var(--ink-3);">
-            BAIUST CSE (L3T2) · Cumilla, BD · <span id="liveDhakaClock">UTC+6</span>
+          <div class="font-mono-tech text-xs pt-0.5" style="color: var(--ink-2);">
+            Cumilla / Dhaka, BD · <span id="liveDhakaClock">UTC+6</span>
           </div>
         </div>
 
@@ -242,8 +242,8 @@
               <div class="role-slot-item" style="color: var(--ink);">AI ENGINEER</div>
             </div>
           </div>
-          <div class="font-mono-tech text-xs pt-1" style="color: var(--ink-2);">
-            Next.js 16 · Django 5 · ESP32-S3 · 3D Studio
+          <div class="font-mono-tech text-xs pt-0.5" style="color: var(--ink-2);">
+            Full-Stack Web · Applied AI · Edge Hardware
           </div>
         </div>
       </div>
@@ -264,9 +264,9 @@
     <section id="about" class="py-24 sm:py-32 stage-transparent-section reveal-glide">
       <div class="shell">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <!-- Left 5 Cols: Open 3D Character Stage Window on Desktop; Full Real Portrait on Mobile! -->
-          <div class="lg:col-span-5">
-            <div class="portrait-stage-frame lg:hidden">
+          <!-- Left 5 Cols: Open 3D Seated Character Window on Desktop; Full Real Portrait on Mobile -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="portrait-stage-frame lg:hidden max-w-[360px] mx-auto">
               <img
                 src="{% static 'img/brand/sakib-portrait.webp' %}"
                 alt="{{ settings.full_name }} personal studio portrait"
@@ -275,71 +275,76 @@
                 loading="eager"
               />
               <div class="flex items-center justify-between px-2 pt-3 pb-1 font-mono-tech text-[11px]" style="color: var(--ink-2);">
-                <span>MD NAJMUS SAKIB RAHATUL</span>
+                <span>SAKIB RAHATUL</span>
                 <span style="color: var(--accent);">● OPEN FOR ROLES</span>
               </div>
             </div>
-            <div class="hidden lg:block min-h-[420px]" aria-hidden="true"></div>
+            <div class="hidden lg:block min-h-[460px]" aria-hidden="true"></div>
           </div>
 
-          <!-- Right 7 Cols: Editorial Story + Real Studio Author Chip + Borderless Specs -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">ABOUT ME</div>
-              <!-- Real Studio Portrait Author Pill visible cleanly on Desktop right beside About! -->
-              <div class="hidden lg:inline-flex about-author-chip">
-                <img
-                  src="{% static 'img/brand/sakib-portrait.webp' %}"
-                  alt="{{ settings.full_name }} studio portrait"
-                  width="108"
-                  height="108"
-                  loading="eager"
-                />
-                <div class="leading-tight">
-                  <div class="text-xs font-semibold" style="color: var(--ink);">Md Najmus Sakib Rahatul</div>
-                  <div class="font-mono-tech text-[10.5px] mt-0.5" style="color: var(--accent);">● Open for Internships &amp; Remote Roles</div>
-                </div>
-              </div>
-            </div>
+          <!-- Right 7 Cols: Editorial Story + Prominent Framed Desktop Studio Portrait + Borderless Specs -->
+          <div class="lg:col-span-7 min-w-0 space-y-6">
+            <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">ABOUT ME</div>
 
             <h2 class="font-display-3d text-3xl sm:text-5xl font-bold tracking-tight leading-tight m-0" style="color: var(--ink);">
-              Building real full-stack products &amp; practical edge hardware.
+              {{ about.headline }}
             </h2>
-            <p class="text-base sm:text-lg leading-relaxed m-0" style="color: var(--ink-2);">
-              {{ about.bio_paragraph_1 }}
-            </p>
-            {% if about.bio_paragraph_2 %}
-            <p class="text-base leading-relaxed m-0" style="color: var(--ink-2);">
-              {{ about.bio_paragraph_2 }}
-            </p>
-            {% endif %}
 
-            <!-- Borderless Architectural Spec Strip -->
-            <div class="about-spec-strip">
-              <div class="about-spec-item">
-                <div class="font-mono-tech text-[10.5px] uppercase tracking-widest" style="color: var(--ink-3);">Education</div>
-                <div class="text-base font-semibold mt-1" style="color: var(--ink);">BAIUST · B.Sc. CSE</div>
-                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Level 3, Term 2 (2024–28)</div>
-              </div>
-              <div class="about-spec-item">
-                <div class="font-mono-tech text-[10.5px] uppercase tracking-widest" style="color: var(--ink-3);">Verified Builds</div>
-                <div class="text-base font-semibold mt-1" style="color: var(--ink);">{{ projects|length }} Real Projects</div>
-                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Web · ESP32-S3 · 3D Video</div>
-              </div>
-              <div class="about-spec-item">
-                <div class="font-mono-tech text-[10.5px] uppercase tracking-widest" style="color: var(--ink-3);">Focus Track</div>
-                <div class="text-base font-semibold mt-1" style="color: var(--ink);">AI &amp; Full-Stack</div>
-                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Remote / Internships</div>
+            <div class="grid grid-cols-1 lg:grid-cols-[190px_1fr] xl:grid-cols-[210px_1fr] gap-6 items-start">
+              <!-- Prominent Framed Real Studio Portrait visible cleanly on PC / Desktop! -->
+              <figure class="hidden lg:block m-0">
+                <div class="about-portrait-box">
+                  <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
+                  <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
+                  <img
+                    src="{% static 'img/brand/sakib-portrait.webp' %}"
+                    alt="{{ settings.full_name }} studio portrait"
+                    width="840"
+                    height="840"
+                    loading="eager"
+                  />
+                </div>
+                <figcaption class="font-mono-tech text-[11px] flex items-center justify-between pt-2.5" style="color: var(--ink-3);">
+                  <span>SAKIB RAHATUL</span>
+                  <span style="color: var(--accent);">● BD · UTC+6</span>
+                </figcaption>
+              </figure>
+
+              <div class="space-y-4 min-w-0">
+                <p class="text-base sm:text-lg leading-relaxed m-0" style="color: var(--ink-2);">
+                  {{ about.bio_paragraph_1 }}
+                </p>
+                {% if about.bio_paragraph_2 %}
+                <p class="text-base leading-relaxed m-0" style="color: var(--ink-2);">
+                  {{ about.bio_paragraph_2 }}
+                </p>
+                {% endif %}
               </div>
             </div>
 
-            <!-- Single Primary Focal CTA + Clean Editorial Text Links -->
+            <!-- Borderless Architectural Spec Strip (Deduplicated: Zero Education Repetition) -->
+            <div class="about-spec-strip">
+              <div class="about-spec-item">
+                <div class="font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">Core Stack</div>
+                <div class="text-base font-semibold mt-1" style="color: var(--ink);">Next.js · Django · FastAPI</div>
+                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">ESP32-S3 · Blender Python</div>
+              </div>
+              <div class="about-spec-item">
+                <div class="font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">Shipped Builds</div>
+                <div class="text-base font-semibold mt-1" style="color: var(--ink);">{{ projects|length }} Verified Projects</div>
+                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Production Apps &amp; Prototypes</div>
+              </div>
+              <div class="about-spec-item">
+                <div class="font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">Availability</div>
+                <div class="text-base font-semibold mt-1" style="color: var(--ink);">Remote &amp; Internships</div>
+                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Part-Time UTC+6 · Freelance</div>
+              </div>
+            </div>
+
+            <!-- Single Primary Focal CTA + Clean Editorial ATS Resume Link -->
             <div class="flex flex-wrap items-center gap-6 pt-1">
               <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">View Shipped Projects →</a>
-              <a href="/cv/" class="inline-editorial-link hover-target">Printable ATS Resume ↗</a>
-              {% if settings.whatsapp_number %}
-              <a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener noreferrer" class="inline-editorial-link hover-target">WhatsApp ↗</a>
-              {% endif %}
+              <a href="/cv/" class="inline-editorial-link hover-target">Universal ATS Resume ↗</a>
             </div>
           </div>
         </div>
@@ -383,17 +388,12 @@
                   Designing and shipping complete web applications from PostgreSQL schema design and REST APIs to responsive frontends, authentication, and Vercel cloud deploys.
                 </p>
                 <div class="pt-2">
-                  <div class="font-mono-tech text-[10.5px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Skillset &amp; tools</div>
+                  <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Core Capabilities</div>
                   <div class="flex flex-wrap gap-1.5">
-                    <span class="tag-chip">Next.js 16</span>
-                    <span class="tag-chip">TypeScript</span>
-                    <span class="tag-chip">Django 5</span>
-                    <span class="tag-chip">FastAPI</span>
-                    <span class="tag-chip">PostgreSQL</span>
-                    <span class="tag-chip">Prisma ORM</span>
-                    <span class="tag-chip">Supabase &amp; Neon</span>
-                    <span class="tag-chip">Tailwind CSS</span>
-                    <span class="tag-chip">Docker</span>
+                    <span class="tag-chip">App Router &amp; SSR</span>
+                    <span class="tag-chip">REST &amp; Auth APIs</span>
+                    <span class="tag-chip">Relational Schemas</span>
+                    <span class="tag-chip">Cloud CI/CD</span>
                   </div>
                 </div>
               </div>
@@ -410,20 +410,15 @@
                 </div>
                 <h3 class="font-display-3d text-2xl sm:text-3xl font-bold m-0">ENGINEER</h3>
                 <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--ink-2);">
-                  Exploring applied AI engineering alongside dual-core ESP32-S3 sensor fusion (512-pt Radix-2 FFT &amp; esp-dl) and programmatic Blender 5.3, Skia &amp; GPU NVENC video automation.
+                  Building applied AI workflows, dual-core ESP32-S3 real-time sensor &amp; FFT prototypes, and automated Blender 5.3, Skia &amp; GPU NVENC 3D video pipelines.
                 </p>
                 <div class="pt-2">
-                  <div class="font-mono-tech text-[10.5px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Skillset &amp; tools</div>
+                  <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Core Capabilities</div>
                   <div class="flex flex-wrap gap-1.5">
-                    <span class="tag-chip">Python</span>
-                    <span class="tag-chip">ESP32-S3 C++</span>
-                    <span class="tag-chip">512-Pt FFT</span>
-                    <span class="tag-chip">Three.js &amp; WebGL</span>
-                    <span class="tag-chip">Blender 5.3 bpy</span>
-                    <span class="tag-chip">FFmpeg NVENC</span>
-                    <span class="tag-chip">faster-whisper</span>
-                    <span class="tag-chip">KiCad PCB</span>
-                    <span class="tag-chip">PyTorch (Learning)</span>
+                    <span class="tag-chip">Edge Firmware &amp; DSP</span>
+                    <span class="tag-chip">Real-Time WebGL</span>
+                    <span class="tag-chip">Automated 3D Render</span>
+                    <span class="tag-chip">LLM &amp; AI Pipelines</span>
                   </div>
                 </div>
               </div>
@@ -526,8 +521,8 @@
             <button type="button" class="filter-pill hover-target" data-filter="EMBEDDED">Embedded &amp; Edge AI</button>
             <button type="button" class="filter-pill hover-target" data-filter="VIDEO_3D">3D &amp; Video</button>
             <div class="hidden sm:inline-flex items-center gap-1.5 ml-2">
-              <button id="workPrevBtn" type="button" aria-label="Scroll projects left" class="float-pill !min-h-[40px] !w-[40px] !p-0 hover-target">←</button>
-              <button id="workNextBtn" type="button" aria-label="Scroll projects right" class="float-pill !min-h-[40px] !w-[40px] !p-0 hover-target">→</button>
+              <button id="workPrevBtn" type="button" aria-label="Scroll projects left" class="float-pill !w-[44px] !p-0 hover-target">←</button>
+              <button id="workNextBtn" type="button" aria-label="Scroll projects right" class="float-pill !w-[44px] !p-0 hover-target">→</button>
             </div>
           </div>
         </div>
@@ -589,16 +584,16 @@
 
             <div class="pt-3 space-y-3" style="border-top: 1px solid var(--rule);">
               <div>
-                <div class="font-mono-tech text-[10.5px] uppercase tracking-wider" style="color: var(--ink-3);">Tools and features</div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--ink-3);">Tools and features</div>
                 <div class="font-mono-tech text-xs mt-1" style="color: var(--ink-2);">{{ p.tech_stack_csv }}</div>
               </div>
 
               <div class="flex flex-wrap items-center gap-3 pt-1">
                 {% if p.live_url %}
-                <a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer" class="stop-prop float-pill float-pill-accent !min-h-[36px] !px-4 text-xs">Live Site ↗</a>
+                <a href="{{ p.live_url }}" target="_blank" rel="noopener noreferrer" class="stop-prop float-pill float-pill-accent !px-4 text-xs">Live Site ↗</a>
                 {% endif %}
                 {% if p.repo_url %}
-                <a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer" class="stop-prop float-pill !min-h-[36px] !px-4 text-xs">GitHub ↗</a>
+                <a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer" class="stop-prop float-pill !px-4 text-xs">GitHub ↗</a>
                 {% endif %}
                 <span class="ml-auto font-mono-tech text-xs" style="color: var(--accent-2);">Details →</span>
               </div>
@@ -613,24 +608,33 @@
          9. MY TECH STACK — FULL-BLEED 3D PORCELAIN SPHERES + INTERACTIVE CAPABILITY SHOWCASE
          ========================================================================= -->
     <section id="techstack" class="pt-16 pb-24 sm:pt-24 sm:pb-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule);">
-      <!-- Full-Bleed Borderless 3D Tech Sphere Stage (Always Alive — Click/Drag/Swipe!) -->
+      <!-- Full-Bleed Borderless Capturable 3D Tech Sphere Stage (Hover slows & explains; Click locks!) -->
       <div class="tech-fullbleed-stage">
         <div class="tech-bg-headline" aria-hidden="true">
-          <div class="font-mono-tech text-xs uppercase tracking-[0.25em] mb-2" style="color: var(--accent);">INTERACTIVE 3D PHYSICS · MOVE OR CLICK</div>
+          <div class="font-mono-tech text-xs uppercase tracking-[0.24em] mb-2" style="color: var(--accent);">MOVE, HOVER OR CLICK A SPHERE</div>
           <h2>MY <span style="color: var(--accent-2);">TECHSTACK</span></h2>
         </div>
         <canvas id="techSpheresCanvas" aria-label="Interactive full-bleed 3D floating tech stack spheres"></canvas>
+        <!-- Frosted Sphere Hover / Capture Inspector Tooltip -->
+        <div id="techSphereTooltip" class="tech-sphere-tooltip" role="status" aria-live="polite" aria-hidden="true">
+          <span class="tech-tt-dot" id="techTtDot"></span>
+          <div class="min-w-0 space-y-0.5">
+            <div class="text-xs font-bold" id="techTtName" style="color: var(--ink);">Python</div>
+            <div class="text-xs leading-snug" id="techTtDesc" style="color: var(--ink-2);">Django backends, FastAPI APIs, Blender &amp; AI pipelines</div>
+            <div class="font-mono-tech text-[11px]" id="techTtHint" style="color: var(--accent);">Click to capture &amp; filter stack</div>
+          </div>
+        </div>
       </div>
 
-      <!-- Refined Interactive Capability Showcase (Zero Clunky Grey Boxes, Zero Plain-Text Drabness!) -->
-      <div class="shell pt-8 space-y-8">
+      <!-- Upgraded Verified Stack & Tooling Showcase with Live 1-Line Explainers -->
+      <div class="shell pt-8 space-y-7">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div class="space-y-2">
             <div class="font-mono-tech text-xs uppercase tracking-[0.22em]" style="color: var(--accent);">ENGINEERING CAPABILITIES</div>
             <h3 class="font-display-3d text-2xl sm:text-4xl font-bold tracking-tight m-0" style="color: var(--ink);">
               Verified Stack &amp; <span style="color: var(--accent-2);">Tooling</span>
             </h3>
-            <div class="flex flex-wrap items-center gap-4 pt-1 font-mono-tech text-[11px]" style="color: var(--ink-3);">
+            <div class="flex flex-wrap items-center gap-4 pt-1 font-mono-tech text-xs" style="color: var(--ink-3);">
               <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-pro"></span> <strong style="color: var(--ink);">Proficient</strong></span>
               <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-used"></span> Used in real projects</span>
               <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-learn"></span> Currently learning</span>
@@ -640,28 +644,44 @@
           <input
             id="skillSearch"
             type="search"
-            placeholder="Search stack (Python, Next.js, ESP32, Blender)..."
+            placeholder="Search tool or use case (Python, FFT, Aloron, Docker)..."
             aria-label="Filter technical skills"
-            class="w-full lg:w-80 min-h-[44px] px-4 rounded-full font-mono-tech text-xs outline-none"
-            style="background: var(--surface-glass); border: 1px solid var(--rule-strong); color: var(--ink);"
+            class="w-full lg:w-96 min-h-[44px] px-4 rounded-full font-mono-tech text-xs outline-none"
+            style="background: var(--surface); border: 1px solid var(--rule-strong); color: var(--ink);"
           />
         </div>
 
-        <!-- Category Quick-Filter Pills -->
-        <div class="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter capability domain">
-          <button type="button" class="filter-pill cap-cat-btn is-active hover-target" data-cap-group="ALL">All Domains ({{ skill_groups|length }})</button>
-          {% for group in skill_groups %}
-          <button type="button" class="filter-pill cap-cat-btn hover-target" data-cap-group="grp-{{ forloop.counter }}">0{{ forloop.counter }} · {{ group.name }}</button>
-          {% endfor %}
+        <!-- Category Quick-Filter Pills + Expand All Descriptions Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter capability domain">
+            <button type="button" class="filter-pill cap-cat-btn is-active hover-target" data-cap-group="ALL">All Domains ({{ skill_groups|length }})</button>
+            {% for group in skill_groups %}
+            <button type="button" class="filter-pill cap-cat-btn hover-target" data-cap-group="grp-{{ forloop.counter }}">0{{ forloop.counter }} · {{ group.name }}</button>
+            {% endfor %}
+          </div>
+          <button type="button" id="toggleSkillDetails" class="filter-pill hover-target" aria-pressed="false">
+            Show All Descriptions
+          </button>
         </div>
 
-        <!-- 2-Column Architectural Hairline Panels with Crisp Domain Icons & Status Dots -->
-        <div class="cap-grid">
+        <!-- Live Skill Purpose Inspector Bar (Updates on Hover, Focus, Click, or 3D Sphere Capture!) -->
+        <div id="skillInspector" class="cap-inspector" role="status" aria-live="polite">
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <span class="font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full" id="inspDomain" style="background: var(--accent-soft); color: var(--accent);">Programming Languages</span>
+            <strong class="text-sm sm:text-base" id="inspName" style="color: var(--ink);">Python</strong>
+            <span class="font-mono-tech text-xs" id="inspLevel" style="color: var(--ink-3);">(Proficient)</span>
+            <span class="text-sm" id="inspDesc" style="color: var(--ink-2);">— Django backends, FastAPI APIs, Blender &amp; AI pipelines</span>
+          </div>
+          <span class="font-mono-tech text-[11px] shrink-0" style="color: var(--ink-3);">Hover or tap any tool</span>
+        </div>
+
+        <!-- 2-Column Architectural Hairline Panels with Domain Purpose Subtitles & Explainers -->
+        <div id="capGrid" class="cap-grid">
           {% for group in skill_groups %}
-          <div class="cap-panel" data-cap-id="grp-{{ forloop.counter }}">
+          <div class="cap-panel" data-cap-id="grp-{{ forloop.counter }}" data-domain-name="{{ group.name }}">
             <div class="cap-head">
-              <div class="flex items-center gap-3">
-                <span class="cap-icon-badge" aria-hidden="true">
+              <div class="flex items-start gap-3 min-w-0">
+                <span class="cap-icon-badge mt-0.5" aria-hidden="true">
                   {% if forloop.counter == 1 %}
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3M14 5l-4 14"/></svg>
                   {% elif forloop.counter == 2 %}
@@ -676,24 +696,30 @@
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
                   {% endif %}
                 </span>
-                <div>
-                  <div class="font-mono-tech text-[10px] tracking-widest" style="color: var(--ink-3);">0{{ forloop.counter }} // DOMAIN</div>
+                <div class="min-w-0">
+                  <div class="font-mono-tech text-[11px] tracking-widest" style="color: var(--ink-3);">0{{ forloop.counter }} // DOMAIN</div>
                   <h4 class="font-display-3d text-base sm:text-lg font-bold m-0" style="color: var(--ink);">{{ group.name }}</h4>
+                  <p class="cap-domain-desc" data-domain-desc></p>
                 </div>
               </div>
-              <span class="font-mono-tech text-[11px]" style="color: var(--ink-3);">{{ group.skills.all|length }}</span>
+              <span class="font-mono-tech text-xs shrink-0" style="color: var(--ink-3);">{{ group.skills.all|length }}</span>
             </div>
 
             <div class="cap-chips-wrap">
               {% for s in group.skills.all %}
-              <span
+              <button
+                type="button"
                 class="cap-skill-badge {% if s.level_label == 'Proficient' %}is-proficient{% endif %} hover-target"
+                data-skill-name="{{ s.name }}"
+                data-skill-level="{{ s.level_label }}"
+                data-skill-group="{{ group.name }}"
                 data-skill="{{ s.name|lower }} {{ s.level_label|lower }} {{ group.name|lower }}"
               >
                 <span class="cap-dot {% if s.level_label == 'Proficient' %}cap-dot-pro{% elif s.level_label == 'Learning' %}cap-dot-learn{% else %}cap-dot-used{% endif %}"></span>
                 <span>{{ s.name }}</span>
-                {% if s.level_label == 'Learning' %}<span class="font-mono-tech text-[9.5px]" style="color: var(--accent-2);">learning</span>{% endif %}
-              </span>
+                {% if s.level_label == 'Learning' %}<span class="font-mono-tech text-[11px]" style="color: var(--accent-2);">(learning)</span>{% endif %}
+                <span class="cap-skill-explain" data-explain-inline></span>
+              </button>
               {% endfor %}
             </div>
           </div>
@@ -738,9 +764,9 @@
             {% endif %}
 
             <div>
-              <div class="font-mono-tech text-xs uppercase tracking-widest mb-1.5" style="color: var(--ink-3);">Education &amp; Location</div>
-              <div class="text-sm font-medium" style="color: var(--ink);">B.Sc. in CSE · BAIUST</div>
-              <div class="text-sm" style="color: var(--ink-2);">Cumilla / Dhaka, Bangladesh (UTC+6)</div>
+              <div class="font-mono-tech text-xs uppercase tracking-widest mb-1.5" style="color: var(--ink-3);">Location &amp; Availability</div>
+              <div class="text-sm font-medium" style="color: var(--ink);">Cumilla / Dhaka, Bangladesh (UTC+6)</div>
+              <div class="text-sm" style="color: var(--ink-2);">Remote-Ready · Internships &amp; Contracts</div>
             </div>
           </div>
 
@@ -796,12 +822,12 @@
 
         <!-- Bottom Legal & Credit Rail -->
         <footer class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tech text-xs" style="border-top: 1px solid var(--rule); color: var(--ink-3);">
-          <div>Designed &amp; Developed by <strong style="color: var(--ink);">{{ settings.full_name }}</strong> · &copy; 2026</div>
+          <div>Designed &amp; Built by <strong style="color: var(--ink);">{{ settings.full_name }}</strong> · &copy; 2026</div>
           <div class="flex flex-wrap items-center gap-5">
             <a href="#landingDiv" class="no-underline hover:underline" style="color: var(--ink);">Back to top ↑</a>
-            <a href="/cv/" class="no-underline hover:underline" style="color: var(--ink);">ATS Resume</a>
-            <a href="/privacy/" class="no-underline hover:underline" style="color: var(--ink-3);">Privacy Policy</a>
-            <a href="/terms/" class="no-underline hover:underline" style="color: var(--ink-3);">Terms of Service</a>
+            <a href="/cv/" class="no-underline hover:underline" style="color: var(--ink);">Universal ATS Resume</a>
+            <a href="/privacy/" class="no-underline hover:underline" style="color: var(--ink-2);">Privacy Policy</a>
+            <a href="/terms/" class="no-underline hover:underline" style="color: var(--ink-2);">Terms of Service</a>
           </div>
         </footer>
       </div>
@@ -882,7 +908,7 @@
 
   <!-- Smooth Scroll (Lenis) + Dual Three.js WebGL Stage Engine -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script type="module" src="{% static 'js/sakib_3d_stage.js' %}?v=20261210v51"></script>
+  <script type="module" src="{% static 'js/sakib_3d_stage.js' %}?v=20261210v60"></script>
 
   <script>
     (function () {
@@ -1030,7 +1056,7 @@
 
       // 7. Horizontal Work Track Filter & Arrow Controls
       const track = document.getElementById("workTrack");
-      const filterBtns = document.querySelectorAll(".filter-pill");
+      const filterBtns = document.querySelectorAll("#work .filter-pill[data-filter]");
       const slides = document.querySelectorAll(".work-slide");
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1045,10 +1071,114 @@
       document.getElementById("workPrevBtn")?.addEventListener("click", () => track?.scrollBy({ left: -560, behavior: "smooth" }));
       document.getElementById("workNextBtn")?.addEventListener("click", () => track?.scrollBy({ left: 560, behavior: "smooth" }));
 
-      // 8. Interactive Capability Filter (Domain Tabs + Live Search)
+      // 8. Verified Stack & Tooling — Domain Subtitles, 52 Skill Explainers, Live Inspector & 3D Sphere Sync!
+      const DOMAIN_PURPOSES = {
+        "Programming Languages": "Core languages powering web backends, embedded C++ firmware, and automation scripts.",
+        "Full-Stack & Backend": "End-to-end web apps: SSR storefronts, MVT portals, REST APIs, and authentication.",
+        "Databases & Cloud Infra": "Relational data modeling, managed Postgres, containers, and zero-downtime deploys.",
+        "AI / ML & 3D Media Automation": "Interactive WebGL scenes, headless 3D renders, GPU video pipelines, and LLM workflows.",
+        "Embedded Systems & Edge AI": "Real-time ESP32-S3 sensor fusion, audio FFT, GSM/voice alerts, and PCB schematics.",
+        "Developer Tools & QA": "Version control, automated API/browser testing, UI prototyping, and performance profiling."
+      };
+
+      const SKILL_EXPLAINERS = {
+        "Python": "Django backends, FastAPI APIs, Blender & AI pipelines",
+        "JavaScript (ES6+)": "Interactive Three.js stages, DOM state & Chart.js UIs",
+        "TypeScript": "Type-safe Next.js storefronts, schemas & test suites",
+        "C / C++": "Real-time ESP32-S3 firmware, DMA audio & sensor drivers",
+        "SQL": "Relational schemas, multi-tenant queries & indexed search",
+        "HTML5 & Semantic Web": "Accessible templates, Canvas games & semantic CV markup",
+        "CSS3 & Modern Layouts": "Responsive Grid/Flexbox, A4 print CSS & theme tokens",
+        "PHP": "Server-side web scripting & procedural MySQLi CRUD apps",
+        "Bash / PowerShell": "Build automation, Git workflows & render orchestration scripts",
+        "Next.js 16 (App Router)": "SSR storefronts, API routes & edge deploys (Aloron Shop)",
+        "Django 5 (MVT & ORM)": "Full-stack web portals, auth & admin (CodeQuest, Lost & Found)",
+        "React & Hooks": "Stateful UI components, debounced search & dynamic carts",
+        "FastAPI": "Async REST microservices with RBAC & Pydantic validation",
+        "Prisma ORM": "Type-safe PostgreSQL modeling & migrations (Aloron Shop)",
+        "NextAuth v5 / JWT": "Session auth, Google OAuth & HS256 token rotation",
+        "Tailwind CSS": "Utility-first responsive design systems & rapid UI iteration",
+        "RESTful API Design": "Structured endpoints, validation, status codes & JSON contracts",
+        "Bootstrap 5": "Rapid responsive grids & clean portal layouts",
+        "PostgreSQL": "Production relational data modeling & organization-scoped queries",
+        "Supabase Cloud DB": "Managed cloud Postgres for live Next.js & Django apps",
+        "Neon Serverless Postgres": "Branchable serverless Postgres for cloud web deployments",
+        "SQLite": "Zero-config local dev & serverless fallback persistence",
+        "MySQL": "Structured relational tables for LAMP-stack web apps",
+        "Vercel Deployments": "CI-linked Next.js & Django serverless production hosting",
+        "Cloudinary Media CDN": "Optimized image hosting & responsive asset delivery",
+        "Docker & Containers": "Reproducible multi-service FastAPI + Postgres container stacks",
+        "Render & Gunicorn/WhiteNoise": "WSGI production serving & compressed static asset delivery",
+        "Three.js & WebGL": "Interactive 3D portfolio stages & CodeQuest rover sims",
+        "GSAP & Lenis Motion": "Smooth scroll choreography & spring-eased UI transitions",
+        "Blender 5.3 Python (bpy)": "Headless 3D scene sculpting, rigging & procedural renders",
+        "Skia 2D & FFmpeg NVENC": "Programmatic 2D motion graphics & GPU-accelerated h264 encoding",
+        "faster-whisper & TTS Audio": "Word-level caption alignment & automated narration tracks",
+        "NumPy & Pandas": "Numerical arrays, tabular prep & DSP feature analysis",
+        "PyTorch Fundamentals": "Building neural net & tensor training foundations",
+        "LLM API & Tool Integration": "Structured prompts, function calling & AI workflow orchestration",
+        "RAG & Vector Search": "Studying embedding retrieval & grounded context pipelines",
+        "ESP32-S3 Dual-Core (N16R8)": "Dual-core Wi-Fi/BLE MCU powering StormNet & WingBeat nodes",
+        "Radix-2 FFT Signal Processing": "512-pt real-time wingbeat spectrum analysis on ESP32-S3",
+        "I2S DMA Audio (INMP441)": "16 kHz zero-copy MEMS mic capture via DMA",
+        "Edge TinyML / esp-dl": "On-device quantized 4-class storm risk inference prototyping",
+        "AS3935 RF & BMP280 Sensors": "Lightning RF strike detection & barometric/optical storm sensing",
+        "SIM800L GSM & MAX98357A": "Off-grid SMS alerts & 3W I2S Bangla voice warnings",
+        "I2C, SPI & UART Buses": "Multi-sensor bus wiring, IRQ interrupts & serial telemetry",
+        "KiCad PCB Schematics": "Dual-rail buck power & microcontroller schematic capture",
+        "Git & GitHub Workflows": "Feature branches, PR reviews & clean commit history",
+        "Linux & CLI Tooling": "Shell scripting, SSH workflows & headless server management",
+        "Pytest & Automated Testing": "API integration tests, RBAC checks & regression suites",
+        "Playwright & Browser QA": "Headless E2E flows, layout checks & UI verification",
+        "Chrome DevTools Profiling": "FPS frame audits, network waterfalls & memory checks",
+        "Postman API Testing": "Endpoint contract testing, JWT headers & payload debugging",
+        "Figma UI Prototyping": "Wireframing layouts, spacing tokens & responsive components",
+        "VS Code & Vite Tooling": "Fast frontend bundling, linting & workspace debugging"
+      };
+
+      // Hydrate domain purpose subtitles & inline skill explanations
+      document.querySelectorAll(".cap-panel").forEach((panel) => {
+        const dName = panel.getAttribute("data-domain-name") || "";
+        const descEl = panel.querySelector("[data-domain-desc]");
+        if (descEl && DOMAIN_PURPOSES[dName]) descEl.textContent = DOMAIN_PURPOSES[dName];
+      });
+
+      const inspDomain = document.getElementById("inspDomain");
+      const inspName = document.getElementById("inspName");
+      const inspLevel = document.getElementById("inspLevel");
+      const inspDesc = document.getElementById("inspDesc");
+      const allSkillBadges = document.querySelectorAll(".cap-skill-badge");
+
+      function focusSkillBadge(badge) {
+        if (!badge) return;
+        const name = badge.getAttribute("data-skill-name") || "";
+        const level = badge.getAttribute("data-skill-level") || "";
+        const grp = badge.getAttribute("data-skill-group") || "";
+        const desc = SKILL_EXPLAINERS[name] || "Used across shipped full-stack, AI, and engineering builds.";
+        if (inspDomain) inspDomain.textContent = grp;
+        if (inspName) inspName.textContent = name;
+        if (inspLevel) inspLevel.textContent = "(" + level + ")";
+        if (inspDesc) inspDesc.textContent = "— " + desc;
+        allSkillBadges.forEach((b) => b.classList.toggle("is-selected", b === badge));
+      }
+
+      allSkillBadges.forEach((badge) => {
+        const name = badge.getAttribute("data-skill-name") || "";
+        const explain = SKILL_EXPLAINERS[name] || "";
+        if (explain) {
+          const inlineEl = badge.querySelector("[data-explain-inline]");
+          if (inlineEl) inlineEl.textContent = "— " + explain;
+          badge.setAttribute("data-skill", ((badge.getAttribute("data-skill") || "") + " " + explain.toLowerCase()).trim());
+        }
+        badge.addEventListener("mouseenter", () => focusSkillBadge(badge));
+        badge.addEventListener("focus", () => focusSkillBadge(badge));
+        badge.addEventListener("click", () => focusSkillBadge(badge));
+      });
+
       let activeCapGroup = "ALL";
+      const skillSearchInput = document.getElementById("skillSearch");
       function applyCapFilter() {
-        const q = (document.getElementById("skillSearch")?.value || "").toLowerCase().trim();
+        const q = (skillSearchInput?.value || "").toLowerCase().trim();
         document.querySelectorAll(".cap-panel").forEach((panel) => {
           const gid = panel.getAttribute("data-cap-id");
           const catMatch = activeCapGroup === "ALL" || gid === activeCapGroup;
@@ -1061,13 +1191,41 @@
           panel.style.display = vis > 0 ? "" : "none";
         });
       }
-      document.getElementById("skillSearch")?.addEventListener("input", applyCapFilter);
+      skillSearchInput?.addEventListener("input", applyCapFilter);
       document.querySelectorAll(".cap-cat-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeCapGroup = btn.getAttribute("data-cap-group") || "ALL";
           document.querySelectorAll(".cap-cat-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
           applyCapFilter();
         });
+      });
+
+      const toggleDetailsBtn = document.getElementById("toggleSkillDetails");
+      const capGridEl = document.getElementById("capGrid");
+      toggleDetailsBtn?.addEventListener("click", () => {
+        const next = !capGridEl?.classList.contains("is-detailed");
+        capGridEl?.classList.toggle("is-detailed", next);
+        toggleDetailsBtn.classList.toggle("is-active", next);
+        toggleDetailsBtn.setAttribute("aria-pressed", String(next));
+        toggleDetailsBtn.textContent = next ? "Compact View" : "Show All Descriptions";
+      });
+
+      // Sync 3D TechStack Sphere Click Capture -> Filter & Inspect matching skill!
+      window.addEventListener("sakib:techSelect", (e) => {
+        const tech = e.detail;
+        if (!tech) {
+          if (skillSearchInput) { skillSearchInput.value = ""; applyCapFilter(); }
+          return;
+        }
+        activeCapGroup = "ALL";
+        document.querySelectorAll(".cap-cat-btn").forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-cap-group") === "ALL"));
+        if (skillSearchInput) {
+          skillSearchInput.value = tech.query || tech.name;
+          applyCapFilter();
+        }
+        const qLow = (tech.query || tech.name).toLowerCase();
+        const hit = [...allSkillBadges].find((b) => (b.getAttribute("data-skill-name") || "").toLowerCase().includes(qLow));
+        if (hit) focusSkillBadge(hit);
       });
 
       // 9. Slide-Over Case Study Sheet + Upvote API
@@ -1249,7 +1407,7 @@
         const fd = new FormData(form);
         if (!(fd.get("name") || "").toString().trim() || !(fd.get("email") || "").toString().trim() || !(fd.get("message") || "").toString().trim()) {
           statusEl.classList.remove("hidden");
-          statusEl.style.color = "#f87171";
+          statusEl.style.color = "var(--status-err)";
           statusEl.textContent = "Please fill in your name, email, and message.";
           return;
         }
@@ -1263,11 +1421,11 @@
             submitEl.querySelector("span").textContent = "Send Message";
             statusEl.classList.remove("hidden");
             if (res.ok && data.ok) {
-              statusEl.style.color = "#4ade80";
+              statusEl.style.color = "var(--status-ok)";
               statusEl.textContent = data.message || "Thank you! Message received.";
               form.reset();
             } else {
-              statusEl.style.color = "#f87171";
+              statusEl.style.color = "var(--status-err)";
               statusEl.textContent = data.error || "Could not send message.";
             }
           })
@@ -1275,7 +1433,7 @@
             submitEl.disabled = false;
             submitEl.querySelector("span").textContent = "Send Message";
             statusEl.classList.remove("hidden");
-            statusEl.style.color = "#f87171";
+            statusEl.style.color = "var(--status-err)";
             statusEl.textContent = "Network error — email " + EMAIL + " directly.";
           });
       });

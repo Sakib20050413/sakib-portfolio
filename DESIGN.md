@@ -1,31 +1,29 @@
-# DESIGN.md — Sakib Portfolio (3D Spatial Studio v5.1 — Refined Rigged 3D Avatar, Mobile Desk & Spine Parity, Universal ATS Resume)
+# DESIGN.md — Sakib Portfolio (3D Spatial Studio v6.0 — Unified Knit Avatar, 12-Rule Warm Cream/Dark, Capturable Spheres & Stack Explainers)
 
 ## 1. Brand Identity, Positioning & Visual Philosophy
-- **Direction:** **3D Animated Spatial Studio Portfolio (v5.1)** — a 100% clean-room original reconstruction inspired by the spatial cadence of `moncy.dev` (dual live WebGL canvases, minimal fixed navbar with double-roll hover links, fixed floating social rail & floating resume pill, corner-bracket dashed discipline cards, glowing vertical scroll career spine on both desktop and mobile, horizontal project track, and interactive 3D physics tech spheres), engineered cleanly from scratch using MIT/free `Three.js v0.170.0` + `Lenis` (no proprietary assets, no GSAP Club trial plugins).
-- **Honest Positioning:** `Aspiring AI Engineer · Full-Stack Developer` (BAIUST CSE Level 3, Term 2 — Cumilla, BD). Zero fabricated claims, zero unbuilt AI concepts (`AetherSwap` removed), zero uncompleted `In Progress` certificates, and humanized non-AI-slop editorial copy.
-- **Original Visual & 3D Media Assets (`static/img/brand/` & `static/video/`):**
-  - `static/models/sakib_studio_3d.glb` (`1.42 MB`, Blender 5.3.0 `v4.1` sculpt): Anatomically refined articulated 3D character + tall ergonomic white studio chair (`ChairGroup`, visibly supporting Sakib from `#about` through `#whatido`) + glowing developer desk workstation (`NeckHead`, `EyePivotL/R`, `EyelidPivotL/R`, `BrowPivotL/R`, `TorsoPivot`, NURBS-curved tapered sleeves `UpperArmSleeveL/R`, `ForearmSleeveL/R` with seamless shoulder/elbow joints, sculpted 4-finger+thumb hands resting on keyboard, flush beveled `CrewCollar` + `InnerWhiteCollar`, velvety dark-charcoal hair `rgb(46,44,54)` lit by dedicated Three.js top-back `hairLight` rim light for crisp Dark Mode contrast, `DeskGroup`, `MonitorScreen`). Full 3-act mobile (`<1024px`) and 4-stage desktop scroll choreography so mobile visitors also see Sakib seated at his glowing desk inside `#whatido`.
-  - `sakib-portrait.webp` (`57.2 KB`, `840×840`): Sakib's real dramatic dark-studio portrait featured cleanly inside `#about` (editorial author chip on desktop beside live 3D character, full studio frame on mobile) alongside a borderless Swiss spec strip.
-  - `sakib-mark.svg` / `sakib-mark-light.svg`: Geometric `S // N` monogram logo mark + `sakib-og-card.webp` OpenGraph card.
-  - `vault-3d-pipeline.mp4`: Real rendered hardware-encoded `h264_nvenc` cinema montage playing live inside Project #04 (`Automated AI Video & 3D Motion Pipeline`).
-- **Zero-AI-Slop Guarantees:** Zero `#6366f1` purple neon slop, zero fake proficiency `%` meters, zero broken images, zero unverified claims, and full light/dark parity.
+- **Direction:** **All-Rounder 3D Interactive Spatial Studio Portfolio (v6.0)** — engineered from scratch with `Three.js v0.170.0` + `Lenis` + **Blender 5.3.0** (`1.61 MB` watertight skinned GLB), adhering to the **12 Rules of Editorial Color Grading, Fluid Typography, and WCAG 2.2 AA Contrast**.
+- **Global All-Rounder Positioning:** `Aspiring AI Engineer · Full-Stack Developer` (Cumilla / Dhaka, Bangladesh · UTC+6 · Remote-Ready). Deduplicated single-home information architecture across all sections (Education lives cleanly once in Career/CV; zero classroom-assignment jargon in public descriptions).
+- **Original Visual & 3D Media Assets (`static/models/` & `static/img/brand/`):**
+  - `static/models/sakib_studio_3d.glb` (`1.61 MB`, Blender 5.3.0 `v6.0`): Single continuous watertight quad-manifold knit sweater (`SKIN` + `SUBSURF` + packed `256×256` Knit Albedo & Normal PBR maps + `SakibArmature` world-aligned skinning -> zero shoulder/elbow seams), 20 beveled Bezier Pixar hair ribbons over a tapered barber scalp cap, 3-part sculpted anatomical ears, expressive `MouthPivot` + `EyePivotL/R` + `EyelidPivotL/R` + `BrowPivotL/R`, continuous seated legs + sneakers flush at `Z=0`, designer 5-star chrome swivel studio chair with armrests (`Z=0.835`), and precision keyboard alignment (`Y=-0.56`) with a strict **3-Pose Arm FSM** (Calm Idle Hero → Armrest Seated About → Exact On-Keycap Desk Typing) + dual procedural floor contact shadows (zero floating in Cream Day Mode!).
+  - `sakib-portrait.webp` (`57.2 KB`, `840×840`): Prominently framed editorial studio portrait inside `#about` on **BOTH PC/Desktop AND Mobile**.
+  - `sakib-mark.svg` / `sakib-mark-light.svg` + `sakib-og-card.webp` (`1280×640`) + `vault-3d-pipeline.mp4`.
 
-## 2. Dual-Theme Token System (Harmonized to Sakib's Slate Blazer Portrait)
-| Token | Obsidian Studio (`dark`, default) | Warm Paper (`light`) | Usage |
+## 2. Dual-Theme 60-30-10 Vibrant Token System (WCAG AA/AAA Verified)
+| Token | Obsidian-Indigo (`dark`, default) | Warm Tactile Cream (`light`) | Usage |
 | :--- | :--- | :--- | :--- |
-| `--bg` | `#050506` | `#F4F2EC` | Primary page canvas |
-| `--bg-2` | `#0C0D10` | `#EAE7DF` | Secondary containers & sheets |
-| `--surface` | `#121419` | `#FFFFFF` | Cards & interactive panels |
-| `--ink` | `#F4F2EE` | `#111214` | Display headings & primary copy |
-| `--ink-2` | `#A6AAB3` | `#4B4E56` | Editorial prose & descriptions |
-| `--ink-3` | `#6E737E` | `#747780` | Technical mono indices & metadata |
-| `--accent` | `#E55C34` | `#C84B28` | Terracotta ember rim & primary CTAs |
-| `--accent-2` | `#7FA6CC` | `#3A5E82` | Slate steel harmonized to blazer |
+| `--bg` | `#07080C` | `#F3ECE1` | Primary page canvas (zero stark white!) |
+| `--bg-2` | `#0C0F16` | `#E9E0D2` | Secondary containers & sheets |
+| `--surface` | `#11141C` | `#FAF5EC` | Warm Ivory / Elevated Carbon panels |
+| `--ink` | `#F6F3ED` (`17.9:1`) | `#161412` (`14.9:1`) | Display headings & primary copy |
+| `--ink-2` | `#C2C7D4` (`11.5:1`) | `#433E38` (`8.95:1`) | Editorial prose & descriptions |
+| `--ink-3` | `#8E96A8` (`6.03:1`) | `#5C554D` (`6.17:1`) | Technical mono indices & metadata |
+| `--accent` | `#F06035` / `#CE4019` | `#BA3E1A` (`5.10:1`) | Vibrant terracotta/vermilion focal CTAs |
+| `--accent-2` | `#64B5F6` (`9.20:1`) | `#27517A` (`7.05:1`) | Luminous cobalt-cyan / deep cobalt |
 
 ## 3. Typography & 10-Section Spatial Flow
-- **Display & Headings:** `Syne` (`700–800`, crisp architectural tracking).
-- **UI & Body:** `Geist` / `Plus Jakarta Sans` (`400–600`).
-- **Technical Monospace:** `IBM Plex Mono` (`400–500`, tabular numerals).
+- **Display & Headings:** `Space Grotesk` (`600–700`, crisp futuristic-editorial proportions on desktop & mobile).
+- **UI & Body:** `Plus Jakarta Sans` (`400–700`, fluid `clamp()` reading scale).
+- **Technical Monospace:** `JetBrains Mono` (`400–600`, tabular numerals, `>=11px` floor).
 - **Spatial Architecture:**
   1. Cinema Preloader Curtain (`#preloader`, auto-dismisses smoothly).
   2. Spring Magnetic Studio Cursor (`#studioCursor`, desktop fine-pointer only).
