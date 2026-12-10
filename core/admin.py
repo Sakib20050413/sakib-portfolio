@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.utils.html import format_html
+from django.utils.html import format_html_join
 from .models import (
     SiteSettings,
     About,
@@ -75,12 +75,18 @@ class ProjectAdmin(admin.ModelAdmin):
     inlines = [ProjectImageInline]
 
     def preview_links(self, obj):
-        links = []
+        items = []
         if obj.live_url:
-            links.append(f'<a href="{obj.live_url}" target="_blank" style="color:#10b981;font-weight:600;">Live</a>')
+            items.append((obj.live_url, "#10b981", "Live"))
         if obj.repo_url:
-            links.append(f'<a href="{obj.repo_url}" target="_blank" style="color:#6366f1;">Repo</a>')
-        return format_html(" | ".join(links) if links else "—")
+            items.append((obj.repo_url, "#6366f1", "Repo"))
+        if not items:
+            return "—"
+        return format_html_join(
+            " | ",
+            '<a href="{}" target="_blank" rel="noopener noreferrer" style="color:{};font-weight:600;">{}</a>',
+            items,
+        )
     preview_links.short_description = "Links"
 
 

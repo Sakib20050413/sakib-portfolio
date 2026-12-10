@@ -7,19 +7,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
-    "django-insecure-sakib-ai-portfolio-v1-render-canonical-secret-key"
+    "django-insecure-local-dev-change-in-production",
 )
 
-DEBUG = os.environ.get("DEBUG", "True").lower() in ("true", "1", "yes")
+IS_CLOUD = "VERCEL" in os.environ or "RENDER" in os.environ
+if "DEBUG" in os.environ:
+    DEBUG = os.environ.get("DEBUG", "False").lower() in ("true", "1", "yes")
+else:
+    DEBUG = not IS_CLOUD
 
-# Secret admin URL slug from environment variable (defaults to studio-7f3k)
 ADMIN_URL = os.environ.get("ADMIN_URL", "studio-7f3k").strip("/")
 
 ALLOWED_HOSTS = [
     h.strip()
     for h in os.environ.get(
         "ALLOWED_HOSTS",
-        "127.0.0.1,localhost,.onrender.com,.vercel.app"
+        "127.0.0.1,localhost,.vercel.app",
     ).split(",")
     if h.strip()
 ]
@@ -27,7 +30,6 @@ if "*" in ALLOWED_HOSTS or DEBUG:
     ALLOWED_HOSTS = ["*"]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://*.onrender.com",
     "https://*.vercel.app",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
@@ -43,10 +45,10 @@ INSTALLED_APPS = [
     "core",
 ]
 
-# Resilient Cloudinary integration for remote media on ephemeral hosts
 if os.environ.get("CLOUDINARY_URL"):
     try:
-        import cloudinary_storage
+        import cloudinary_storage  # noqa: F401
+
         INSTALLED_APPS.insert(0, "cloudinary_storage")
         INSTALLED_APPS.append("cloudinary")
         DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
@@ -64,9 +66,9 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# Resilient django-axes integration for brute-force login protection
 try:
-    import axes
+    import axes  # noqa: F401
+
     INSTALLED_APPS.append("axes")
     AUTHENTICATION_BACKENDS = [
         "axes.backends.AxesStandaloneBackend",
@@ -99,13 +101,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "portfolio_project.wsgi.application"
 
-# Database Configuration (Neon/Supabase PostgreSQL vs SQLite fallback)
 if os.environ.get("DATABASE_URL"):
     DATABASES = {
         "default": dj_database_url.config(
             conn_max_age=0 if "VERCEL" in os.environ else 600,
             conn_health_checks=True,
-            ssl_require="sslmode=require" in os.environ.get("DATABASE_URL", "")
+            ssl_require="sslmode=require" in os.environ.get("DATABASE_URL", ""),
         )
     }
 elif "VERCEL" in os.environ:
@@ -127,13 +128,11 @@ else:
         }
     }
 
-# Internationalization
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "Asia/Dhaka"
 USE_I18N = True
 USE_TZ = True
 
-# Static files (WhiteNoise — serves static/ and admin assets cleanly on Vercel & Render)
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
@@ -141,14 +140,14 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
 WHITENOISE_USE_FINDERS = True
 WHITENOISE_MAX_AGE = 31536000
 
-# Media files
 MEDIA_URL = "/media/"
 MEDIA_ROOT = Path("/tmp/media") if "VERCEL" in os.environ else (BASE_DIR / "media")
 
-# Email Backend (Console in local debug, SMTP in production)
 EMAIL_BACKEND = os.environ.get(
     "EMAIL_BACKEND",
-    "django.core.mail.backends.console.EmailBackend" if DEBUG else "django.core.mail.backends.smtp.EmailBackend"
+    "django.core.mail.backends.console.EmailBackend"
+    if DEBUG
+    else "django.core.mail.backends.smtp.EmailBackend",
 )
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "smtp.gmail.com")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", 587))
@@ -162,10 +161,16 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = f"/{ADMIN_URL}/login/"
 LOGIN_REDIRECT_URL = f"/{ADMIN_URL}/"
 
-# Production security headers
-if not DEBUG and "RENDER" in os.environ:
-    SECURE_SSL_REDIRECT = True
+# Security defaults
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+X_FRAME_OPTIONS = "DENY"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+
+if not DEBUG and IS_CLOUD:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
-    SECURE_BROWSER_XSS_FILTER = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True

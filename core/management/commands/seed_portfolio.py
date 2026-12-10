@@ -1,25 +1,24 @@
 from django.core.management.base import BaseCommand
 from core.models import (
-    SiteSettings,
     About,
-    SkillGroup,
-    Skill,
-    Project,
-    Experience,
     Certificate,
+    Experience,
+    Project,
+    SiteSettings,
+    Skill,
+    SkillGroup,
 )
 
 
 def run_canonical_seed():
-    """Seeds the database with Sakib's 100% verified, evidence-backed portfolio content."""
-    # 1. Site Settings (Update or Create Singleton)
+    """Populate portfolio records for initial setup or content sync."""
     settings_defaults = {
         "site_name": "sakib.dev",
         "full_name": "Md Najmus Sakib Rahatul",
         "role_title": "Aspiring AI Engineer · Full-Stack Developer",
         "tagline": (
-            "Building production Next.js & Django web platforms, ESP32-S3 embedded signal-processing hardware, "
-            "and automated 3D/video production pipelines."
+            "Building Next.js & Django web applications, ESP32-S3 embedded signal-processing "
+            "hardware, and automated 3D/video pipelines."
         ),
         "hero_photo_url": "/static/img/brand/sakib-portrait.webp",
         "resume_url": "/cv/",
@@ -39,32 +38,30 @@ def run_canonical_seed():
         "credly_url": "",
         "seo_title": "Md Najmus Sakib Rahatul — Aspiring AI Engineer & Full-Stack Developer",
         "seo_description": (
-            "Portfolio of Md Najmus Sakib Rahatul (BAIUST CSE): Full-Stack Next.js 16 & Django 5 web applications, "
-            "ESP32-S3 embedded signal-processing hardware, and automated 3D/video engineering."
+            "Portfolio of Md Najmus Sakib Rahatul (BAIUST CSE): Full-Stack Next.js 16 & Django 5 "
+            "web applications, ESP32-S3 embedded DSP hardware, and automated 3D/video engineering."
         ),
         "theme_toggle_enabled": True,
         "show_exploring_section": True,
-        "exploring_title": "Applied AI & Edge Learning Path",
+        "exploring_title": "Applied AI & Edge Systems",
         "exploring_text": (
-            "Building strong foundations in applied AI engineering—working with Python ML libraries, real-time "
-            "embedded signal processing (512-point FFT & esp-dl on ESP32-S3), and full-stack software architecture."
+            "Working on applied AI fundamentals with Python ML tooling, real-time embedded signal "
+            "processing (512-point FFT and esp-dl on ESP32-S3), and full-stack software architecture."
         ),
     }
     SiteSettings.objects.update_or_create(id=1, defaults=settings_defaults)
 
-    # 2. About Section (Deduplicated All-Rounder Global Positioning — Zero Classroom Framing!)
     about_defaults = {
         "headline": "Shipping full-stack web products, applied AI workflows, and embedded edge systems.",
         "bio_paragraph_1": (
-            "I am an all-rounder software builder and aspiring AI engineer focused on taking products from "
-            "database schema and API design to live cloud deployment. I build production web applications using "
-            "Next.js 16, TypeScript, Django 5, FastAPI, and PostgreSQL/Supabase, alongside real-time ESP32-S3 "
-            "hardware prototypes."
+            "I build software end to end, from database schema and API design to live cloud deployment. "
+            "Most of my web work runs on Next.js 16, TypeScript, Django 5, FastAPI, and PostgreSQL, "
+            "alongside real-time ESP32-S3 hardware prototypes."
         ),
         "bio_paragraph_2": (
-            "Beyond web and embedded systems, I engineer automated 2D/3D video pipelines with Blender Python, "
-            "Skia, and GPU NVENC while advancing in PyTorch and RAG architectures. Open to global remote "
-            "software roles, technical internships, and freelance engineering builds."
+            "Outside web and embedded builds, I write automated 2D/3D video pipelines with Blender Python, "
+            "Skia, and GPU NVENC while digging deeper into PyTorch and RAG systems. Open to remote software "
+            "roles, technical internships, and freelance engineering work."
         ),
         "education": "B.Sc. in CSE · BAIUST, Cumilla (Level 3, Term 2 · Feb 2024 – Feb 2028)",
         "location": "Cumilla / Dhaka, Bangladesh (UTC+6)",
@@ -72,7 +69,6 @@ def run_canonical_seed():
     }
     About.objects.update_or_create(id=1, defaults=about_defaults)
 
-    # 3. Technical Skills (6 Clean Categories, Evidence-Backed Honest Labels)
     SkillGroup.objects.all().delete()
     skill_groups_data = [
         (
@@ -174,24 +170,23 @@ def run_canonical_seed():
             )
     Skill.objects.bulk_create(skill_objs)
 
-    # 4. Featured Projects & Real Case Studies (9 Verified Projects with Real Visuals)
     Project.objects.all().delete()
     projects_data = [
         {
             "title": "Aloron Shop — Full-Stack E-Commerce Platform",
             "slug": "aloron-shop",
             "category": "WEB",
-            "summary": "Production Bengali-first gadget e-commerce store engineered with Next.js 16, Prisma, Supabase PostgreSQL, and automated checkout tests.",
+            "summary": "Bengali-first gadget e-commerce store built with Next.js 16, Prisma, Supabase PostgreSQL, and automated checkout tests.",
             "description": (
-                "Problem & Motivation:\n"
-                "Local F-commerce sellers in Bangladesh rely on manual Messenger threads for orders, causing slow replies, "
-                "inventory errors, and abandoned carts on mobile connections.\n\n"
-                "Role & Architecture:\n"
-                "Sole full-stack developer. Built on Next.js 16 App Router, TypeScript, Tailwind CSS, Framer Motion, Prisma ORM, "
-                "and Supabase PostgreSQL with NextAuth v5 JWT/Google authentication and live Vercel edge deployment.\n\n"
-                "Key Engineering Decisions & Verification:\n"
-                "Implemented instant debounced catalog search, dynamic variant pricing, persistent cart state, bKash/COD checkout "
-                "validation, WhatsApp support handoff, and automated Node/TSX test suites covering checkout and security paths."
+                "Problem:\n"
+                "Many local sellers in Bangladesh manage orders through manual Messenger threads, leading to slow replies, "
+                "stock mismatches, and dropped mobile carts.\n\n"
+                "Architecture:\n"
+                "Built with Next.js 16 App Router, TypeScript, Tailwind CSS, Framer Motion, Prisma ORM, "
+                "and Supabase PostgreSQL with NextAuth v5 JWT/Google sign-in deployed on Vercel.\n\n"
+                "Implementation Details:\n"
+                "Added debounced catalog search, variant pricing, persistent cart state, bKash and COD checkout "
+                "validation, WhatsApp support handoff, and Node/TSX tests covering checkout and security flows."
             ),
             "tech_stack_csv": "Next.js 16, TypeScript, Prisma ORM, Supabase PostgreSQL, NextAuth v5, Tailwind CSS",
             "repo_url": "https://github.com/Sakib20050413/aloron-shop",
@@ -206,17 +201,17 @@ def run_canonical_seed():
             "title": "CodeQuest BD — Interactive Coding & 2D/3D Game LMS",
             "slug": "codequest-bd",
             "category": "WEB",
-            "summary": "Interactive programming learning platform combining in-browser multi-language code execution with 2D/3D rover challenges.",
+            "summary": "Interactive programming learning platform pairing multi-language code execution with 2D/3D rover challenges.",
             "description": (
-                "Problem & Motivation:\n"
-                "Introductory CS students lose momentum when learning loops, conditionals, and data structures through dry "
-                "text-only terminals without visual feedback.\n\n"
-                "Role & Architecture:\n"
-                "Sole full-stack architect. Engineered with Django 5, HTML5 Canvas, Three.js, Tailwind CSS, "
-                "and sandboxed cloud compiler APIs (Judge0 / Piston) with live AST-checked challenges and QR-verifiable certificates.\n\n"
-                "Key Engineering Decisions:\n"
-                "Separated client-side 60fps simulation rendering from sandboxed backend code execution, supporting Python, C, "
-                "C++, JavaScript, and web tracks alongside an instructor CRUD curriculum portal."
+                "Problem:\n"
+                "Beginners learning loops, conditionals, and data structures often lose interest working only in "
+                "text terminals without visual feedback.\n\n"
+                "Architecture:\n"
+                "Built with Django 5, HTML5 Canvas, Three.js, Tailwind CSS, and sandboxed compiler APIs "
+                "(Judge0 / Piston), with AST-checked challenges and QR-verifiable completion certificates.\n\n"
+                "Implementation Details:\n"
+                "Separated client-side 60fps simulation rendering from remote code execution across Python, C, "
+                "C++, JavaScript, and web tracks, along with an instructor CRUD dashboard."
             ),
             "tech_stack_csv": "Django 5, Python, Three.js, HTML5 Canvas, Tailwind CSS, Piston API",
             "repo_url": "https://github.com/Sakib20050413/codequest-bd",
@@ -231,17 +226,17 @@ def run_canonical_seed():
             "title": "BAIUST Campus Lost & Found",
             "slug": "campus-lost-and-found",
             "category": "WEB",
-            "summary": "Centralized university recovery portal with student verification and a 4-factor weighted matching engine across 14 campus zones.",
+            "summary": "University item recovery portal with student verification and a 4-factor weighted matching engine across 14 campus zones.",
             "description": (
-                "Problem & Motivation:\n"
-                "Fragmented posts across unofficial university Facebook groups left misplaced ID cards, calculators, and lab "
-                "gear unclaimed across 14 BAIUST campus zones.\n\n"
+                "Problem:\n"
+                "Scattered posts in campus Facebook groups left lost ID cards, calculators, and lab equipment "
+                "hard to match across 14 BAIUST zones.\n\n"
                 "Role & Architecture:\n"
-                "Team Leader (3-member engineering squad, BAIUST Computer Club Django Program). Built with Django 5 MVT, Supabase PostgreSQL "
-                "(with resilient serverless SQLite fallback), WhiteNoise, and Bootstrap 5.\n\n"
-                "Key Engineering Decisions:\n"
-                "Engineered a 0–100% multi-factor matching heuristic scoring item category (30%), campus zone (25%), date "
-                "proximity (15%), and keyword similarity (30%), combined with custody verification and private claim handoffs."
+                "Team Leader for a 3-member student group in the BAIUST Computer Club Django Program. Built on "
+                "Django 5 MVT, Supabase PostgreSQL (with SQLite fallback), WhiteNoise, and Bootstrap 5.\n\n"
+                "Implementation Details:\n"
+                "Wrote a 0–100% matching score weighting item category (30%), campus zone (25%), date proximity "
+                "(15%), and keyword overlap (30%), alongside custody checks and private claim handoffs."
             ),
             "tech_stack_csv": "Python, Django 5, PostgreSQL, Supabase, WhiteNoise, JavaScript",
             "repo_url": "https://github.com/Sakib20050413/baiust-campus-lost-and-found",
@@ -256,17 +251,17 @@ def run_canonical_seed():
             "title": "Automated AI Video & 3D Motion Pipeline",
             "slug": "ai-video-3d-motion-pipeline",
             "category": "VIDEO_3D",
-            "summary": "Automated Python, Blender 5.3, Skia & NVENC studio pipeline producing broadcast-loudness 1080p videos.",
+            "summary": "Python, Blender 5.3, Skia & NVENC render pipeline producing loudness-normalized 1080p videos.",
             "description": (
-                "Problem & Motivation:\n"
-                "Manual short-form and documentary video editing slows down publishing when running multiple visual channels.\n\n"
-                "Role & Architecture:\n"
-                "Sole architect. Engineered a local Python + Node.js render orchestrator combining headless Blender 5.3 Eevee/Cycles "
-                "scenes, Skia 2D procedural motion graphics, faster-whisper word-level caption alignment, and GTX 1060 h264_nvenc "
-                "hardware encoding.\n\n"
-                "Key Engineering Decisions & Verified Outputs:\n"
-                "Enforced BT.709 color-range integrity, broadcast -14/-16 LUFS audio mastering with background ducking, automated "
-                "visual/black-frame QA gates, and YouTube/Facebook Graph API publishing across live channels."
+                "Problem:\n"
+                "Manual short-form and explainer video editing creates a major bottleneck when maintaining regular "
+                "publishing schedules.\n\n"
+                "Architecture:\n"
+                "Local Python and Node.js render orchestrator combining headless Blender 5.3 Eevee/Cycles scenes, "
+                "Skia 2D motion graphics, faster-whisper word-level caption timing, and GTX 1060 h264_nvenc encoding.\n\n"
+                "Implementation Details:\n"
+                "Added BT.709 color checks, -14/-16 LUFS audio mastering with background ducking, automated "
+                "black-frame/visual checks, and YouTube/Facebook Graph API upload scripts."
             ),
             "tech_stack_csv": "Python, Blender 5.3, Skia 2D, FFmpeg h264_nvenc, faster-whisper, Node.js",
             "repo_url": "https://github.com/Sakib20050413",
@@ -281,18 +276,18 @@ def run_canonical_seed():
             "title": "StormNet-Nano — IoT Rural Lightning Early Warning Box",
             "slug": "iot-rural-lightning-early-warning",
             "category": "EMBEDDED",
-            "summary": "Off-grid ESP32-S3 telemetry station fusing AS3935 RF strike sensing, optical/pressure drops, SIM800L GSM SMS & Bangla voice alerts.",
+            "summary": "Off-grid ESP32-S3 telemetry station combining AS3935 RF strike sensing, optical/pressure drops, SIM800L GSM SMS & Bangla voice alerts.",
             "description": (
-                "Problem & Motivation:\n"
-                "Sudden cloud-to-ground lightning strikes cause preventable casualties among rural farmers working in open "
-                "agricultural fields across Bangladesh without localized alerts.\n\n"
-                "Role & Hardware Architecture (Team Lead — Embedded Edge Systems):\n"
-                "Team Leader working under Supervisor Arifur Rahaman. Designed around an ESP32-S3 N16R8 fusing I2C sensors "
-                "(BH1750 optical darkening, MLX90614 sky IR, BMP280 barometric drop, AHT20, SH1106 OLED) with an AS3935 RF "
+                "Problem:\n"
+                "Sudden cloud-to-ground lightning strikes pose serious danger to farmers working in open fields "
+                "across rural Bangladesh without localized warnings.\n\n"
+                "Role & Hardware Architecture:\n"
+                "Team Leader under Supervisor Arifur Rahaman. Built around an ESP32-S3 N16R8 fusing I2C sensors "
+                "(BH1750 light level, MLX90614 sky IR, BMP280 pressure, AHT20, SH1106 OLED) with an AS3935 RF "
                 "lightning detector (IRQ GPIO 4), MAX98357A I2S 3W Bangla voice alert, and SIM800L GSM SMS uplink.\n\n"
                 "Constraints & Current Status:\n"
-                "Dual LM2596S buck rails (5.00V logic + 4.10V high-current GSM burst) with KiCad schematic work and esp-dl "
-                "4-class risk fusion under active prototype testing."
+                "Uses dual LM2596S buck rails (5.00V logic + 4.10V high-current GSM burst), KiCad schematics, "
+                "and esp-dl 4-class risk fusion currently in prototype testing."
             ),
             "tech_stack_csv": "ESP32-S3 N16R8, AS3935 RF, BMP280, BH1750, SIM800L GSM, MAX98357A, esp-dl, KiCad",
             "repo_url": "https://github.com/Sakib20050413/IoT-Rural-Lightning-Early-Warning-System",
@@ -307,18 +302,18 @@ def run_canonical_seed():
             "title": "Bio-Acoustic Mosquito Vector Trap (WingBeat-TinyNet)",
             "slug": "bio-acoustic-mosquito-trap",
             "category": "EMBEDDED",
-            "summary": "Target-selective ESP32-S3 smart trap executing 512-point Hann-windowed Radix-2 FFT via I2S DMA to isolate mosquito wingbeats.",
+            "summary": "Target-selective ESP32-S3 smart trap running a 512-point Hann-windowed Radix-2 FFT via I2S DMA to isolate mosquito wingbeats.",
             "description": (
-                "Problem & Motivation:\n"
-                "Broad-spectrum chemical pesticides harm beneficial pollinators and drive insecticide resistance in residential "
-                "and agricultural ecosystems.\n\n"
-                "Role & Hardware Architecture (Team Lead — Acoustic DSP & TinyML):\n"
-                "Team Leader under Supervisor Md. Fahim Kabir Chowdhury. Captures 16 kHz audio via an INMP441 MEMS I2S "
-                "microphone (GPIO 4/5/6) with DMA into an ESP32-S3 running a 512-point Hann-windowed Radix-2 FFT to inspect "
-                "the 350–620 Hz female wingbeat fundamental and H2/H1 harmonic ratio.\n\n"
-                "Engineering Decisions & Constraints:\n"
-                "Pairs acoustic screening with 6x 395nm phototropic UV LEDs, dual LM393 IR optical entry gates (GPIO 10/14), "
-                "and selective fan relay actuation (GPIO 13) to avoid capturing non-target insects. Currently in lab research phase."
+                "Problem:\n"
+                "Broad-spectrum chemical pesticides harm pollinators and accelerate insecticide resistance in "
+                "residential and farming areas.\n\n"
+                "Role & Hardware Architecture:\n"
+                "Team Leader under Supervisor Md. Fahim Kabir Chowdhury. Samples 16 kHz audio from an INMP441 MEMS "
+                "I2S mic (GPIO 4/5/6) via DMA into an ESP32-S3 executing a 512-point Hann-windowed Radix-2 FFT to "
+                "measure the 350–620 Hz female wingbeat fundamental and H2/H1 harmonic ratio.\n\n"
+                "Constraints & Current Status:\n"
+                "Combines acoustic screening with 6x 395nm UV LEDs, dual LM393 IR optical entry gates (GPIO 10/14), "
+                "and selective fan relay control (GPIO 13) to avoid trapping non-target insects. Currently in lab testing."
             ),
             "tech_stack_csv": "ESP32-S3, C++, INMP441 I2S DMA, 512-Pt FFT, 395nm UV, LM393 IR, TinyML",
             "repo_url": "https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap",
@@ -333,13 +328,13 @@ def run_canonical_seed():
             "title": "SmartSpend — Personal Expense & Budget Analytics",
             "slug": "smartspend",
             "category": "WEB",
-            "summary": "Full-stack Django expense ledger with category ceiling tracking and responsive Chart.js spending visualizations.",
+            "summary": "Django expense ledger with monthly category budgets and interactive Chart.js spending breakdowns.",
             "description": (
-                "Problem & Motivation:\n"
-                "Students and freelancers lose visibility into monthly cashflow when expense records are scattered across notes.\n\n"
-                "Architecture & Implementation:\n"
-                "Built a clean Django financial tracking portal with authenticated ledgers, category budget thresholds, "
-                "automated balance rollups, and interactive Chart.js visual breakdowns deployed live on Vercel."
+                "Problem:\n"
+                "Students and freelancers often lose track of monthly spending when expenses stay scattered across notes.\n\n"
+                "Implementation:\n"
+                "Built a Django budget tracker with authenticated ledgers, category limits, automated balance rollups, "
+                "and Chart.js breakdowns deployed on Vercel."
             ),
             "tech_stack_csv": "Python, Django, Chart.js, SQLite, Bootstrap 5",
             "repo_url": "https://github.com/Sakib20050413/smartspend_core",
@@ -354,14 +349,14 @@ def run_canonical_seed():
             "title": "CoWork API — Multi-Tenant Booking Engine",
             "slug": "cowork-api",
             "category": "WEB",
-            "summary": "Containerized FastAPI microservice enforcing multi-tenant isolation, JWT refresh rotation, and conflict-free room bookings.",
+            "summary": "Containerized FastAPI service with multi-tenant isolation, JWT refresh rotation, and conflict-free room bookings.",
             "description": (
-                "Problem & Motivation:\n"
-                "Shared workspace platforms face double-booking race conditions and cross-tenant data leakage without strict "
-                "API-layer scoping.\n\n"
-                "Architecture & Implementation:\n"
-                "Engineered a Dockerized FastAPI + SQLAlchemy + PostgreSQL REST backend with organization-scoped queries, "
-                "role-based access control (RBAC), HS256 JWT token rotation, and automated Pytest suite coverage."
+                "Problem:\n"
+                "Shared workspace platforms face double-booking race conditions and cross-tenant data leaks without "
+                "strict query scoping at the API layer.\n\n"
+                "Implementation:\n"
+                "Built a Dockerized FastAPI + SQLAlchemy + PostgreSQL REST backend with organization-scoped queries, "
+                "role-based access control (RBAC), HS256 JWT token rotation, and Pytest integration tests."
             ),
             "tech_stack_csv": "Python 3.11, FastAPI, SQLAlchemy, PostgreSQL, Docker, JWT, Pytest",
             "repo_url": "https://github.com/Sakib20050413/ICT_Fest_Hackathon_Preliminary",
@@ -376,12 +371,12 @@ def run_canonical_seed():
             "title": "Library Management System",
             "slug": "library-management-system",
             "category": "WEB",
-            "summary": "Relational Django cataloging and circulation system automating borrowing quotas, return dates, and overdue fines.",
+            "summary": "Relational Django cataloging and circulation portal managing borrowing quotas, return dates, and overdue fines.",
             "description": (
-                "Problem & Motivation:\n"
-                "Manual paper logs and spreadsheets introduce overdue calculation errors and slow book lookups.\n\n"
-                "Architecture & Implementation:\n"
-                "Built a structured Django circulation portal managing book inventory, member quotas, overdue fine logic, "
+                "Problem:\n"
+                "Paper logs and manual spreadsheets make book searches slow and introduce overdue fine errors.\n\n"
+                "Implementation:\n"
+                "Built a Django circulation system handling book inventory, member quotas, overdue fine calculations, "
                 "and indexed catalog search."
             ),
             "tech_stack_csv": "Python, Django, Relational DB, HTML5, CSS3, JavaScript",
@@ -397,7 +392,6 @@ def run_canonical_seed():
 
     Project.objects.bulk_create([Project(**p_data) for p_data in projects_data])
 
-    # 5. Experience, Leadership & Education Timeline (Synced with LinkedIn)
     Experience.objects.all().delete()
     experiences_data = [
         (
@@ -405,8 +399,8 @@ def run_canonical_seed():
             "BAIUST Computer Club (10th Panel)",
             "May 2026 – Present",
             (
-                "Leading a 3-member student engineering team architecting production Django web applications "
-                "(BAIUST Campus Lost & Found), overseeing PostgreSQL schema design, Git branch workflows, and cloud deploys."
+                "Leading a 3-member student team building the BAIUST Campus Lost & Found Django web app, "
+                "covering PostgreSQL schema design, Git branch workflows, and cloud deployments."
             ),
             "Full-Stack Lead",
             1,
@@ -416,7 +410,7 @@ def run_canonical_seed():
             "BAIUST Hardware & Edge AI Research Team",
             "2026 – Present",
             (
-                "Coordinating dual embedded hardware-software prototypes (StormNet-Nano lightning warning box and "
+                "Coordinating two embedded hardware-software prototypes (StormNet-Nano lightning warning box and "
                 "WingBeat-TinyNet 512-pt FFT mosquito trap) on ESP32-S3 microcontrollers with KiCad schematics."
             ),
             "Hardware & Edge AI",
@@ -427,9 +421,9 @@ def run_canonical_seed():
             "BAIUST Computer Club",
             "Jul 2026",
             (
-                "Coordinated event operations, technical logistics, and cross-team execution for BAIUST CSE Spring Fest 2026."
+                "Supported event operations, technical logistics, and coordination during BAIUST CSE Spring Fest 2026."
             ),
-            "Verified on LinkedIn",
+            "Event Volunteer",
             3,
         ),
         (
@@ -437,8 +431,7 @@ def run_canonical_seed():
             "Internshala",
             "2026 – Present",
             (
-                "Selected for university campus student leadership outreach, connecting CSE students with technical "
-                "skill workshops and internship opportunities."
+                "Campus student outreach representative sharing technical workshops and internship listings with CSE peers."
             ),
             "Campus Leadership",
             4,
@@ -448,7 +441,7 @@ def run_canonical_seed():
             "Bangladesh Army International University of Science and Technology (BAIUST), Cumilla",
             "Feb 2024 – Feb 2028",
             (
-                "Level 3, Term 2 undergraduate (ID: 1119003, 19th Batch). Completed coursework in Web Technologies, "
+                "Level 3, Term 2 undergraduate (ID: 1119003, 19th Batch). Coursework includes Web Technologies, "
                 "Data Communication, Microprocessors & Embedded Systems, DBMS, Algorithms, OS, and OOP."
             ),
             "Level 3 · Term 2",
@@ -469,12 +462,11 @@ def run_canonical_seed():
         for role, org, period, desc, badge, ord_num in experiences_data
     ])
 
-    # 6. Verified Ready Certificates ONLY (Zero In-Progress / Unverified Filler!)
     Certificate.objects.all().delete()
     certificates_data = [
         (
             "Certificate of Appreciation — Volunteer (CSE Spring Fest 2026)",
-            "BAIUST (Verified on LinkedIn)",
+            "BAIUST",
             "Issued Jul 2026",
             "LinkedIn Treasury #949028609",
             "https://www.linkedin.com/in/md-najmus-sakib-rahatul-559a85285/overlay/Certifications/949028609/treasury/?profileId=ACoAAEVkdNUBPvaLr_e0vMEZH9pVOIQ1gMrADeY",
@@ -497,8 +489,8 @@ def run_canonical_seed():
 
 
 class Command(BaseCommand):
-    help = "Seeds the database with Sakib's canonical, 100% verified portfolio content."
+    help = "Seed portfolio settings, skills, projects, timeline, and certificates."
 
     def handle(self, *args, **options):
         run_canonical_seed()
-        self.stdout.write(self.style.SUCCESS("Canonical portfolio content seeded successfully!"))
+        self.stdout.write(self.style.SUCCESS("Portfolio data seeded."))

@@ -1,21 +1,4 @@
-/* ==========================================================================
-   SAKIB.DEV — Unified Rigged 3D Studio + Capturable Physics Engine (v6.0)
-   1) Canvas #1 (#heroAvatarCanvas inside fixed #characterStageWrap):
-      - Loads unified Blender 5.3 rigged GLB (/static/models/sakib_studio_3d.glb?v=60)
-      - 3-Pose State-Driven Arm Animation FSM:
-          Pose 1 (Hero): Calm idle breathing & eye-tracking (ZERO typing!)
-          Pose 2 (About): Grounded in ergonomic swivel chair, hands on armrests (ZERO typing!)
-          Pose 3 (What I Do): Smoothly glides hands strictly ONTO mechanical keycaps & types!
-      - Expressive Facial Micro-Animations (MouthPivot hover smile, BrowPivot focus/lift,
-        EyePivot cursor/code tracking, natural double-blink EyelidPivot)
-      - Dual Baked Procedural Floor Contact Shadows (Chair + Desk) -> ZERO floating in Cream Mode!
-      - Precision Mobile Hero upper-framing (ZERO head-vs-name overlap) + Mobile Seated Desk
-      - Offscreen WebGL rAF pause for cool 60fps mobile performance
-   2) Canvas #2 (#techSpheresCanvas):
-      - Magnetic-Inspect Raycast Physics (ZERO runaway cursor blast!)
-      - Hover slows sphere, scales 1.18x, rotates emblem toward camera & shows live explainer tooltip
-      - Click/tap captures & locks sphere + dispatches `sakib:techSelect` to Verified Stack below
-   ========================================================================== */
+// Three.js scene controller for the character workstation and tech stack spheres.
 
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -41,7 +24,7 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-// Build soft multi-lobe floor AO contact shadow texture (prevents Light/Cream Mode floating!)
+// Procedural floor contact shadow texture for chair casters and desk feet.
 function makeContactShadowTexture(mode) {
   const c = document.createElement("canvas");
   c.width = 512;
@@ -65,18 +48,14 @@ function makeContactShadowTexture(mode) {
   }
 
   if (mode === "chair") {
-    // Broad soft under-chair ambient shadow
     softEllipse(256, 250, 175, 170, 0.42);
-    // 5 subtle star-caster anchor lobes
     for (let i = 0; i < 5; i++) {
       const ang = ((i * 72 + 18) * Math.PI) / 180;
       softEllipse(256 + Math.cos(ang) * 104, 246 - Math.sin(ang) * 104, 34, 34, 0.34);
     }
-    // 2 sneaker footprint shadows slightly forward (+Z in Three.js -> +Y on canvas)
     softEllipse(205, 412, 46, 58, 0.38);
     softEllipse(307, 412, 46, 58, 0.38);
   } else {
-    // Broad soft under-desk ambient shadow + left/right sled feet shadows
     softEllipse(256, 256, 232, 148, 0.24);
     softEllipse(72, 256, 36, 175, 0.42);
     softEllipse(440, 256, 36, 175, 0.42);
@@ -87,9 +66,7 @@ function makeContactShadowTexture(mode) {
   return tex;
 }
 
-// ============================================================================
-// CANVAS #1: UNIFIED RIGGED 3D SAKIB CHARACTER + 3-POSE FSM & GROUNDED CHAIR
-// ============================================================================
+// Character and workstation scene
 function initRiggedCharacterStage() {
   const wrap = document.getElementById("characterStageWrap");
   const canvas = document.getElementById("heroAvatarCanvas");
@@ -110,7 +87,6 @@ function initRiggedCharacterStage() {
 
   const scene = new THREE.Scene();
 
-  // Procedural studio reflection environment (disposed immediately after bake to save RAM!)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new RoomEnvironment();
   const envTex = pmrem.fromScene(envScene, 0.04).texture;
@@ -134,7 +110,7 @@ function initRiggedCharacterStage() {
   resize();
   window.addEventListener("resize", resize);
 
-  // Studio 3-Point + Hair Rim + Flickering Monitor Screen Light
+  // Lighting rig
   const hemiLight = new THREE.HemisphereLight(0xf3f7ff, 0x161822, 0.42);
   scene.add(hemiLight);
 
@@ -153,17 +129,15 @@ function initRiggedCharacterStage() {
   rimSlate.position.set(-2.2, 2.1, -1.4);
   scene.add(rimSlate);
 
-  // Dedicated Top-Back Hair Rim Light (crisp separation against Obsidian Dark #07080C)
   const hairLight = new THREE.PointLight(0xc2dcfa, 0.0, 12, 1.5);
   hairLight.position.set(0.0, 2.95, -1.25);
   scene.add(hairLight);
 
-  // Flickering Monitor Screen Light illuminating Sakib's face while typing
   const screenLight = new THREE.PointLight(0xff7d47, 0.0, 6.5, 1.8);
   screenLight.position.set(0.02, 1.36, 0.68);
   scene.add(screenLight);
 
-  // Subtle spatial studio motes
+  // Ambient dust particles
   const pCount = isMobileInit ? 26 : 56;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {
@@ -182,7 +156,6 @@ function initRiggedCharacterStage() {
   const dust = new THREE.Points(pGeo, pMat);
   scene.add(dust);
 
-  // Ground Contact Shadow Materials (stronger grounding in Warm Cream Day Mode!)
   const chairShadowMat = new THREE.MeshBasicMaterial({
     map: makeContactShadowTexture("chair"),
     transparent: true,
@@ -196,7 +169,6 @@ function initRiggedCharacterStage() {
     depthWrite: false,
   });
 
-  // Real-time directional shadow catcher plane flush at Y = 0.0005
   const floorCatcherMat = new THREE.ShadowMaterial({ opacity: 0.14 });
   const floorCatcher = new THREE.Mesh(new THREE.PlaneGeometry(5.5, 5.5), floorCatcherMat);
   floorCatcher.rotation.x = -Math.PI / 2;
@@ -219,9 +191,6 @@ function initRiggedCharacterStage() {
     attributeFilter: ["data-theme"],
   });
 
-  // --------------------------------------------------------------------------
-  // LOAD UNIFIED RIGGED BLENDER 5.3 GLB & MAP ARMATURE BONES + RIG PIVOTS
-  // --------------------------------------------------------------------------
   const stageRoot = new THREE.Group();
   stageRoot.add(floorCatcher);
   scene.add(stageRoot);
@@ -246,7 +215,6 @@ function initRiggedCharacterStage() {
   let lidBaseX = { L: -0.24, R: -0.24 };
   let deskBaseY = 0;
 
-  // Dynamic glowing IDE screen CanvasTexture
   function makeCodeScreenTexture() {
     const c = document.createElement("canvas");
     c.width = 512;
@@ -284,7 +252,7 @@ function initRiggedCharacterStage() {
 
   const loader = new GLTFLoader();
   loader.load(
-    "/static/models/sakib_studio_3d.glb?v=60",
+    "/static/models/avatar_scene.glb?v=20261211",
     (gltf) => {
       const rootObj = gltf.scene;
       rootObj.traverse((node) => {
@@ -326,7 +294,6 @@ function initRiggedCharacterStage() {
         });
       }
 
-      // Attach procedural AO floor contact shadow planes right onto Chair & Desk!
       if (chairGroup) {
         const cShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 1.48), chairShadowMat);
         cShadow.rotation.x = -Math.PI / 2;
@@ -352,13 +319,11 @@ function initRiggedCharacterStage() {
     },
     undefined,
     (err) => {
-      console.error("Failed loading sakib_studio_3d.glb:", err);
+      console.error("Failed to load avatar_scene.glb:", err);
     }
   );
 
-  // --------------------------------------------------------------------------
-  // CURSOR & TOUCH TRACKING + EXPRESSIVE FACE HOVER STATE
-  // --------------------------------------------------------------------------
+  // Pointer and touch tracking
   const targetMouse = { x: 0, y: 0 };
   const curMouse = { x: 0, y: 0 };
   let isHoveringFace = false;
@@ -384,19 +349,16 @@ function initRiggedCharacterStage() {
     setTimeout(() => { targetMouse.x = 0; targetMouse.y = 0; }, 1600);
   });
 
-  // Natural Blinking State Machine (every 2.8–5.2s + occasional double-blink)
   let nextBlinkAt = 2.2;
   let blinkElapsed = -1;
   let doubleBlinkQueued = false;
 
-  // Monitor Flicker Glow State
   let screenFlickerTarget = 1.0;
   let screenFlickerVal = 1.0;
   setInterval(() => {
     screenFlickerTarget = 0.68 + Math.random() * 0.72;
   }, 190);
 
-  // DOM References
   const heroLeft = document.getElementById("heroLeftFlank");
   const heroRight = document.getElementById("heroRightFlank");
   const heroControls = document.querySelector(".hero-bottom-controls");
@@ -412,7 +374,7 @@ function initRiggedCharacterStage() {
   function startStageLoop() {
     if (stageRunning || document.hidden) return;
     stageRunning = true;
-    clock.getDelta(); // reset delta after pause so no jump!
+    clock.getDelta();
     stageRaf = requestAnimationFrame(animate);
   }
 
@@ -434,7 +396,6 @@ function initRiggedCharacterStage() {
     const dt = Math.min(0.05, clock.getDelta());
     const t = clock.elapsedTime;
 
-    // 1. Measure Exact Scroll Progress across Hero -> About -> What I Do -> Career
     const sy = window.scrollY;
     const vh = Math.max(1, window.innerHeight);
     const isDesktop = window.innerWidth >= 1024;
@@ -452,7 +413,6 @@ function initRiggedCharacterStage() {
     const sDesk = smoothstep(0, 1, pDesk);
     const sExit = smoothstep(0, 1, pExit);
 
-    // 2. Synchronize Fixed Wrapper Slide-Out + Mobile 3-Act Continuity
     let mobileDeskMix = 0;
     let stageVisibleAlpha = 1;
     if (isDesktop) {
@@ -472,7 +432,6 @@ function initRiggedCharacterStage() {
       wrap.style.transform = `translate3d(0, ${mobShiftY.toFixed(1)}vh, 0)`;
       wrap.style.opacity = stageVisibleAlpha.toFixed(3);
 
-      // Clean soft fade at mobile Hero lower chest so sweater hem melts above hero title!
       if (isMobile && mobileDeskMix < 0.12) {
         wrap.style.maskImage = "linear-gradient(to bottom, #000 54%, transparent 68%)";
         wrap.style.webkitMaskImage = "linear-gradient(to bottom, #000 54%, transparent 68%)";
@@ -482,7 +441,6 @@ function initRiggedCharacterStage() {
       }
     }
 
-    // Offscreen GPU pause once 3D character is cleanly hidden past #whatido!
     if (stageVisibleAlpha <= 0.005 && modelLoaded) {
       stopStageLoop();
       return;
@@ -495,7 +453,7 @@ function initRiggedCharacterStage() {
       return;
     }
 
-    // 3. Dramatic Studio Lights Intro Ramp-Up (Calibrated so hair stays rich charcoal & face never blows out!)
+    // Light fade-in after model load
     if (modelLoaded && introTimer < 1.5) {
       introTimer = Math.min(1.5, introTimer + dt);
       const k = smoothstep(0, 1.5, introTimer);
@@ -513,7 +471,6 @@ function initRiggedCharacterStage() {
     curMouse.x = lerp(curMouse.x, targetMouse.x, 0.085);
     curMouse.y = lerp(curMouse.y, targetMouse.y, 0.085);
 
-    // Hero overlay scroll fade
     if (heroLeft && heroRight) {
       const heroFade = clamp(1 - pAbout * 2.1, 0, 1);
       const shiftY = pAbout * 72;
@@ -534,7 +491,7 @@ function initRiggedCharacterStage() {
       heroRim.style.transform = `translate(calc(-50% + ${rimX.toFixed(1)}vw), -50%) scale(${rimScale.toFixed(3)})`;
     }
 
-    // 4. Precision Desktop & Mobile Camera Choreography (ZERO Mobile Head Overlap!)
+    // Camera framing per viewport and scroll position
     if (isDesktop) {
       const camX = lerp(lerp(0.0, 0.76, sAbout), -1.32, sDesk);
       const camY = lerp(lerp(1.74, 1.56, sAbout), 1.66, sDesk);
@@ -550,8 +507,6 @@ function initRiggedCharacterStage() {
       stageRoot.rotation.y = lerp(lerp(0.0, 0.34, sAbout), 0.46, sDesk);
       stageRoot.position.y = Math.sin(t * 1.4) * 0.008 * (1 - sAbout);
     } else {
-      // Mobile Hero: character bust sits cleanly in upper 10%..55% of viewport; bottom 45% clear for name!
-      // Mobile Desk (#whatido): 3/4 seated workstation with full hair, chair & contact shadow visible!
       const mCamX = lerp(0.0, -1.96, mobileDeskMix);
       const mCamY = lerp(isMobile ? 1.52 : 1.64, 1.76, mobileDeskMix);
       const mCamZ = lerp(isMobile ? 4.55 : 3.45, isMobile ? 5.88 : 4.55, mobileDeskMix);
@@ -567,7 +522,6 @@ function initRiggedCharacterStage() {
       stageRoot.position.y = Math.sin(t * 1.4) * 0.008 * (1 - mobileDeskMix);
     }
 
-    // 5. Grounded Chair, Seated Lower Body & Glowing Workstation Visibility
     const deskReveal = isDesktop ? smoothstep(0.18, 0.78, sDesk) : mobileDeskMix;
     const chairReveal = isDesktop ? Math.max(smoothstep(0.06, 0.36, sAbout), deskReveal) : mobileDeskMix;
     if (deskGroup) {
@@ -594,12 +548,8 @@ function initRiggedCharacterStage() {
     rimWarm.position.y = 2.2 + curMouse.y * 0.55;
     rimSlate.position.x = -2.2 + curMouse.x * 0.45;
 
-    // 6. STATE-DRIVEN 3-POSE ARM ANIMATION FSM + EXPRESSIVE FACE MICRO-ANIMATIONS!
+    // Rigged pose transitions (idle -> seated armrests -> desk typing)
     if (modelLoaded) {
-      // Exact FSM Blends:
-      //   Hero (typeBlend=0, armRestBlend=0): Calm relaxed arms, ZERO typing!
-      //   About (armRestBlend -> 1, typeBlend=0): Hands resting calmly on armrests, ZERO typing!
-      //   What I Do (typeBlend -> 1): Hands glide strictly ONTO mechanical keycaps & type!
       const typeBlend = smoothstep(0.45, 0.86, deskReveal);
       const armRestBlend = isDesktop ? smoothstep(0.08, 0.44, sAbout) * (1 - typeBlend) : 0;
 
@@ -608,7 +558,6 @@ function initRiggedCharacterStage() {
         torsoPivot.rotation.x = leanX + Math.sin(t * 1.55) * 0.009;
       }
 
-      // Smooth 3D Head Tracking & Section-Aware Micro-Tilt
       if (neckHead) {
         const trackWeight = 1 - deskReveal * 0.85;
         const aboutTurn = isDesktop ? 0.10 * sAbout * (1 - sDesk) : 0;
@@ -620,7 +569,6 @@ function initRiggedCharacterStage() {
         neckHead.rotation.z = lerp(neckHead.rotation.z, targetHeadZ, 0.08);
       }
 
-      // 3D Eyeball Tracking (cursor on Hero/About, scanning code on Monitor at Desk!)
       if (eyeL && eyeR) {
         const scanX = deskReveal * Math.sin(t * 2.3) * 0.13;
         const targetEyeY = lerp(curMouse.x * 0.34, scanX, deskReveal);
@@ -631,7 +579,6 @@ function initRiggedCharacterStage() {
         eyeR.rotation.x = lerp(eyeR.rotation.x, targetEyeX, 0.18);
       }
 
-      // Natural Blinking
       if (lidL && lidR) {
         if (blinkElapsed < 0 && t >= nextBlinkAt) {
           blinkElapsed = 0;
@@ -658,7 +605,6 @@ function initRiggedCharacterStage() {
         lidR.rotation.x = lidAngle;
       }
 
-      // Expressive Asymmetric Eyebrows (warm hover lift vs focused coding furrow)
       if (browL && browR) {
         const targetBrow = isHoveringFace ? 0.026 : -0.005 * typeBlend;
         browLift = lerp(browLift, targetBrow, 0.12);
@@ -668,7 +614,6 @@ function initRiggedCharacterStage() {
         browR.rotation.z = lerp(browR.rotation.z,  0.05 * typeBlend, 0.1);
       }
 
-      // Expressive Dynamic Smile (MouthPivot warms up on hover, focuses subtly while coding)
       if (mouthPivot) {
         const targetSmile = isHoveringFace ? 1.0 : lerp(0.32, 0.04, typeBlend);
         smileAmt = lerp(smileAmt, targetSmile, 0.08);
@@ -676,11 +621,7 @@ function initRiggedCharacterStage() {
         mouthPivot.rotation.x = -smileAmt * 0.12;
       }
 
-      // 3-Pose Smooth Articulated Arm Rig (Exact Blender-Verified World Keycap Alignment!)
       if (shoulderL && shoulderR && forearmL && forearmR) {
-        // Pose 1 (Hero Idle):      sh=(+0.04, 0, ±0.05),   fa=(-0.20, 0, ∓0.05),  hd=(+0.04, 0, 0)
-        // Pose 2 (About Armrest):  sh=(+0.08, 0, ±0.06),   fa=(-1.45, 0, ∓0.04),  hd=(+0.06, 0, ±0.05)
-        // Pose 3 (Desk Keycaps):   sh=(-0.56, ∓0.14, ∓0.14), fa=(-0.98, 0, ∓0.34), hd=(-0.06, 0, ±0.28)
         const baseShX = lerp(0.04, 0.08, armRestBlend);
         const baseShZ = lerp(0.05, 0.06, armRestBlend);
         const baseFaX = lerp(-0.20, -1.45, armRestBlend);
@@ -688,7 +629,6 @@ function initRiggedCharacterStage() {
         const baseHdX = lerp(0.04, 0.06, armRestBlend);
         const baseHdZ = lerp(0.0, 0.05, armRestBlend);
 
-        // Crisp on-keycap micro-tap ONLY when typeBlend > 0 (0.000 on Hero & About!)
         const tapL = Math.sin(t * 10.5) * 0.022 * typeBlend;
         const tapR = Math.sin(t * 10.5 + Math.PI) * 0.022 * typeBlend;
         const microBreath = Math.sin(t * 1.55) * 0.008 * (1 - typeBlend);
@@ -737,11 +677,7 @@ function initRiggedCharacterStage() {
   startStageLoop();
 }
 
-// ============================================================================
-// CANVAS #2: CAPTURABLE MAGNETIC-INSPECT 3D PORCELAIN TECH SPHERES
-// (Zero runaway cursor repulsion! Hover slows & faces emblem forward + live
-//  tooltip; click/tap captures & filters Verified Stack below!)
-// ============================================================================
+// Interactive tech spheres canvas
 function initTechSpheresArena() {
   const canvas = document.getElementById("techSpheresCanvas");
   if (!canvas) return;
@@ -772,7 +708,6 @@ function initTechSpheresArena() {
   resize();
   window.addEventListener("resize", resize);
 
-  // Studio Porcelain Lighting
   scene.add(new THREE.AmbientLight(0xffffff, 1.16));
   const spotKey = new THREE.DirectionalLight(0xffffff, 1.85);
   spotKey.position.set(14, 16, 20);
@@ -799,7 +734,7 @@ function initTechSpheresArena() {
     { key: "react",    name: "React",       query: "React",       color: "#00B4D8", accent: "#00B4D8", desc: "Stateful UI components, debounced search & live carts" },
     { key: "postgres", name: "PostgreSQL",  query: "PostgreSQL",  color: "#336791", accent: "#64B5F6", desc: "Production relational modeling & Neon/Supabase cloud DBs" },
     { key: "three",    name: "Three.js",    query: "Three.js",    color: "#111214", accent: "#F06035", desc: "Interactive 3D portfolio stages & CodeQuest rover sims" },
-    { key: "tailwind", name: "Tailwind",    query: "Tailwind",    color: "#06B6D4", accent: "#0EA5E9", desc: "Responsive design systems & rapid editorial UI builds" },
+    { key: "tailwind", name: "Tailwind",    query: "Tailwind",    color: "#06B6D4", accent: "#0EA5E9", desc: "Responsive design systems & rapid UI iteration" },
     { key: "esp32",    name: "ESP32-S3",    query: "ESP32",       color: "#D94A27", accent: "#1F2937", desc: "Dual-core MCU running 512-pt FFT & lightning telemetry" },
     { key: "docker",   name: "Docker",      query: "Docker",      color: "#2496ED", accent: "#0DB7ED", desc: "Reproducible multi-service FastAPI + Postgres stacks" },
     { key: "blender",  name: "Blender 5.3", query: "Blender",     color: "#EA7600", accent: "#265787", desc: "Headless 3D character sculpting, rigging & Python renders" },
@@ -947,7 +882,7 @@ function initTechSpheresArena() {
     ctx.restore();
   }
 
-  // UV alignment: u = 0.25 (x = 128 on 512px canvas) maps straight to +Z (front face at rot.y = 0!)
+  // u = 0.25 (x = 128 on 512px) aligns to +Z when rotation.y = 0
   function makePorcelainTexture(tech) {
     const c = document.createElement("canvas");
     c.width = 512;
@@ -982,7 +917,6 @@ function initTechSpheresArena() {
     const tech = TECH_ICONS[techIdx];
     const tex = cachedTextures[techIdx];
 
-    // Individual lightweight material per sphere sharing cached texture (enables crisp per-sphere highlight!)
     const mat = new THREE.MeshPhysicalMaterial({
       map: tex,
       emissive: new THREE.Color("#ffffff"),
@@ -1030,14 +964,12 @@ function initTechSpheresArena() {
     spheres.push(entry);
   }
 
-  // Raycaster + Floating Frosted Tooltip Elements
   const raycaster = new THREE.Raycaster();
   const pointerNDC = new THREE.Vector2(99, 99);
   const projVec = new THREE.Vector3();
 
   let hoveredSphere = null;
   let lockedSphere = null;
-  let pointerOnCanvas = false;
 
   const ttEl = document.getElementById("techSphereTooltip");
   const ttDot = document.getElementById("techTtDot");
@@ -1083,13 +1015,11 @@ function initTechSpheresArena() {
   canvas.style.cursor = "grab";
 
   canvas.addEventListener("pointermove", (e) => {
-    pointerOnCanvas = true;
     hoveredSphere = updateRaycastFromClient(e.clientX, e.clientY);
     canvas.style.cursor = hoveredSphere ? "pointer" : "grab";
   });
 
   canvas.addEventListener("pointerleave", () => {
-    pointerOnCanvas = false;
     hoveredSphere = null;
     canvas.style.cursor = "grab";
   });
@@ -1098,11 +1028,9 @@ function initTechSpheresArena() {
     const hit = updateRaycastFromClient(e.clientX, e.clientY);
     if (hit) {
       lockedSphere = lockedSphere === hit ? null : hit;
-      // Freeze the captured sphere in place so user can inspect it effortlessly!
       hit.vx = 0;
       hit.vy = 0;
       hit.vz = 0;
-      // Gentle ripple to neighboring spheres ONLY (NEVER blasts target away!)
       spheres.forEach((o) => {
         if (o === hit) return;
         const dx = o.mesh.position.x - hit.mesh.position.x;
@@ -1121,7 +1049,6 @@ function initTechSpheresArena() {
     }
   });
 
-  // Offscreen WebGL Pause via IntersectionObserver for ice-cool mobile GPU!
   const sphereClock = new THREE.Clock();
   let techVisible = true;
   let techRaf = null;
@@ -1171,7 +1098,6 @@ function initTechSpheresArena() {
         const isActive = a === activeSphere;
 
         if (isActive) {
-          // Magnetic-Inspect: smoothly decelerates, scales up 1.18x, rotates emblem toward camera!
           a.vx *= 0.72;
           a.vy *= 0.72;
           a.vz *= 0.72;
@@ -1186,7 +1112,6 @@ function initTechSpheresArena() {
           a.mat.emissive.lerp(accentCol, 0.14);
           a.mat.emissiveIntensity = lerp(a.mat.emissiveIntensity, 0.42, 0.14);
         } else {
-          // Calm buoyant orbital drift (easy to catch & click!)
           const driftX = Math.sin(t * a.freq + a.phase) * 0.00055;
           const driftY = Math.cos(t * (a.freq * 0.85) + a.phase * 1.3) * 0.00055;
           const swirlX = -a.mesh.position.y * 0.00007;
@@ -1203,7 +1128,6 @@ function initTechSpheresArena() {
           a.mat.emissiveIntensity = lerp(a.mat.emissiveIntensity, 0.20, 0.10);
         }
 
-        // Gentle elastic sphere collisions
         for (let j = i + 1; j < spheres.length; j++) {
           const b = spheres[j];
           const dx = b.mesh.position.x - a.mesh.position.x;

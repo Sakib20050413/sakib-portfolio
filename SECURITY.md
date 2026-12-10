@@ -2,18 +2,19 @@
 
 ## Scope
 
-This repository hosts the live personal engineering portfolio and full-stack web application of **Md. Najmus Sakib Rahatul** ([sakib-portfolio-green.vercel.app](https://sakib-portfolio-green.vercel.app/)).
+This repository hosts the personal portfolio and web application of **Md. Najmus Sakib Rahatul** ([sakib-portfolio-green.vercel.app](https://sakib-portfolio-green.vercel.app/)).
 
-## Built-In Security Posture
+## Security Controls
 
-- **Environment-Gated Admin Route:** Administrative management is isolated behind an environment-configured private path; the default `/admin/` endpoint returns `HTTP 404`.
-- **Brute-Force Protection:** Automated login throttling and lockout via `django-axes`.
-- **Contact API Protection:** Server-side field and email validation, hidden honeypot spam absorption, and 30-second per-client rate limiting (`HTTP 429`).
-- **Transport & Cookie Hardening:** Django CSRF middleware, `WhiteNoise` immutable static serving, and zero hardcoded secrets or credentials in version control.
+- **Admin Path Isolation:** Django Admin is mounted behind an environment-configured slug; `/admin/` and `/admin/*` return `HTTP 404` and are disallowed in `/robots.txt`.
+- **Login Throttling:** Brute-force login protection via `django-axes` (5-attempt lockout window).
+- **API & Form Hardening:** Server-side input length and email validation, CR/LF header sanitization, hidden honeypot spam absorption, 30-second session rate limiting (`HTTP 429`), and session-deduped atomic project upvotes.
+- **HTTP Headers & Transport:** Django CSRF protection, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and HSTS + Secure cookies in cloud production.
+- **PHP Companion Module:** Prepared MySQLi statements across all queries, session CSRF tokens on mutating forms, POST-only deletes, and strict `http`/`https` URL validation.
 
-## Responsible Disclosure
+## Reporting a Vulnerability
 
-If you discover a security vulnerability on the live website or within this codebase, please report it privately rather than opening a public issue:
+If you spot a security issue on the live site or in this repository, please email me directly instead of opening a public issue:
 
 - **Contact:** `md.najmus.sakib.rahatul.2005@gmail.com`
-- **Response Window:** Initial acknowledgment within 48 hours.
+- **Response Time:** Within 48 hours.

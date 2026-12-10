@@ -3,12 +3,15 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#07080C" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("sakib-3d-theme");
         if (saved === "light" || saved === "dark") {
           document.documentElement.setAttribute("data-theme", saved);
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute("content", saved === "light" ? "#F3ECE1" : "#07080C");
         }
       } catch (e) {}
     })();
@@ -21,7 +24,7 @@
   <meta name="google-site-verification" content="{{ google_site_verification }}" />
   {% endif %}
 
-  <!-- OpenGraph & Twitter -->
+  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sakib-portfolio-green.vercel.app/" />
   <meta property="og:title" content="{{ settings.full_name }} — Aspiring AI Engineer &amp; Full-Stack Developer" />
@@ -29,19 +32,16 @@
   <meta property="og:image" content="https://sakib-portfolio-green.vercel.app/static/img/brand/sakib-og-card.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Bespoke Brand Logo Favicon -->
   <link rel="icon" type="image/svg+xml" href="{% static 'img/brand/sakib-mark.svg' %}" />
   <link rel="apple-touch-icon" href="{% static 'img/brand/sakib-mark.svg' %}" />
 
-  <!-- Typography: Space Grotesk + Plus Jakarta Sans + JetBrains Mono (12-Rule Futuristic-Editorial Pairing) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="{% static 'css/moncy_sakib_3d.css' %}?v=20261210v60" />
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}?v=20261211" />
 
-  <!-- Native ES Importmap for Three.js v0.170.0 + Addons (GLTFLoader & RoomEnvironment) -->
   <script type="importmap">
   {
     "imports": {
@@ -51,7 +51,6 @@
   }
   </script>
 
-  <!-- Structured Data: Person -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,9 +76,7 @@
   </script>
 </head>
 <body>
-  <!-- =========================================================================
-       1. CINEMA PRELOADER CURTAIN (Fast 0.65s dissolve — never stalls!)
-       ========================================================================= -->
+  <!-- Preloader -->
   <div id="preloader" class="preloader-curtain" aria-hidden="true">
     <div class="preloader-marquee">
       ASPIRING AI ENGINEER &nbsp;·&nbsp; FULL-STACK DEVELOPER &nbsp;·&nbsp; SAKIB RAHATUL &nbsp;·&nbsp; ASPIRING AI ENGINEER &nbsp;·&nbsp; FULL-STACK DEVELOPER &nbsp;·&nbsp;
@@ -91,20 +88,19 @@
     </div>
   </div>
 
-  <!-- Custom Spring Magnetic Cursor (Desktop pointer: fine) -->
   <div id="studioCursor" aria-hidden="true"></div>
 
-  <!-- Mobile Full-Screen Navigation Drawer -->
+  <!-- Mobile Navigation Drawer -->
   <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="space-y-3">
       <div class="font-mono-tech text-xs uppercase tracking-widest pb-3" style="color: var(--ink-3); border-bottom: 1px solid var(--rule);">Navigation</div>
       <a href="#about" class="mob-link block text-3xl font-bold py-2 no-underline" style="color: var(--ink);">About Me</a>
       <a href="#whatido" class="mob-link block text-3xl font-bold py-2 no-underline" style="color: var(--ink);">What I Do</a>
-      <a href="#career" class="mob-link block text-3xl font-bold py-2 no-underline" style="color: var(--ink);">Career &amp; Cert</a>
+      <a href="#career" class="mob-link block text-3xl font-bold py-2 no-underline" style="color: var(--ink);">Experience</a>
       <a href="#work" class="mob-link block text-3xl font-bold py-2 no-underline" style="color: var(--ink);">My Work ({{ projects|length }})</a>
       <a href="#techstack" class="mob-link block text-3xl font-bold py-2 no-underline" style="color: var(--ink);">Tech Stack</a>
       <a href="#contact" class="mob-link block text-3xl font-bold py-2 no-underline" style="color: var(--ink);">Contact</a>
-      <a href="/cv/" class="mob-link block text-2xl font-semibold py-2 no-underline" style="color: var(--accent);">Printable Resume / CV ↗</a>
+      <a href="/cv/" class="mob-link block text-2xl font-semibold py-2 no-underline" style="color: var(--accent);">Resume / CV ↗</a>
     </div>
     <div class="pt-5 space-y-3" style="border-top: 1px solid var(--rule);">
       <div class="flex flex-wrap gap-2">
@@ -116,28 +112,23 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       2. MINIMAL FIXED STUDIO HEADER (Moncy Signature 3-Column Layout)
-       ========================================================================= -->
+  <!-- Header -->
   <header class="studio-nav">
     <div class="shell studio-nav-inner">
-      <!-- Left: Brand Logo + Handle -->
       <a href="#landingDiv" class="inline-flex items-center gap-2.5 min-h-[44px] no-underline hover-target" style="color: var(--ink);">
         <img src="{% static 'img/brand/sakib-mark.svg' %}" alt="{{ settings.full_name }} Logo" width="32" height="32" class="rounded-lg shadow-sm" />
         <span class="font-semibold text-[15px] tracking-tight">sakib.dev</span>
       </a>
 
-      <!-- Center: Direct Copyable Primary Email (Hidden on small mobile) -->
       <button id="navCopyEmail" type="button" class="hidden md:inline-flex items-center gap-2 bg-transparent border-0 cursor-pointer font-mono-tech text-xs hover-target" style="color: var(--ink-2);" title="Click to copy email">
         <span id="navEmailLabel">{{ settings.primary_email }}</span>
       </button>
 
-      <!-- Right: Double-Roll Hover Links + Quick Controls -->
       <div class="flex items-center gap-3 sm:gap-5">
         <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
-          <a href="#about" class="roll-link hover-target"><span>ABOUT</span><span aria-hidden="true">ABOUT</span></a>
-          <a href="#work" class="roll-link hover-target"><span>WORK</span><span aria-hidden="true">WORK</span></a>
-          <a href="#contact" class="roll-link hover-target"><span>CONTACT</span><span aria-hidden="true">CONTACT</span></a>
+          <a href="#about" class="roll-link hover-target" data-nav-target="about"><span>ABOUT</span><span aria-hidden="true">ABOUT</span></a>
+          <a href="#work" class="roll-link hover-target" data-nav-target="work"><span>WORK</span><span aria-hidden="true">WORK</span></a>
+          <a href="#contact" class="roll-link hover-target" data-nav-target="contact"><span>CONTACT</span><span aria-hidden="true">CONTACT</span></a>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -159,9 +150,7 @@
     </div>
   </header>
 
-  <!-- =========================================================================
-       3. FIXED FLOATING SOCIAL RAIL (BOTTOM-LEFT) & RESUME PILL (BOTTOM-RIGHT)
-       ========================================================================= -->
+  <!-- Fixed social rail and resume shortcut -->
   <aside class="floating-social-rail" aria-label="Social Media Links">
     {% if settings.github_url %}
     <a href="{{ settings.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-float-btn magnetic-item hover-target">
@@ -200,25 +189,18 @@
     <span style="color: var(--accent);">↗</span>
   </a>
 
-  <!-- Top Spatial Scroll Progress Hairline -->
   <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-  <!-- =========================================================================
-       FIXED REAL RIGGED 3D CHARACTER & WORKSTATION STAGE (Canvas #1)
-       Spans smoothly across Hero -> About -> What I Do (Seated Typing Desk) -> Exits into Career!
-       ========================================================================= -->
+  <!-- 3D character canvas layer -->
   <div id="characterStageWrap" class="character-stage-fixed" aria-hidden="true">
     <div id="characterRimAura" class="character-rim-aura"></div>
-    <canvas id="heroAvatarCanvas" aria-label="Interactive rigged 3D character of Md Najmus Sakib Rahatul"></canvas>
+    <canvas id="heroAvatarCanvas" aria-label="Interactive 3D character of Md Najmus Sakib Rahatul"></canvas>
   </div>
 
   <main>
-    <!-- =========================================================================
-         4. HERO STAGE — 100VH REAL RIGGED 3D SAKIB CHARACTER (Stage 1)
-         ========================================================================= -->
+    <!-- Hero -->
     <section id="landingDiv" class="hero-3d-stage">
       <div class="hero-overlay-grid">
-        <!-- Left Flank: Greeting + Full Name -->
         <div id="heroLeftFlank" class="space-y-2.5 text-center lg:text-left" style="will-change: transform, opacity;">
           <div class="hero-intro-kicker">Hello! I'm</div>
           <h1 class="hero-name-stack">
@@ -229,10 +211,8 @@
           </div>
         </div>
 
-        <!-- Center Stage Window for Live 3D Rigged Character -->
         <div class="hero-center-spacer" aria-hidden="true"></div>
 
-        <!-- Right Flank: Kinetic Alternating Role Slot-Machine -->
         <div id="heroRightFlank" class="space-y-2 text-center lg:text-right" style="will-change: transform, opacity;">
           <div class="hero-intro-kicker">Aspiring</div>
           <div class="role-slot-window" aria-label="Aspiring AI Engineer and Full-Stack Developer">
@@ -248,7 +228,6 @@
         </div>
       </div>
 
-      <!-- Clean Focused Primary CTA -->
       <div class="hero-bottom-controls">
         <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">
           <span>Explore My Work</span>
@@ -258,18 +237,15 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         5. ABOUT ME — LIVE 3D CHARACTER GLIDES LEFT (Stage 2) + REAL PORTRAIT & STORY RIGHT
-         ========================================================================= -->
+    <!-- About -->
     <section id="about" class="py-24 sm:py-32 stage-transparent-section reveal-glide">
       <div class="shell">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <!-- Left 5 Cols: Open 3D Seated Character Window on Desktop; Full Real Portrait on Mobile -->
           <div class="lg:col-span-5 min-w-0">
             <div class="portrait-stage-frame lg:hidden max-w-[360px] mx-auto">
               <img
                 src="{% static 'img/brand/sakib-portrait.webp' %}"
-                alt="{{ settings.full_name }} personal studio portrait"
+                alt="{{ settings.full_name }} portrait"
                 width="840"
                 height="840"
                 loading="eager"
@@ -282,7 +258,6 @@
             <div class="hidden lg:block min-h-[460px]" aria-hidden="true"></div>
           </div>
 
-          <!-- Right 7 Cols: Editorial Story + Prominent Framed Desktop Studio Portrait + Borderless Specs -->
           <div class="lg:col-span-7 min-w-0 space-y-6">
             <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">ABOUT ME</div>
 
@@ -291,14 +266,13 @@
             </h2>
 
             <div class="grid grid-cols-1 lg:grid-cols-[190px_1fr] xl:grid-cols-[210px_1fr] gap-6 items-start">
-              <!-- Prominent Framed Real Studio Portrait visible cleanly on PC / Desktop! -->
               <figure class="hidden lg:block m-0">
                 <div class="about-portrait-box">
                   <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
                   <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
                   <img
                     src="{% static 'img/brand/sakib-portrait.webp' %}"
-                    alt="{{ settings.full_name }} studio portrait"
+                    alt="{{ settings.full_name }} portrait"
                     width="840"
                     height="840"
                     loading="eager"
@@ -322,7 +296,6 @@
               </div>
             </div>
 
-            <!-- Borderless Architectural Spec Strip (Deduplicated: Zero Education Repetition) -->
             <div class="about-spec-strip">
               <div class="about-spec-item">
                 <div class="font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">Core Stack</div>
@@ -330,9 +303,9 @@
                 <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">ESP32-S3 · Blender Python</div>
               </div>
               <div class="about-spec-item">
-                <div class="font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">Shipped Builds</div>
-                <div class="text-base font-semibold mt-1" style="color: var(--ink);">{{ projects|length }} Verified Projects</div>
-                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Production Apps &amp; Prototypes</div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">Builds</div>
+                <div class="text-base font-semibold mt-1" style="color: var(--ink);">{{ projects|length }} Projects</div>
+                <div class="font-mono-tech text-xs mt-0.5" style="color: var(--ink-2);">Web Apps &amp; Hardware Prototypes</div>
               </div>
               <div class="about-spec-item">
                 <div class="font-mono-tech text-[11px] uppercase tracking-widest" style="color: var(--ink-3);">Availability</div>
@@ -341,79 +314,71 @@
               </div>
             </div>
 
-            <!-- Single Primary Focal CTA + Clean Editorial ATS Resume Link -->
             <div class="flex flex-wrap items-center gap-6 pt-1">
-              <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">View Shipped Projects →</a>
-              <a href="/cv/" class="inline-editorial-link hover-target">Universal ATS Resume ↗</a>
+              <a href="#work" class="float-pill float-pill-accent magnetic-item hover-target">View Projects →</a>
+              <a href="/cv/" class="inline-editorial-link hover-target">Resume / CV ↗</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         6. WHAT I DO — 3D SAKIB SEATED TYPING AT GLOWING DESK LEFT (Stage 3) + DASHED CARDS RIGHT
-         ========================================================================= -->
+    <!-- What I Do -->
     <section id="whatido" class="py-24 sm:py-32 stage-transparent-section reveal-glide">
       <div class="shell">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left 6 Cols: Open Live 3D Seated Desk & Typing Workstation Stage + Title -->
           <div class="lg:col-span-6 flex flex-col justify-between lg:min-h-[560px]">
             <div>
-              <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">CORE DISCIPLINES</div>
+              <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">FOCUS</div>
               <h2 class="font-display-3d text-4xl sm:text-6xl font-bold tracking-tight m-0 mt-2">
                 WHAT<br /><span style="color: var(--accent-2);">I DO</span>
               </h2>
             </div>
-            <!-- Dedicated Mobile 3D Seated Desk Window (Reveals 3D Sakib Typing at Glowing PC on Phones!) -->
             <div class="mobile-desk-stage-slot" aria-hidden="true"></div>
             <p class="text-sm max-w-xs m-0 mt-2 lg:mt-auto" style="color: var(--ink-2);">
               Focused on reliable web architecture, embedded DSP prototypes, and automated 3D media pipelines.
             </p>
           </div>
 
-          <!-- Right 6 Cols: Iconic Stacked Moncy Corner-Bracket Dashed Panels -->
           <div class="lg:col-span-6 space-y-6">
-            <!-- Card 1: DEVELOP -->
             <article class="dashed-box hover-target">
               <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
               <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
                   <span class="font-mono-tech text-xs" style="color: var(--accent);">01 // FULL-STACK WEB</span>
-                  <span class="font-mono-tech text-xs" style="color: var(--ink-3);">LIVE DEPLOYMENTS</span>
+                  <span class="font-mono-tech text-xs" style="color: var(--ink-3);">PRODUCTION APPS</span>
                 </div>
                 <h3 class="font-display-3d text-2xl sm:text-3xl font-bold m-0">DEVELOP</h3>
                 <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--ink-2);">
-                  Designing and shipping complete web applications from PostgreSQL schema design and REST APIs to responsive frontends, authentication, and Vercel cloud deploys.
+                  Building complete web applications from PostgreSQL schema design and REST APIs to responsive frontends, authentication, and Vercel cloud deployments.
                 </p>
                 <div class="pt-2">
-                  <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Core Capabilities</div>
+                  <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Key Areas</div>
                   <div class="flex flex-wrap gap-1.5">
                     <span class="tag-chip">App Router &amp; SSR</span>
                     <span class="tag-chip">REST &amp; Auth APIs</span>
                     <span class="tag-chip">Relational Schemas</span>
-                    <span class="tag-chip">Cloud CI/CD</span>
+                    <span class="tag-chip">Cloud Deploys</span>
                   </div>
                 </div>
               </div>
             </article>
 
-            <!-- Card 2: ENGINEER (AI, Hardware & 3D Media) -->
             <article class="dashed-box hover-target">
               <span class="corner-tick ct-tl"></span><span class="corner-tick ct-tr"></span>
               <span class="corner-tick ct-bl"></span><span class="corner-tick ct-br"></span>
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
                   <span class="font-mono-tech text-xs" style="color: var(--accent-2);">02 // APPLIED AI, EDGE &amp; 3D</span>
-                  <span class="font-mono-tech text-xs" style="color: var(--ink-3);">HARDWARE + MOTION</span>
+                  <span class="font-mono-tech text-xs" style="color: var(--ink-3);">HARDWARE &amp; MEDIA</span>
                 </div>
                 <h3 class="font-display-3d text-2xl sm:text-3xl font-bold m-0">ENGINEER</h3>
                 <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--ink-2);">
-                  Building applied AI workflows, dual-core ESP32-S3 real-time sensor &amp; FFT prototypes, and automated Blender 5.3, Skia &amp; GPU NVENC 3D video pipelines.
+                  Building applied AI workflows, dual-core ESP32-S3 sensor &amp; FFT prototypes, and automated Blender 5.3, Skia &amp; GPU NVENC video pipelines.
                 </p>
                 <div class="pt-2">
-                  <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Core Capabilities</div>
+                  <div class="font-mono-tech text-[11px] uppercase tracking-wider mb-2" style="color: var(--ink-3);">Key Areas</div>
                   <div class="flex flex-wrap gap-1.5">
                     <span class="tag-chip">Edge Firmware &amp; DSP</span>
                     <span class="tag-chip">Real-Time WebGL</span>
@@ -428,19 +393,16 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         7. MY CAREER, EXPERIENCE & VERIFIED CERTIFICATE (Stage 4: Solid Surface Enters!)
-         ========================================================================= -->
+    <!-- Experience & Education -->
     <section id="career" class="py-20 sm:py-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell space-y-14">
         <div class="text-center space-y-2 max-w-2xl mx-auto">
-          <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">JOURNEY &amp; VERIFIED CREDENTIALS</div>
+          <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--accent);">EXPERIENCE &amp; EDUCATION</div>
           <h2 class="font-display-3d text-4xl sm:text-6xl font-bold tracking-tight m-0">
             My career <span style="color: var(--accent-2);">&amp;</span> experience
           </h2>
         </div>
 
-        <!-- Glowing Scroll-Synced Vertical Spine Timeline -->
         <div id="careerTimeline" class="career-timeline">
           <div class="career-spine-track" aria-hidden="true">
             <div id="careerSpineFill" class="career-spine-fill">
@@ -469,11 +431,10 @@
           </div>
         </div>
 
-        <!-- Verified Ready Certificate Spotlight (Only Verified Completed Certificate!) -->
         {% if certificates %}
         <div class="pt-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--ink-3);">VERIFIED CERTIFICATE</div>
+            <div class="font-mono-tech text-xs uppercase tracking-[0.2em]" style="color: var(--ink-3);">CERTIFICATIONS</div>
             {% if settings.linkedin_url %}
             <a href="{{ settings.linkedin_url }}details/certifications/" target="_blank" rel="noopener noreferrer" class="font-mono-tech text-xs no-underline hover:underline" style="color: var(--accent);">View on LinkedIn ↗</a>
             {% endif %}
@@ -491,7 +452,7 @@
               </div>
               {% if cert.credential_url %}
               <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" class="float-pill float-pill-accent shrink-0 hover-target">
-                Verify Credential ↗
+                View Credential ↗
               </a>
               {% endif %}
             </div>
@@ -502,9 +463,7 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         8. MY WORK — HORIZONTAL SHOWCASE TRACK + FILTER PILLS + CASE STUDIES
-         ========================================================================= -->
+    <!-- Work -->
     <section id="work" class="py-20 sm:py-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule);">
       <div class="shell space-y-10">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -527,7 +486,6 @@
           </div>
         </div>
 
-        <!-- Horizontal Scrollable Showcase Track -->
         <div id="workTrack" class="work-track">
           {% for p in projects %}
           <article
@@ -538,7 +496,6 @@
             data-category="{{ p.category }}"
           >
             <div class="space-y-4">
-              <!-- Moncy-Style Number + Title + Category Header -->
               <div class="flex items-start justify-between gap-4">
                 <div class="flex items-baseline gap-3">
                   <span class="font-display-3d text-3xl sm:text-4xl font-bold" style="color: var(--accent);">0{{ forloop.counter }}</span>
@@ -549,7 +506,6 @@
                 </div>
               </div>
 
-              <!-- Real Media Preview (Video on Pipeline Card, Live Screenshots & Blender 3D Renders on Others!) -->
               <div class="work-media-frame">
                 {% if p.slug == 'ai-video-3d-motion-pipeline' %}
                 <video
@@ -571,10 +527,10 @@
                   height="800"
                 />
                 {% else %}
-                <div class="w-full h-full flex flex-col justify-between p-6" style="background: linear-gradient(135deg, #10131A 0%, #191E28 100%);">
-                  <div class="font-mono-tech text-xs" style="color: var(--accent);">BACKEND ARCHITECTURE // 0{{ forloop.counter }}</div>
-                  <div class="font-display-3d text-2xl font-bold" style="color: #F4F2EE;">{{ p.title }}</div>
-                  <div class="font-mono-tech text-xs" style="color: #9DA4B2;">{{ p.tech_stack_csv }}</div>
+                <div class="work-fallback-card">
+                  <div class="font-mono-tech text-xs" style="color: var(--accent);">SYSTEM ARCHITECTURE // 0{{ forloop.counter }}</div>
+                  <div class="font-display-3d text-2xl font-bold" style="color: var(--ink);">{{ p.title }}</div>
+                  <div class="font-mono-tech text-xs" style="color: var(--ink-2);">{{ p.tech_stack_csv }}</div>
                 </div>
                 {% endif %}
               </div>
@@ -584,7 +540,7 @@
 
             <div class="pt-3 space-y-3" style="border-top: 1px solid var(--rule);">
               <div>
-                <div class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--ink-3);">Tools and features</div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--ink-3);">Stack</div>
                 <div class="font-mono-tech text-xs mt-1" style="color: var(--ink-2);">{{ p.tech_stack_csv }}</div>
               </div>
 
@@ -604,18 +560,14 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         9. MY TECH STACK — FULL-BLEED 3D PORCELAIN SPHERES + INTERACTIVE CAPABILITY SHOWCASE
-         ========================================================================= -->
+    <!-- Tech Stack -->
     <section id="techstack" class="pt-16 pb-24 sm:pt-24 sm:pb-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule);">
-      <!-- Full-Bleed Borderless Capturable 3D Tech Sphere Stage (Hover slows & explains; Click locks!) -->
       <div class="tech-fullbleed-stage">
         <div class="tech-bg-headline" aria-hidden="true">
           <div class="font-mono-tech text-xs uppercase tracking-[0.24em] mb-2" style="color: var(--accent);">MOVE, HOVER OR CLICK A SPHERE</div>
           <h2>MY <span style="color: var(--accent-2);">TECHSTACK</span></h2>
         </div>
-        <canvas id="techSpheresCanvas" aria-label="Interactive full-bleed 3D floating tech stack spheres"></canvas>
-        <!-- Frosted Sphere Hover / Capture Inspector Tooltip -->
+        <canvas id="techSpheresCanvas" aria-label="Interactive 3D tech stack spheres"></canvas>
         <div id="techSphereTooltip" class="tech-sphere-tooltip" role="status" aria-live="polite" aria-hidden="true">
           <span class="tech-tt-dot" id="techTtDot"></span>
           <div class="min-w-0 space-y-0.5">
@@ -626,18 +578,17 @@
         </div>
       </div>
 
-      <!-- Upgraded Verified Stack & Tooling Showcase with Live 1-Line Explainers -->
       <div class="shell pt-8 space-y-7">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div class="space-y-2">
-            <div class="font-mono-tech text-xs uppercase tracking-[0.22em]" style="color: var(--accent);">ENGINEERING CAPABILITIES</div>
+            <div class="font-mono-tech text-xs uppercase tracking-[0.22em]" style="color: var(--accent);">TECHNICAL STACK</div>
             <h3 class="font-display-3d text-2xl sm:text-4xl font-bold tracking-tight m-0" style="color: var(--ink);">
-              Verified Stack &amp; <span style="color: var(--accent-2);">Tooling</span>
+              Tools &amp; <span style="color: var(--accent-2);">Technologies</span>
             </h3>
             <div class="flex flex-wrap items-center gap-4 pt-1 font-mono-tech text-xs" style="color: var(--ink-3);">
               <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-pro"></span> <strong style="color: var(--ink);">Proficient</strong></span>
-              <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-used"></span> Used in real projects</span>
-              <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-learn"></span> Currently learning</span>
+              <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-used"></span> Used in projects</span>
+              <span class="inline-flex items-center gap-1.5"><span class="cap-dot cap-dot-learn"></span> Learning</span>
             </div>
           </div>
 
@@ -651,7 +602,6 @@
           />
         </div>
 
-        <!-- Category Quick-Filter Pills + Expand All Descriptions Toggle -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter capability domain">
             <button type="button" class="filter-pill cap-cat-btn is-active hover-target" data-cap-group="ALL">All Domains ({{ skill_groups|length }})</button>
@@ -664,7 +614,6 @@
           </button>
         </div>
 
-        <!-- Live Skill Purpose Inspector Bar (Updates on Hover, Focus, Click, or 3D Sphere Capture!) -->
         <div id="skillInspector" class="cap-inspector" role="status" aria-live="polite">
           <div class="flex flex-wrap items-center gap-2.5 min-w-0">
             <span class="font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full" id="inspDomain" style="background: var(--accent-soft); color: var(--accent);">Programming Languages</span>
@@ -675,7 +624,6 @@
           <span class="font-mono-tech text-[11px] shrink-0" style="color: var(--ink-3);">Hover or tap any tool</span>
         </div>
 
-        <!-- 2-Column Architectural Hairline Panels with Domain Purpose Subtitles & Explainers -->
         <div id="capGrid" class="cap-grid">
           {% for group in skill_groups %}
           <div class="cap-panel" data-cap-id="grp-{{ forloop.counter }}" data-domain-name="{{ group.name }}">
@@ -728,9 +676,7 @@
       </div>
     </section>
 
-    <!-- =========================================================================
-         10. CONTACT — MONCY-STYLE 3-COLUMN STUDIO FOOTER + AJAX CONTACT FORM
-         ========================================================================= -->
+    <!-- Contact & Footer -->
     <section id="contact" class="py-20 sm:py-28 stage-solid-section reveal-glide" style="border-top: 1px solid var(--rule); background: var(--bg-2);">
       <div class="shell space-y-14">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -742,7 +688,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
-          <!-- Column 1: Direct Email, WhatsApp & Location -->
           <div class="lg:col-span-4 space-y-6">
             <div>
               <div class="font-mono-tech text-xs uppercase tracking-widest mb-1.5" style="color: var(--ink-3);">Email</div>
@@ -770,7 +715,6 @@
             </div>
           </div>
 
-          <!-- Column 2: Social Links (Moncy Signature Vertical Arrow Stack) -->
           <div class="lg:col-span-3 space-y-3">
             <div class="font-mono-tech text-xs uppercase tracking-widest mb-2" style="color: var(--ink-3);">Social</div>
             <div class="flex flex-col gap-2.5 text-lg font-medium">
@@ -784,7 +728,6 @@
             </div>
           </div>
 
-          <!-- Column 3: Direct Message Form -->
           <div class="lg:col-span-5">
             <form id="contactForm" class="space-y-5" novalidate>
               {% csrf_token %}
@@ -796,17 +739,17 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="cName" class="block font-mono-tech text-[11px] uppercase tracking-wider mb-1" style="color: var(--ink-3);">Name *</label>
-                  <input id="cName" name="name" type="text" required autocomplete="name" class="contact-input" placeholder="Your name" />
+                  <input id="cName" name="name" type="text" maxlength="120" required autocomplete="name" class="contact-input" placeholder="Your name" />
                 </div>
                 <div>
                   <label for="cEmail" class="block font-mono-tech text-[11px] uppercase tracking-wider mb-1" style="color: var(--ink-3);">Email *</label>
-                  <input id="cEmail" name="email" type="email" required autocomplete="email" class="contact-input" placeholder="you@company.com" />
+                  <input id="cEmail" name="email" type="email" maxlength="254" required autocomplete="email" class="contact-input" placeholder="you@company.com" />
                 </div>
               </div>
 
               <div>
                 <label for="cMessage" class="block font-mono-tech text-[11px] uppercase tracking-wider mb-1" style="color: var(--ink-3);">Message *</label>
-                <textarea id="cMessage" name="message" rows="3" required class="contact-input" placeholder="Share details about the internship, remote role, or web project..."></textarea>
+                <textarea id="cMessage" name="message" rows="3" maxlength="4000" required class="contact-input" placeholder="Share details about the internship, remote role, or web project..."></textarea>
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
@@ -820,12 +763,11 @@
           </div>
         </div>
 
-        <!-- Bottom Legal & Credit Rail -->
         <footer class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tech text-xs" style="border-top: 1px solid var(--rule); color: var(--ink-3);">
           <div>Designed &amp; Built by <strong style="color: var(--ink);">{{ settings.full_name }}</strong> · &copy; 2026</div>
           <div class="flex flex-wrap items-center gap-5">
             <a href="#landingDiv" class="no-underline hover:underline" style="color: var(--ink);">Back to top ↑</a>
-            <a href="/cv/" class="no-underline hover:underline" style="color: var(--ink);">Universal ATS Resume</a>
+            <a href="/cv/" class="no-underline hover:underline" style="color: var(--ink);">Resume / CV</a>
             <a href="/privacy/" class="no-underline hover:underline" style="color: var(--ink-2);">Privacy Policy</a>
             <a href="/terms/" class="no-underline hover:underline" style="color: var(--ink-2);">Terms of Service</a>
           </div>
@@ -834,9 +776,7 @@
     </section>
   </main>
 
-  <!-- =========================================================================
-       SLIDE-OVER CASE STUDY SHEET (#caseSheet)
-       ========================================================================= -->
+  <!-- Project Details Sheet -->
   <div id="caseSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
     <div class="sheet-panel space-y-6">
       <div class="flex items-start justify-between gap-4 pb-5" style="border-bottom: 1px solid var(--rule);">
@@ -846,7 +786,7 @@
           </div>
           <h3 id="sheetTitle" class="font-display-3d text-2xl sm:text-3xl font-bold tracking-tight m-0" style="color: var(--ink);">Project Title</h3>
         </div>
-        <button id="closeSheet" type="button" aria-label="Close case study" class="float-pill !min-h-[44px] !w-[44px] !p-0">✕</button>
+        <button id="closeSheet" type="button" aria-label="Close project details" class="float-pill !min-h-[44px] !w-[44px] !p-0">✕</button>
       </div>
 
       <div id="sheetVideoWrap" class="work-media-frame hidden">
@@ -860,7 +800,7 @@
       <p id="sheetSummary" class="text-base sm:text-lg leading-relaxed m-0" style="color: var(--ink);"></p>
 
       <div class="space-y-2 pt-4" style="border-top: 1px solid var(--rule);">
-        <div class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--ink-3);">Engineering Architecture &amp; Decisions</div>
+        <div class="font-mono-tech text-xs uppercase tracking-widest" style="color: var(--ink-3);">Architecture &amp; Notes</div>
         <div id="sheetDesc" class="text-sm sm:text-[15px] leading-relaxed whitespace-pre-line" style="color: var(--ink-2);"></div>
       </div>
 
@@ -871,7 +811,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3 pt-5" style="border-top: 1px solid var(--rule);">
         <button id="sheetUpvoteBtn" type="button" class="float-pill font-mono-tech text-xs">
-          <span>Appreciate (<span id="sheetUpvotes">0</span>)</span>
+          <span id="sheetUpvoteLabel">Upvote (<span id="sheetUpvotes">0</span>)</span>
         </button>
         <div class="flex flex-wrap items-center gap-2.5">
           <a id="sheetRepo" href="#" target="_blank" rel="noopener noreferrer" class="float-pill hidden">GitHub ↗</a>
@@ -881,9 +821,7 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       ⌘K QUICK COMMAND PALETTE
-       ========================================================================= -->
+  <!-- Command Palette -->
   <div id="cmdkModal" class="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="Quick Navigation" aria-hidden="true">
     <div class="cmdk-dialog">
       <div class="flex items-center gap-3 px-4 py-3" style="border-bottom: 1px solid var(--rule);">
@@ -891,24 +829,23 @@
         <kbd class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded" style="background: var(--bg-2); color: var(--ink-3);">ESC</kbd>
       </div>
       <div id="cmdkList" class="py-2 max-h-[400px] overflow-y-auto">
-        <a href="#landingDiv" class="cmdk-row cmdk-act"><span>3D Avatar Hero Stage</span><span class="font-mono-tech text-xs" style="color: var(--accent);">Top</span></a>
-        <a href="#about" class="cmdk-row cmdk-act"><span>About Me &amp; Personal Portrait</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">01</span></a>
-        <a href="#whatido" class="cmdk-row cmdk-act"><span>What I Do (Develop &amp; Engineer)</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">02</span></a>
-        <a href="#career" class="cmdk-row cmdk-act"><span>Career Timeline &amp; Verified Certificate</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">03</span></a>
+        <a href="#landingDiv" class="cmdk-row cmdk-act"><span>Top / Hero</span><span class="font-mono-tech text-xs" style="color: var(--accent);">Top</span></a>
+        <a href="#about" class="cmdk-row cmdk-act"><span>About Me</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">01</span></a>
+        <a href="#whatido" class="cmdk-row cmdk-act"><span>What I Do</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">02</span></a>
+        <a href="#career" class="cmdk-row cmdk-act"><span>Experience &amp; Education</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">03</span></a>
         <a href="#work" class="cmdk-row cmdk-act"><span>My Work ({{ projects|length }} Projects)</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">04</span></a>
-        <a href="#techstack" class="cmdk-row cmdk-act"><span>Interactive 3D Tech Stack Arena</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">05</span></a>
+        <a href="#techstack" class="cmdk-row cmdk-act"><span>Tech Stack</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">05</span></a>
         <a href="#contact" class="cmdk-row cmdk-act"><span>Contact &amp; Social Links</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">06</span></a>
-        <a href="/cv/" class="cmdk-row cmdk-act"><span>Open Printable ATS Resume</span><span class="font-mono-tech text-xs" style="color: var(--accent);">/cv/</span></a>
+        <a href="/cv/" class="cmdk-row cmdk-act"><span>Open Resume / CV</span><span class="font-mono-tech text-xs" style="color: var(--accent);">/cv/</span></a>
         <button type="button" id="cmdkCopyEmail" class="cmdk-row"><span>Copy Email</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">{{ settings.primary_email }}</span></button>
-        <button type="button" id="cmdkToggleTheme" class="cmdk-row"><span>Switch Theme (Obsidian / Paper)</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">Theme</span></button>
+        <button type="button" id="cmdkToggleTheme" class="cmdk-row"><span>Toggle Dark / Cream Theme</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">Theme</span></button>
         <button type="button" id="cmdkToggleMotion" class="cmdk-row"><span>Pause / Resume 3D Motion</span><span class="font-mono-tech text-xs" style="color: var(--ink-3);">Motion</span></button>
       </div>
     </div>
   </div>
 
-  <!-- Smooth Scroll (Lenis) + Dual Three.js WebGL Stage Engine -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script type="module" src="{% static 'js/sakib_3d_stage.js' %}?v=20261210v60"></script>
+  <script type="module" src="{% static 'js/stage3d.js' %}?v=20261211"></script>
 
   <script>
     (function () {
@@ -932,7 +869,7 @@
         {% endfor %}
       ];
 
-      // 1. Fast Smooth Preloader Curtain (Dismisses cleanly in ~650ms)
+      // Preloader dismiss
       const preloader = document.getElementById("preloader");
       const pctEl = document.getElementById("preloadPct");
       let pct = 28;
@@ -950,7 +887,7 @@
         setTimeout(() => preloader?.classList.add("is-done"), 260);
       });
 
-      // 2. Dhaka Live Clock
+      // Local time clock
       function tickClock() {
         const el = document.getElementById("liveDhakaClock");
         if (!el) return;
@@ -961,12 +898,14 @@
       tickClock();
       setInterval(tickClock, 15000);
 
-      // 3. Theme Toggle (Obsidian Dark <-> Warm Paper Light)
+      // Theme toggle + browser theme-color sync
       const themeBtn = document.getElementById("themeToggle");
       const iconSun = document.getElementById("iconSun");
       const iconMoon = document.getElementById("iconMoon");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
       function applyTheme(t) {
         document.documentElement.setAttribute("data-theme", t);
+        if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#F3ECE1" : "#07080C");
         try { localStorage.setItem("sakib-3d-theme", t); } catch (e) {}
         if (iconSun && iconMoon) {
           iconSun.classList.toggle("hidden", t === "light");
@@ -979,16 +918,37 @@
       }
       themeBtn?.addEventListener("click", toggleTheme);
 
-      // 4. Scroll Choreography Reveals + Top Progress Hairline (Disney Easing + Spatial Cue)
+      // Scroll progress and active nav indicator
       const progressBar = document.getElementById("scrollProgressBar");
-      function updateScrollProgress() {
-        if (!progressBar) return;
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        progressBar.style.width = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
-      }
-      window.addEventListener("scroll", updateScrollProgress, { passive: true });
-      updateScrollProgress();
+      const navLinks = [...document.querySelectorAll(".roll-link[data-nav-target]")];
+      const spySections = [
+        { id: "about", key: "about" },
+        { id: "whatido", key: "about" },
+        { id: "career", key: "about" },
+        { id: "work", key: "work" },
+        { id: "techstack", key: "work" },
+        { id: "contact", key: "contact" }
+      ];
 
+      function updateScrollUI() {
+        if (progressBar) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progressBar.style.width = Math.min(100, (window.scrollY / max) * 100).toFixed(2) + "%";
+        }
+        const probeY = window.scrollY + window.innerHeight * 0.36;
+        let currentKey = "";
+        for (let i = 0; i < spySections.length; i++) {
+          const secEl = document.getElementById(spySections[i].id);
+          if (secEl && secEl.offsetTop <= probeY) currentKey = spySections[i].key;
+        }
+        navLinks.forEach((lnk) => {
+          lnk.classList.toggle("is-current", lnk.getAttribute("data-nav-target") === currentKey);
+        });
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Section reveal observer
       const revealEls = document.querySelectorAll(".reveal-glide");
       if ("IntersectionObserver" in window) {
         const revObs = new IntersectionObserver(
@@ -1007,7 +967,7 @@
         revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
-      // 5. Spring Magnetic Cursor + Floating Button Magnetism (Always active on desktop mouse!)
+      // Desktop cursor & button hover offset
       const fine = window.matchMedia("(pointer: fine)").matches;
       const cursor = document.getElementById("studioCursor");
       if (fine && cursor) {
@@ -1041,7 +1001,7 @@
         });
       }
 
-      // 6. Glowing Vertical Career Scroll Spine
+      // Career timeline spine fill
       const careerWrap = document.getElementById("careerTimeline");
       const spineFill = document.getElementById("careerSpineFill");
       function updateSpine() {
@@ -1054,7 +1014,7 @@
       window.addEventListener("scroll", updateSpine, { passive: true });
       updateSpine();
 
-      // 7. Horizontal Work Track Filter & Arrow Controls
+      // Project track filters & arrows
       const track = document.getElementById("workTrack");
       const filterBtns = document.querySelectorAll("#work .filter-pill[data-filter]");
       const slides = document.querySelectorAll(".work-slide");
@@ -1071,11 +1031,11 @@
       document.getElementById("workPrevBtn")?.addEventListener("click", () => track?.scrollBy({ left: -560, behavior: "smooth" }));
       document.getElementById("workNextBtn")?.addEventListener("click", () => track?.scrollBy({ left: 560, behavior: "smooth" }));
 
-      // 8. Verified Stack & Tooling — Domain Subtitles, 52 Skill Explainers, Live Inspector & 3D Sphere Sync!
+      // Tech stack descriptions and filter inspector
       const DOMAIN_PURPOSES = {
         "Programming Languages": "Core languages powering web backends, embedded C++ firmware, and automation scripts.",
         "Full-Stack & Backend": "End-to-end web apps: SSR storefronts, MVT portals, REST APIs, and authentication.",
-        "Databases & Cloud Infra": "Relational data modeling, managed Postgres, containers, and zero-downtime deploys.",
+        "Databases & Cloud Infra": "Relational data modeling, managed Postgres, containers, and cloud deployments.",
         "AI / ML & 3D Media Automation": "Interactive WebGL scenes, headless 3D renders, GPU video pipelines, and LLM workflows.",
         "Embedded Systems & Edge AI": "Real-time ESP32-S3 sensor fusion, audio FFT, GSM/voice alerts, and PCB schematics.",
         "Developer Tools & QA": "Version control, automated API/browser testing, UI prototyping, and performance profiling."
@@ -1087,33 +1047,33 @@
         "TypeScript": "Type-safe Next.js storefronts, schemas & test suites",
         "C / C++": "Real-time ESP32-S3 firmware, DMA audio & sensor drivers",
         "SQL": "Relational schemas, multi-tenant queries & indexed search",
-        "HTML5 & Semantic Web": "Accessible templates, Canvas games & semantic CV markup",
+        "HTML5 & Semantic Web": "Accessible templates, Canvas games & semantic markup",
         "CSS3 & Modern Layouts": "Responsive Grid/Flexbox, A4 print CSS & theme tokens",
         "PHP": "Server-side web scripting & procedural MySQLi CRUD apps",
-        "Bash / PowerShell": "Build automation, Git workflows & render orchestration scripts",
+        "Bash / PowerShell": "Build automation, Git workflows & render scripts",
         "Next.js 16 (App Router)": "SSR storefronts, API routes & edge deploys (Aloron Shop)",
         "Django 5 (MVT & ORM)": "Full-stack web portals, auth & admin (CodeQuest, Lost & Found)",
         "React & Hooks": "Stateful UI components, debounced search & dynamic carts",
         "FastAPI": "Async REST microservices with RBAC & Pydantic validation",
         "Prisma ORM": "Type-safe PostgreSQL modeling & migrations (Aloron Shop)",
         "NextAuth v5 / JWT": "Session auth, Google OAuth & HS256 token rotation",
-        "Tailwind CSS": "Utility-first responsive design systems & rapid UI iteration",
+        "Tailwind CSS": "Utility-first responsive design systems & UI iteration",
         "RESTful API Design": "Structured endpoints, validation, status codes & JSON contracts",
-        "Bootstrap 5": "Rapid responsive grids & clean portal layouts",
+        "Bootstrap 5": "Responsive grids & portal layouts",
         "PostgreSQL": "Production relational data modeling & organization-scoped queries",
         "Supabase Cloud DB": "Managed cloud Postgres for live Next.js & Django apps",
-        "Neon Serverless Postgres": "Branchable serverless Postgres for cloud web deployments",
-        "SQLite": "Zero-config local dev & serverless fallback persistence",
-        "MySQL": "Structured relational tables for LAMP-stack web apps",
-        "Vercel Deployments": "CI-linked Next.js & Django serverless production hosting",
-        "Cloudinary Media CDN": "Optimized image hosting & responsive asset delivery",
-        "Docker & Containers": "Reproducible multi-service FastAPI + Postgres container stacks",
-        "Render & Gunicorn/WhiteNoise": "WSGI production serving & compressed static asset delivery",
-        "Three.js & WebGL": "Interactive 3D portfolio stages & CodeQuest rover sims",
-        "GSAP & Lenis Motion": "Smooth scroll choreography & spring-eased UI transitions",
+        "Neon Serverless Postgres": "Serverless Postgres for cloud web deployments",
+        "SQLite": "Local development & serverless fallback persistence",
+        "MySQL": "Relational tables for LAMP-stack web apps",
+        "Vercel Deployments": "CI-linked Next.js & Django serverless hosting",
+        "Cloudinary Media CDN": "Image hosting & responsive asset delivery",
+        "Docker & Containers": "Reproducible multi-service FastAPI + Postgres stacks",
+        "Render & Gunicorn/WhiteNoise": "WSGI serving & compressed static asset delivery",
+        "Three.js & WebGL": "Interactive 3D stages & CodeQuest rover sims",
+        "GSAP & Lenis Motion": "Smooth scroll choreography & UI transitions",
         "Blender 5.3 Python (bpy)": "Headless 3D scene sculpting, rigging & procedural renders",
-        "Skia 2D & FFmpeg NVENC": "Programmatic 2D motion graphics & GPU-accelerated h264 encoding",
-        "faster-whisper & TTS Audio": "Word-level caption alignment & automated narration tracks",
+        "Skia 2D & FFmpeg NVENC": "Programmatic 2D motion graphics & GPU h264 encoding",
+        "faster-whisper & TTS Audio": "Word-level caption alignment & narration tracks",
         "NumPy & Pandas": "Numerical arrays, tabular prep & DSP feature analysis",
         "PyTorch Fundamentals": "Building neural net & tensor training foundations",
         "LLM API & Tool Integration": "Structured prompts, function calling & AI workflow orchestration",
@@ -1133,10 +1093,9 @@
         "Chrome DevTools Profiling": "FPS frame audits, network waterfalls & memory checks",
         "Postman API Testing": "Endpoint contract testing, JWT headers & payload debugging",
         "Figma UI Prototyping": "Wireframing layouts, spacing tokens & responsive components",
-        "VS Code & Vite Tooling": "Fast frontend bundling, linting & workspace debugging"
+        "VS Code & Vite Tooling": "Frontend bundling, linting & workspace debugging"
       };
 
-      // Hydrate domain purpose subtitles & inline skill explanations
       document.querySelectorAll(".cap-panel").forEach((panel) => {
         const dName = panel.getAttribute("data-domain-name") || "";
         const descEl = panel.querySelector("[data-domain-desc]");
@@ -1154,7 +1113,7 @@
         const name = badge.getAttribute("data-skill-name") || "";
         const level = badge.getAttribute("data-skill-level") || "";
         const grp = badge.getAttribute("data-skill-group") || "";
-        const desc = SKILL_EXPLAINERS[name] || "Used across shipped full-stack, AI, and engineering builds.";
+        const desc = SKILL_EXPLAINERS[name] || "Used across full-stack, AI, and embedded projects.";
         if (inspDomain) inspDomain.textContent = grp;
         if (inspName) inspName.textContent = name;
         if (inspLevel) inspLevel.textContent = "(" + level + ")";
@@ -1210,7 +1169,6 @@
         toggleDetailsBtn.textContent = next ? "Compact View" : "Show All Descriptions";
       });
 
-      // Sync 3D TechStack Sphere Click Capture -> Filter & Inspect matching skill!
       window.addEventListener("sakib:techSelect", (e) => {
         const tech = e.detail;
         if (!tech) {
@@ -1228,19 +1186,24 @@
         if (hit) focusSkillBadge(hit);
       });
 
-      // 9. Slide-Over Case Study Sheet + Upvote API
+      // Project details sheet & upvote
       const sheet = document.getElementById("caseSheet");
+      const closeSheetBtn = document.getElementById("closeSheet");
+      const upvoteLabel = document.getElementById("sheetUpvoteLabel");
       let activeProj = null;
-      function openSheet(idx) {
+      let lastSheetTrigger = null;
+
+      function openSheet(idx, triggerEl) {
         const p = PROJECTS[idx];
         if (!p || !sheet) return;
+        lastSheetTrigger = triggerEl || document.activeElement;
         activeProj = p;
         document.getElementById("sheetCat").textContent = p.category;
         document.getElementById("sheetStatus").textContent = p.status;
         document.getElementById("sheetTitle").textContent = p.title;
         document.getElementById("sheetSummary").textContent = p.summary;
         document.getElementById("sheetDesc").textContent = p.description;
-        document.getElementById("sheetUpvotes").textContent = p.upvotes;
+        if (upvoteLabel) upvoteLabel.innerHTML = 'Upvote (<span id="sheetUpvotes">' + p.upvotes + "</span>)";
 
         const vidWrap = document.getElementById("sheetVideoWrap");
         const vidEl = document.getElementById("sheetVideo");
@@ -1284,24 +1247,32 @@
         sheet.classList.add("is-open");
         sheet.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        setTimeout(() => closeSheetBtn?.focus(), 40);
       }
+
       function closeSheet() {
-        sheet?.classList.remove("is-open");
-        sheet?.setAttribute("aria-hidden", "true");
+        if (!sheet?.classList.contains("is-open")) return;
+        sheet.classList.remove("is-open");
+        sheet.setAttribute("aria-hidden", "true");
         document.getElementById("sheetVideo")?.pause();
         document.body.style.overflow = "";
+        if (lastSheetTrigger && typeof lastSheetTrigger.focus === "function") {
+          lastSheetTrigger.focus();
+        }
+        lastSheetTrigger = null;
       }
+
       document.querySelectorAll(".stop-prop").forEach((a) => a.addEventListener("click", (e) => e.stopPropagation()));
       document.querySelectorAll(".open-sheet").forEach((el) => {
-        el.addEventListener("click", () => openSheet(parseInt(el.getAttribute("data-index"), 10)));
+        el.addEventListener("click", () => openSheet(parseInt(el.getAttribute("data-index"), 10), el));
         el.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            openSheet(parseInt(el.getAttribute("data-index"), 10));
+            openSheet(parseInt(el.getAttribute("data-index"), 10), el);
           }
         });
       });
-      document.getElementById("closeSheet")?.addEventListener("click", closeSheet);
+      closeSheetBtn?.addEventListener("click", closeSheet);
       sheet?.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
 
       document.getElementById("sheetUpvoteBtn")?.addEventListener("click", () => {
@@ -1315,13 +1286,16 @@
           .then((d) => {
             if (d && d.ok) {
               activeProj.upvotes = d.upvotes;
-              document.getElementById("sheetUpvotes").textContent = d.upvotes;
+              if (upvoteLabel) {
+                const label = d.already_upvoted ? "Upvoted" : "Upvoted";
+                upvoteLabel.innerHTML = label + ' (<span id="sheetUpvotes">' + d.upvotes + "</span>)";
+              }
             }
           })
           .catch(() => {});
       });
 
-      // 10. Mobile Drawer & ⌘K Command Palette
+      // Mobile drawer & command palette
       const mobBtn = document.getElementById("mobileMenuBtn");
       const mobDrawer = document.getElementById("mobileDrawer");
       let mobOpen = false;
@@ -1339,25 +1313,64 @@
 
       const cmdk = document.getElementById("cmdkModal");
       const cmdkIn = document.getElementById("cmdkInput");
+      const cmdkRows = [...document.querySelectorAll("#cmdkList .cmdk-row")];
       let cmdkOpen = false;
-      function setCmdk(open) {
+      let cmdkIdx = 0;
+      let lastCmdkTrigger = null;
+
+      function getVisibleCmdkRows() {
+        return cmdkRows.filter((r) => r.style.display !== "none");
+      }
+
+      function highlightCmdkRow(nextIdx) {
+        const visible = getVisibleCmdkRows();
+        cmdkRows.forEach((r) => r.classList.remove("is-active"));
+        if (!visible.length) { cmdkIdx = 0; return; }
+        cmdkIdx = ((nextIdx % visible.length) + visible.length) % visible.length;
+        visible[cmdkIdx].classList.add("is-active");
+        visible[cmdkIdx].scrollIntoView({ block: "nearest" });
+      }
+
+      function setCmdk(open, triggerEl) {
+        if (open) lastCmdkTrigger = triggerEl || document.activeElement;
         cmdkOpen = open;
         cmdk?.classList.toggle("is-open", open);
         cmdk?.setAttribute("aria-hidden", String(!open));
         if (open && cmdkIn) {
           cmdkIn.value = "";
-          document.querySelectorAll("#cmdkList .cmdk-row").forEach((r) => (r.style.display = "flex"));
+          cmdkRows.forEach((r) => (r.style.display = "flex"));
+          highlightCmdkRow(0);
           setTimeout(() => cmdkIn.focus(), 40);
+        } else if (!open && lastCmdkTrigger && typeof lastCmdkTrigger.focus === "function") {
+          lastCmdkTrigger.focus();
+          lastCmdkTrigger = null;
         }
       }
-      document.getElementById("cmdkTrigger")?.addEventListener("click", () => setCmdk(true));
+
+      document.getElementById("cmdkTrigger")?.addEventListener("click", function () { setCmdk(true, this); });
       cmdk?.addEventListener("click", (e) => { if (e.target === cmdk) setCmdk(false); });
       document.querySelectorAll(".cmdk-act").forEach((a) => a.addEventListener("click", () => setCmdk(false)));
       cmdkIn?.addEventListener("input", (e) => {
         const q = e.target.value.toLowerCase().trim();
-        document.querySelectorAll("#cmdkList .cmdk-row").forEach((r) => {
+        cmdkRows.forEach((r) => {
           r.style.display = !q || r.textContent.toLowerCase().includes(q) ? "flex" : "none";
         });
+        highlightCmdkRow(0);
+      });
+      cmdkIn?.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          highlightCmdkRow(cmdkIdx + 1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          highlightCmdkRow(cmdkIdx - 1);
+        } else if (e.key === "Enter") {
+          const visible = getVisibleCmdkRows();
+          if (visible[cmdkIdx]) {
+            e.preventDefault();
+            visible[cmdkIdx].click();
+          }
+        }
       });
 
       const EMAIL = "{{ settings.primary_email|escapejs }}";
@@ -1389,7 +1402,7 @@
         }
       });
 
-      // 11. Lenis Smooth Scroll (Always active on wheel; never blocked by Windows MinAnimate=0!)
+      // Smooth scrolling
       window.addEventListener("load", () => {
         if (typeof window.Lenis === "function") {
           window.__lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
@@ -1398,7 +1411,7 @@
         }
       });
 
-      // 12. Accessible AJAX Contact Form
+      // Contact form
       const form = document.getElementById("contactForm");
       const statusEl = document.getElementById("cStatus");
       const submitEl = document.getElementById("cSubmit");
@@ -1422,7 +1435,7 @@
             statusEl.classList.remove("hidden");
             if (res.ok && data.ok) {
               statusEl.style.color = "var(--status-ok)";
-              statusEl.textContent = data.message || "Thank you! Message received.";
+              statusEl.textContent = data.message || "Thank you. Message received.";
               form.reset();
             } else {
               statusEl.style.color = "var(--status-err)";

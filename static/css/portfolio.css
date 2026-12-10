@@ -1,24 +1,24 @@
-/* ==========================================================================
-   SAKIB.DEV — 3D Animated Spatial Studio Portfolio (Clean-Room Architecture)
-   Inspired by MoncyDev 3D Character Stage + Cosmos Studio + Lusion Floating UI
-   100% Original Code · Zero Purple AI-Slop · Harmonized with Sakib's Portrait
-   ========================================================================== */
+/* Portfolio design tokens and layout styles */
 
 :root,
 html[data-theme="dark"] {
-  /* 60% Obsidian-Indigo Canvas / 30% Carbon Surface / 10% Vibrant Terracotta + Cobalt-Cyan */
   --bg: #07080C;
   --bg-2: #0C0F16;
   --bg-rgb: 7, 8, 12;
   --surface: #11141C;
   --surface-glass: rgba(17, 20, 28, 0.80);
-  --ink: #F6F3ED;            /* 17.9:1 on --bg */
-  --ink-2: #C2C7D4;          /* 11.5:1 on --bg */
-  --ink-3: #8E96A8;          /* 6.03:1 on --surface (WCAG AA) */
-  --accent: #F06035;         /* Vibrant Terracotta Ember */
-  --accent-solid: #CE4019;   /* 4.81:1 with #FFFFFF CTA label */
+  --media-bg: #0A0B0E;
+  --fallback-a: #10131A;
+  --fallback-b: #191E28;
+  --ink: #F6F3ED;
+  --ink-2: #C2C7D4;
+  --ink-3: #8E96A8;
+  --accent: #F06035;
+  --accent-rgb: 240, 96, 53;
+  --accent-solid: #CE4019;
   --accent-hover: #E04E24;
-  --accent-2: #64B5F6;       /* Luminous Cobalt-Cyan */
+  --accent-2: #64B5F6;
+  --accent-2-rgb: 100, 181, 246;
   --accent-soft: rgba(240, 96, 53, 0.14);
   --accent-2-soft: rgba(100, 181, 246, 0.14);
   --rule: rgba(246, 243, 237, 0.12);
@@ -31,19 +31,23 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="light"] {
-  /* 60% Warm Tactile Cream / 30% Soft Ivory & Sand / 10% Vermilion + Deep Cobalt */
   --bg: #F3ECE1;
   --bg-2: #E9E0D2;
   --bg-rgb: 243, 236, 225;
-  --surface: #FAF5EC;        /* Warm Ivory — zero stark #FFFFFF */
+  --surface: #FAF5EC;
   --surface-glass: rgba(250, 245, 236, 0.88);
-  --ink: #161412;            /* 14.9:1 on --bg */
-  --ink-2: #433E38;          /* 8.95:1 on --bg */
-  --ink-3: #5C554D;          /* 6.17:1 on --bg (WCAG AA Pass!) */
-  --accent: #BA3E1A;         /* Vibrant Editorial Vermilion */
-  --accent-solid: #BA3E1A;   /* 5.10:1 with #FAF5EC CTA label */
+  --media-bg: #E6DDD0;
+  --fallback-a: #EFE7DA;
+  --fallback-b: #E4D8C6;
+  --ink: #161412;
+  --ink-2: #433E38;
+  --ink-3: #5C554D;
+  --accent: #BA3E1A;
+  --accent-rgb: 186, 62, 26;
+  --accent-solid: #BA3E1A;
   --accent-hover: #9F3212;
-  --accent-2: #27517A;       /* Deep Cobalt Slate (7.05:1) */
+  --accent-2: #27517A;
+  --accent-2-rgb: 39, 81, 122;
   --accent-soft: rgba(186, 62, 26, 0.11);
   --accent-2-soft: rgba(39, 81, 122, 0.11);
   --rule: #D6CBB8;
@@ -80,6 +84,17 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Subtle tactile paper texture in light mode */
+html[data-theme="light"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 ::selection {
   background: var(--accent);
   color: #FFFFFF;
@@ -94,7 +109,7 @@ body {
   font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
 }
 
-/* Top hairline scroll progress indicator (Zeigarnik spatial cue) */
+/* Scroll progress hairline */
 .scroll-progress-bar {
   position: fixed;
   top: 0;
@@ -107,7 +122,7 @@ body {
   transition: width 0.08s linear;
 }
 
-/* Smooth Motion Choreography Scroll Reveals (Disney Ease-Out Follow-Through) */
+/* Section entrance animation */
 .reveal-glide {
   opacity: 0;
   transform: translate3d(0, 34px, 0);
@@ -120,7 +135,7 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
-/* Fixed Full-Viewport 3D Character Stage (Spans Hero -> About -> What I Do like moncy.dev!) */
+/* Fixed 3D character viewport layer */
 .character-stage-fixed {
   position: fixed;
   inset: 0;
@@ -140,7 +155,6 @@ body {
   display: block;
 }
 
-/* Soft Volumetric Character Shoulder Rim Aura (Synced with 3D Character!) */
 .character-rim-aura {
   position: absolute;
   top: 52%;
@@ -149,7 +163,12 @@ body {
   height: clamp(320px, 44vw, 580px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 48%, rgba(229, 92, 52, 0.28) 0%, rgba(127, 166, 204, 0.18) 42%, rgba(5, 5, 6, 0) 72%);
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(var(--accent-rgb), 0.28) 0%,
+    rgba(var(--accent-2-rgb), 0.18) 42%,
+    rgba(var(--bg-rgb), 0) 72%
+  );
   filter: blur(46px);
   pointer-events: none;
   z-index: 1;
@@ -157,10 +176,15 @@ body {
 }
 
 html[data-theme="light"] .character-rim-aura {
-  background: radial-gradient(circle at 50% 48%, rgba(186, 62, 26, 0.16) 0%, rgba(39, 81, 122, 0.13) 44%, rgba(243, 236, 225, 0) 72%);
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(var(--accent-rgb), 0.16) 0%,
+    rgba(var(--accent-2-rgb), 0.13) 44%,
+    rgba(var(--bg-rgb), 0) 72%
+  );
 }
 
-/* Borderless Editorial Spec Strip in #about (Zero Boxy AI-Slop Cards!) */
+/* About summary strip */
 .about-spec-strip {
   display: grid;
   grid-template-columns: 1fr;
@@ -218,9 +242,7 @@ html[data-theme="light"] .character-rim-aura {
   }
 }
 
-/* ==========================================================================
-   1. CINEMA PRELOADER CURTAIN (Auto-completes smoothly, never stalls!)
-   ========================================================================== */
+/* Preloader */
 .preloader-curtain {
   position: fixed;
   inset: 0;
@@ -276,9 +298,7 @@ html[data-theme="light"] .character-rim-aura {
   letter-spacing: 0.08em;
 }
 
-/* ==========================================================================
-   2. SPRING MAGNETIC CURSOR (Desktop pointer: fine only)
-   ========================================================================== */
+/* Desktop custom cursor */
 #studioCursor {
   position: fixed;
   top: 0;
@@ -286,8 +306,8 @@ html[data-theme="light"] .character-rim-aura {
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  border: 1.5px solid rgba(229, 92, 52, 0.72);
-  background: rgba(229, 92, 52, 0.08);
+  border: 1.5px solid rgba(var(--accent-rgb), 0.72);
+  background: rgba(var(--accent-rgb), 0.08);
   pointer-events: none;
   z-index: 100;
   transform: translate3d(-100px, -100px, 0);
@@ -309,13 +329,11 @@ html[data-theme="light"] .character-rim-aura {
 #studioCursor.is-hover {
   width: 54px;
   height: 54px;
-  background: rgba(229, 92, 52, 0.16);
+  background: rgba(var(--accent-rgb), 0.16);
   border-color: var(--accent);
 }
 
-/* ==========================================================================
-   3. MINIMAL FIXED HEADER & DOUBLE-ROLL HOVER LINKS (Moncy Signature!)
-   ========================================================================== */
+/* Navigation header */
 .studio-nav {
   position: fixed;
   top: 0;
@@ -323,7 +341,7 @@ html[data-theme="light"] .character-rim-aura {
   right: 0;
   z-index: 60;
   padding: 0.85rem 0;
-  background: rgba(7, 8, 12, 0.78);
+  background: rgba(var(--bg-rgb), 0.80);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--rule);
@@ -331,8 +349,7 @@ html[data-theme="light"] .character-rim-aura {
 }
 
 html[data-theme="light"] .studio-nav {
-  background: rgba(243, 236, 225, 0.88);
-  border-bottom: 1px solid var(--rule);
+  background: rgba(var(--bg-rgb), 0.88);
 }
 
 .studio-nav-inner {
@@ -343,7 +360,6 @@ html[data-theme="light"] .studio-nav {
   gap: 1rem;
 }
 
-/* Double-roll vertical kinetic link */
 .roll-link {
   position: relative;
   display: inline-flex;
@@ -373,11 +389,12 @@ html[data-theme="light"] .studio-nav {
 }
 
 .roll-link:hover > span,
-.roll-link:focus-visible > span {
+.roll-link:focus-visible > span,
+.roll-link.is-current > span {
   transform: translateY(-100%);
 }
 
-/* Floating Tactile Futuristic Glass Capsule Buttons */
+/* Capsule buttons */
 .float-pill {
   display: inline-flex;
   align-items: center;
@@ -402,7 +419,7 @@ html[data-theme="light"] .studio-nav {
 .float-pill:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  box-shadow: 0 14px 36px -10px rgba(240, 96, 53, 0.34);
+  box-shadow: 0 14px 36px -10px rgba(var(--accent-rgb), 0.34);
 }
 
 .float-pill:active {
@@ -413,7 +430,7 @@ html[data-theme="light"] .studio-nav {
   background: var(--accent-solid);
   border-color: var(--accent-solid);
   color: #FAF5EC;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px -10px rgba(206, 64, 25, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px -10px rgba(var(--accent-rgb), 0.45);
 }
 
 .float-pill-accent:hover {
@@ -422,9 +439,7 @@ html[data-theme="light"] .studio-nav {
   border-color: var(--accent-hover);
 }
 
-/* ==========================================================================
-   4. FIXED FLOATING SOCIAL RAIL (BOTTOM-LEFT) & RESUME PILL (BOTTOM-RIGHT)
-   ========================================================================== */
+/* Fixed social rail and resume shortcut */
 .floating-social-rail {
   position: fixed;
   left: clamp(0.85rem, 1.5vw, 1.5rem);
@@ -459,7 +474,7 @@ html[data-theme="light"] .studio-nav {
 .social-float-btn:hover {
   color: var(--ink);
   border-color: var(--accent);
-  box-shadow: 0 0 22px rgba(229, 92, 52, 0.28);
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.28);
   transform: scale(1.1);
 }
 
@@ -477,9 +492,7 @@ html[data-theme="light"] .studio-nav {
   }
 }
 
-/* ==========================================================================
-   5. HERO STAGE — FULL 100VH 3D HUMAN-FACE AVATAR STAGE (Canvas #1)
-   ========================================================================== */
+/* Hero stage */
 .hero-3d-stage {
   position: relative;
   z-index: 6;
@@ -505,7 +518,6 @@ html[data-theme="light"] .studio-nav {
   background-color: var(--bg);
 }
 
-/* Prominent Framed Studio Portrait Card inside Desktop #about (Coexists cleanly with 3D Stage!) */
 .about-portrait-box {
   position: relative;
   padding: 8px;
@@ -543,7 +555,6 @@ html[data-theme="light"] .studio-nav {
   #heroRightFlank {
     order: 3;
   }
-  /* Theme-adaptive lower gradient scrim so Hero name & role stay 100% legible in Dark & Warm Cream */
   .hero-3d-stage::after {
     content: "";
     position: absolute;
@@ -632,7 +643,6 @@ html[data-theme="light"] .studio-nav {
   color: var(--ink);
 }
 
-/* Kinetic Alternating Slot-Machine Role Switcher (Moncy Signature!) */
 .role-slot-window {
   position: relative;
   height: clamp(2.1rem, 3.4vw, 3.35rem);
@@ -707,9 +717,7 @@ html[data-theme="light"] .studio-nav {
   }
 }
 
-/* ==========================================================================
-   6. ABOUT SECTION (REAL PERSONAL PORTRAIT STAGE)
-   ========================================================================== */
+/* About portrait frame */
 .portrait-stage-frame {
   position: relative;
   border-radius: 22px;
@@ -729,9 +737,7 @@ html[data-theme="light"] .studio-nav {
   display: block;
 }
 
-/* ==========================================================================
-   7. WHAT I DO — SIGNATURE CORNER-BRACKET DASHED EXPANDABLE CARDS
-   ========================================================================== */
+/* Focus cards */
 .dashed-box {
   position: relative;
   border: 1px dashed var(--dashed);
@@ -779,7 +785,6 @@ html[data-theme="light"] .studio-nav {
   color: var(--ink);
 }
 
-/* Mobile 3D Seated Desk Showcase Window (Allows Mobile Visitors to See 3D Sakib Typing at PC!) */
 .mobile-desk-stage-slot {
   height: 310px;
   pointer-events: none;
@@ -791,9 +796,7 @@ html[data-theme="light"] .studio-nav {
   }
 }
 
-/* ==========================================================================
-   8. MY CAREER & EXPERIENCE — GLOWING VERTICAL SCROLL TIMELINE SPINE (MOBILE + DESKTOP!)
-   ========================================================================== */
+/* Career timeline */
 .career-timeline {
   position: relative;
 }
@@ -824,7 +827,7 @@ html[data-theme="light"] .studio-nav {
   width: 100%;
   height: 30%;
   background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
-  box-shadow: 0 0 18px rgba(229, 92, 52, 0.55);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55);
   transition: height 0.12s linear;
 }
 
@@ -837,7 +840,7 @@ html[data-theme="light"] .studio-nav {
   border-radius: 999px;
   transform: translateX(-50%);
   background: var(--accent);
-  box-shadow: 0 0 22px 4px rgba(229, 92, 52, 0.75);
+  box-shadow: 0 0 22px 4px rgba(var(--accent-rgb), 0.72);
 }
 
 .career-row {
@@ -894,9 +897,7 @@ html[data-theme="light"] .studio-nav {
   }
 }
 
-/* ==========================================================================
-   9. MY WORK — HORIZONTAL SHOWCASE TRACK + FLOATING FILTER PILLS
-   ========================================================================== */
+/* Projects carousel */
 .work-track {
   display: flex;
   gap: 1.5rem;
@@ -945,8 +946,19 @@ html[data-theme="light"] .studio-nav {
   width: 100%;
   border-radius: 13px;
   overflow: hidden;
-  background: #0A0B0E;
+  background: var(--media-bg);
   border: 1px solid var(--rule);
+}
+
+.work-fallback-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--fallback-a) 0%, var(--fallback-b) 100%);
+  color: var(--ink);
 }
 
 .work-media-frame img,
@@ -988,9 +1000,7 @@ html[data-theme="light"] .studio-nav {
   color: #FAF5EC;
 }
 
-/* ==========================================================================
-   10. MY TECH STACK — FULL-BLEED 3D PORCELAIN SPHERES (Moncy Signature!) + SWISS LEDGER
-   ========================================================================== */
+/* Tech stack 3D stage and index */
 .tech-fullbleed-stage {
   position: relative;
   width: 100%;
@@ -1026,7 +1036,6 @@ html[data-theme="light"] .studio-nav {
   opacity: 0.88;
 }
 
-/* Floating Frosted Sphere Inspector Tooltip (Hover / Capture Feedback!) */
 .tech-sphere-tooltip {
   position: absolute;
   top: 0;
@@ -1062,7 +1071,6 @@ html[data-theme="light"] .studio-nav {
   flex-shrink: 0;
 }
 
-/* Live Skill Explainer Inspector Bar + Expanded Detail Mode */
 .cap-inspector {
   display: flex;
   flex-wrap: wrap;
@@ -1145,7 +1153,6 @@ html[data-theme="light"] .studio-nav {
   cursor: grabbing;
 }
 
-/* Refined Interactive Capability Showcase (Replaces Dry Dot-Lines & Clunky Box Walls!) */
 .cap-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1177,10 +1184,6 @@ html[data-theme="light"] .studio-nav {
   transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cap-panel:hover {
-  border-top-color: var(--rule-strong);
-}
-
 .cap-panel:hover::before {
   width: 100%;
 }
@@ -1202,7 +1205,7 @@ html[data-theme="light"] .studio-nav {
   justify-content: center;
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(229, 92, 52, 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
   flex-shrink: 0;
 }
 
@@ -1227,7 +1230,7 @@ html[data-theme="light"] .studio-nav {
 
 .cap-dot-pro {
   background: var(--accent);
-  box-shadow: 0 0 8px rgba(229, 92, 52, 0.7);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.68);
 }
 
 .cap-dot-used {
@@ -1239,9 +1242,7 @@ html[data-theme="light"] .studio-nav {
   background: transparent;
 }
 
-/* ==========================================================================
-   11. CONTACT STAGE, CASE STUDY SHEET, ⌘K PALETTE & MOBILE DRAWER
-   ========================================================================== */
+/* Contact, case study sheet, command palette and mobile menu */
 .contact-input {
   width: 100%;
   background: transparent;
@@ -1337,7 +1338,8 @@ html[data-theme="light"] .studio-nav {
   text-align: left;
 }
 
-.cmdk-row:hover {
+.cmdk-row:hover,
+.cmdk-row.is-active {
   background: var(--accent-soft);
 }
 
@@ -1365,7 +1367,12 @@ html[data-theme="light"] .studio-nav {
   outline-offset: 2px;
 }
 
-/* Explicit user motion pause (never silently killed by Windows MinAnimate=0!) */
+/* Explicit motion toggle (controlled from command palette) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 html[data-motion="reduced"] .role-slot-track,
 html[data-motion="reduced"] .preloader-marquee {
   animation: none !important;

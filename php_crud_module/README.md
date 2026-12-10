@@ -1,31 +1,31 @@
 # PHP + MySQLi Procedural CRUD Module
 
 - **Course:** Web Technologies Theory (`CSE 323`) & Sessional (`CSE 324`)
-- **Author:** Md. Najmus Sakib Rahatul (`Student ID: 1119003`)
+- **Author:** Md. Najmus Sakib Rahatul (`ID: 1119003`)
 - **Institution:** Dept. of Computer Science & Engineering, BAIUST, Cumilla
 
 ---
 
-## Academic Objective
+## Purpose
 
-This standalone companion module demonstrates procedural **PHP 8.x + MySQLi** relational database integration and a complete **Create, Read, Update, Delete (CRUD)** lifecycle alongside the primary Python Django 5.1 MVT & PostgreSQL architecture.
+Standalone procedural **PHP 8 + MySQLi** CRUD companion module built for the BAIUST CSE 323/324 syllabus alongside the main Django 5 + PostgreSQL portfolio application.
 
-## Module Architecture
+## Files
 
 | File | Responsibility |
 | :--- | :--- |
-| `db.php` | Relational MySQLi connection layer with automatic `portfolio_db` schema initialization (`projects` and `messages` tables). |
-| `index.php` | Master management dashboard providing live keyword filtering, project catalog view, and message inbox inspection. |
-| `create.php` | Parameterized SQL `INSERT` workflow using MySQLi prepared statements. |
-| `update.php` | Parameterized SQL `UPDATE` workflow for editing stored portfolio entries. |
-| `delete.php` | Parameterized SQL `DELETE` handler with validation safeguards. |
-| `crud_api.php` | JSON REST interface bridging procedural PHP persistence with client-side requests. |
+| `db.php` | MySQLi connection setup, automatic `portfolio_db` schema creation (`projects` and `messages` tables), CSRF helpers, and URL validation. |
+| `index.php` | Project and message overview with prepared-statement search filtering and POST-based delete forms. |
+| `create.php` | Form and prepared `INSERT` handler for adding project records. |
+| `update.php` | Form and prepared `UPDATE` handler for editing existing project records. |
+| `delete.php` | POST-only, CSRF-verified prepared `DELETE` handler for projects and messages. |
 
-## Security Practices Demonstrated
+## Security Controls
 
-- **SQL Injection Prevention:** All write and lookup queries rely on bound MySQLi prepared statements rather than interpolated query strings.
-- **Output Escaping:** Dynamic HTML fields are sanitized before rendering to prevent XSS.
+- **Prepared Statements:** Every search, insert, update, and delete query binds parameters via `mysqli_prepare` and `mysqli_stmt_bind_param`.
+- **CSRF Protection:** All mutating forms (`create.php`, `update.php`, `delete.php`) validate a session-bound random token with `hash_equals`.
+- **Output & URL Safety:** Dynamic output is escaped with `htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`, and external repository URLs are restricted to `http` and `https` schemes.
 
 ---
 
-*Copyright © 2026 Md. Najmus Sakib Rahatul. All Rights Reserved — governed by the root [`LICENSE`](../LICENSE).*
+*Copyright &copy; 2026 Md. Najmus Sakib Rahatul. All Rights Reserved — see root [`LICENSE`](../LICENSE).*

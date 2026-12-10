@@ -1,13 +1,13 @@
 {% extends "admin/base_site.html" %}
 {% load static %}
 
-{% block title %}{{ title }} | Sakib Portfolio CMS{% endblock %}
+{% block title %}{{ title }} | sakib.dev Admin{% endblock %}
 
 {% block branding %}
 <div id="site-name">
-  <a href="{% url 'admin:index' %}" style="display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-0.02em;color:#f8fafc;text-decoration:none;">
-    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 8px rgba(16,185,129,0.6);"></span>
-    <span>Sakib Portfolio // Secret Admin Studio</span>
+  <a href="{% url 'admin:index' %}" style="display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-0.02em;color:#f6f3ed;text-decoration:none;">
+    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f06035;"></span>
+    <span>sakib.dev Admin</span>
   </a>
 </div>
 {% endblock %}
@@ -16,23 +16,23 @@
 {{ block.super }}
 <style>
   :root {
-    --primary: #4f46e5;
-    --secondary: #4338ca;
-    --accent: #10b981;
+    --primary: #ce4019;
+    --secondary: #b83714;
+    --accent: #64b5f6;
     --primary-fg: #ffffff;
-    --body-fg: #f1f5f9;
-    --body-bg: #090a0f;
-    --body-quiet-color: #94a3b8;
+    --body-fg: #f6f3ed;
+    --body-bg: #07080c;
+    --body-quiet-color: #8e96a8;
     --body-loud-color: #ffffff;
-    --header-color: #f8fafc;
-    --header-bg: #12151f;
-    --breadcrumbs-fg: #94a3b8;
-    --breadcrumbs-bg: #0f121b;
-    --link-fg: #818cf8;
-    --link-hover-color: #a5b4fc;
-    --link-selected-fg: #6366f1;
-    --hairline-color: rgba(255, 255, 255, 0.08);
-    --border-color: rgba(255, 255, 255, 0.12);
+    --header-color: #f6f3ed;
+    --header-bg: #11141c;
+    --breadcrumbs-fg: #8e96a8;
+    --breadcrumbs-bg: #0c0f16;
+    --link-fg: #64b5f6;
+    --link-hover-color: #93c5fd;
+    --link-selected-fg: #f06035;
+    --hairline-color: rgba(246, 243, 237, 0.1);
+    --border-color: rgba(246, 243, 237, 0.14);
   }
   body {
     background-color: var(--body-bg);
@@ -44,25 +44,25 @@
     border-bottom: 1px solid var(--hairline-color);
   }
   .module, .inline-group, .change-list, .form-row {
-    background: #12151f !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: #11141c !important;
+    border: 1px solid rgba(246, 243, 237, 0.1) !important;
     border-radius: 8px !important;
   }
   input[type="text"], input[type="password"], input[type="email"], input[type="url"], textarea, select {
-    background: #090a0f !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: #07080c !important;
+    color: #f6f3ed !important;
+    border: 1px solid rgba(246, 243, 237, 0.18) !important;
     border-radius: 6px !important;
     padding: 6px 10px !important;
   }
   .button, input[type="submit"], input[type="button"], .submit-row input {
-    background: #4f46e5 !important;
+    background: #ce4019 !important;
     border-radius: 6px !important;
     color: #ffffff !important;
     font-weight: 600 !important;
   }
   .button:hover, input[type="submit"]:hover {
-    background: #4338ca !important;
+    background: #e04e24 !important;
   }
 </style>
 {% endblock %}

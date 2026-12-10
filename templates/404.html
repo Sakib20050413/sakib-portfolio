@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sakib-3d-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | sakib.dev</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/brand/sakib-mark.svg' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root, html[data-theme="dark"] {
+      --bg: #07080C;
+      --surface: #11141C;
+      --ink: #F6F3ED;
+      --ink-2: #C2C7D4;
+      --accent: #F06035;
+      --accent-solid: #CE4019;
+      --rule: rgba(246, 243, 237, 0.14);
+    }
+    html[data-theme="light"] {
+      --bg: #F3ECE1;
+      --surface: #FAF5EC;
+      --ink: #161412;
+      --ink-2: #433E38;
+      --accent: #BA3E1A;
+      --accent-solid: #BA3E1A;
+      --rule: #D6CBB8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    main {
+      max-width: 460px;
+      width: 100%;
+      padding: 36px 32px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      text-align: center;
+    }
+    .code {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 10px 0 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+    }
+    p {
+      margin: 0 0 24px;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--accent-solid);
+      color: #FAF5EC;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code">Error 404</p>
+    <h1>Page not found</h1>
+    <p>The page you requested does not exist or may have moved.</p>
+    <a href="/">&larr; Back to portfolio</a>
+  </main>
+</body>
+</html>

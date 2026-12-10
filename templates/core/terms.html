@@ -1,55 +1,169 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sakib-3d-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — {{ settings.full_name|default:"Md Najmus Sakib Rahatul" }} &amp; AutoShorts Studio</title>
-  <meta name="description" content="Official Terms of Service for sakib-portfolio, AutoShorts (YouTube), and AutoShorts Studio (Meta App)." />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta name="description" content="Terms of Service for sakib-portfolio, AutoShorts (YouTube), and AutoShorts Studio (Meta App)." />
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/brand/sakib-mark.svg' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, html[data-theme="dark"] {
+      --bg: #07080C;
+      --surface: #11141C;
+      --ink: #F6F3ED;
+      --ink-2: #C2C7D4;
+      --ink-3: #8E96A8;
+      --accent: #F06035;
+      --accent-2: #64B5F6;
+      --rule: rgba(246, 243, 237, 0.12);
+    }
+    html[data-theme="light"] {
+      --bg: #F3ECE1;
+      --surface: #FAF5EC;
+      --ink: #161412;
+      --ink-2: #433E38;
+      --ink-3: #5C554D;
+      --accent: #BA3E1A;
+      --accent-2: #27517A;
+      --rule: #D6CBB8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
+      padding: clamp(24px, 4vw, 42px);
+    }
+    .doc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .eyebrow {
+      margin: 0 0 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0;
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      letter-spacing: -0.025em;
+    }
+    h2 {
+      margin: 26px 0 10px;
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+    p, li { color: var(--ink-2); }
+    strong { color: var(--ink); }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.88em;
+      color: var(--accent-2);
+    }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .doc-foot {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#090a0f] text-[#f3f4f6] antialiased px-4 py-12">
-  <main class="max-w-3xl mx-auto bg-[#11131c] border border-white/10 rounded-2xl p-6 sm:p-10 space-y-6">
-    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+<body>
+  <main>
+    <div class="doc-head">
       <div>
-        <p class="text-xs font-mono uppercase tracking-widest text-indigo-400">Legal &amp; API Compliance</p>
-        <h1 class="text-2xl sm:text-3xl font-bold mt-1">Terms of Service</h1>
+        <p class="eyebrow">Legal &amp; API Compliance</p>
+        <h1>Terms of Service</h1>
       </div>
-      <a href="/" class="text-xs font-mono px-3 py-1.5 rounded-lg border border-white/15 hover:border-indigo-400 transition">← Portfolio</a>
+      <a href="/" class="back-link">&larr; Portfolio</a>
     </div>
 
-    <p class="text-sm text-gray-300">
+    <p>
       <strong>Last Updated:</strong> {{ last_updated }} &middot;
       <strong>Operator:</strong> {{ settings.full_name|default:"Md Najmus Sakib Rahatul" }}
     </p>
 
-    <section class="space-y-2 text-sm leading-relaxed text-gray-300">
-      <h2 class="text-lg font-semibold text-white">1. Acceptance of Terms</h2>
+    <section>
+      <h2>1. Acceptance of Terms</h2>
       <p>
-        By accessing <code class="text-indigo-300">sakib-portfolio-green.vercel.app</code> or authorizing our first-party creator publishing tools (<strong>AutoShorts</strong> and <strong>AutoShorts Studio</strong>), you agree to these Terms of Service.
+        By accessing <code>sakib-portfolio-green.vercel.app</code> or authorizing our first-party creator publishing tools (<strong>AutoShorts</strong> and <strong>AutoShorts Studio</strong>), you agree to these Terms of Service.
       </p>
     </section>
 
-    <section class="space-y-2 text-sm leading-relaxed text-gray-300">
-      <h2 class="text-lg font-semibold text-white">2. Authorized First-Party Publishing Use</h2>
-      <ul class="list-disc pl-5 space-y-1">
+    <section>
+      <h2>2. Authorized First-Party Publishing Use</h2>
+      <ul>
         <li><strong>AutoShorts</strong> and <strong>AutoShorts Studio</strong> are private creator automation workflows designed for managing owned YouTube channels and Facebook Pages.</li>
         <li>All uploaded scripts, voiceovers, and motion-graphics assets must represent original educational content complying with platform guidelines.</li>
-        <li>You agree to comply with the <a href="https://www.youtube.com/t/terms" class="text-indigo-400 underline" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://developers.facebook.com/terms" class="text-indigo-400 underline" target="_blank" rel="noopener">Meta Platform Terms</a>.</li>
+        <li>You agree to comply with the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a> and <a href="https://developers.facebook.com/terms" target="_blank" rel="noopener noreferrer">Meta Platform Terms</a>.</li>
       </ul>
     </section>
 
-    <section class="space-y-2 text-sm leading-relaxed text-gray-300">
-      <h2 class="text-lg font-semibold text-white">3. Intellectual Property &amp; Disclaimer</h2>
+    <section>
+      <h2>3. Intellectual Property &amp; Disclaimer</h2>
       <p>
         All custom portfolio code, visual designs, and generated media published through owned channels remain the property of their respective creator. This site and its tools are provided "as is" without warranties of uninterrupted uptime or monetization outcomes.
       </p>
     </section>
 
-    <section class="space-y-2 text-sm leading-relaxed text-gray-300 border-t border-white/10 pt-4">
+    <section class="doc-foot">
       <p>
-        Questions? Contact <a href="mailto:mdnajmussakib2003@gmail.com" class="text-indigo-400 underline">mdnajmussakib2003@gmail.com</a>.
-        View our <a href="/privacy/" class="text-indigo-400 underline">Privacy Policy &amp; Data Deletion Instructions</a>.
+        Questions? Contact <a href="mailto:md.najmus.sakib.rahatul.2005@gmail.com">md.najmus.sakib.rahatul.2005@gmail.com</a>.
+        View our <a href="/privacy/">Privacy Policy &amp; Data Deletion Instructions</a>.
       </p>
     </section>
   </main>
