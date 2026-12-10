@@ -96,12 +96,11 @@ def terms_of_service_view(request):
 
 
 def robots_txt_view(request):
-    admin_slug = getattr(settings, "ADMIN_URL", "studio-7f3k").strip("/")
     lines = [
         "User-agent: *",
         "Allow: /",
         "Disallow: /admin/",
-        f"Disallow: /{admin_slug}/",
+        "Disallow: /api/",
         "",
         "Sitemap: https://sakib-portfolio-green.vercel.app/sitemap.xml",
     ]

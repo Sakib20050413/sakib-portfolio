@@ -40,7 +40,7 @@ class PortfolioCoreTests(TestCase):
         robots = self.client.get("/robots.txt")
         self.assertEqual(robots.status_code, 200)
         self.assertContains(robots, "Disallow: /admin/")
-        self.assertContains(robots, f"Disallow: /{admin_slug}/")
+        self.assertNotContains(robots, admin_slug)
 
         sitemap = self.client.get("/sitemap.xml")
         self.assertEqual(sitemap.status_code, 200)
