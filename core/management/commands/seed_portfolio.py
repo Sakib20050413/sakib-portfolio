@@ -317,7 +317,7 @@ def run_canonical_seed():
             ),
             "tech_stack_csv": "ESP32-S3, C++, INMP441 I2S DMA, 512-Pt FFT, 395nm UV, LM393 IR, TinyML",
             "repo_url": "https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap",
-            "live_url": "",
+            "live_url": "https://mlpipeline-henna.vercel.app/",
             "cover_image_url": "/static/img/projects/wingbeat-tinynet-3d.webp",
             "order": 6,
             "featured": True,

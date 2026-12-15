@@ -189,8 +189,8 @@
       .sheet { padding: 22px 18px; }
     }
     @media print {
-      @page { margin: 0.38in 0.44in; size: A4 portrait; }
-      body { background: #ffffff !important; padding: 0 !important; font-size: 9.5pt; line-height: 1.38; }
+      @page { margin: 0.34in 0.42in; size: A4 portrait; }
+      body { background: #ffffff !important; padding: 0 !important; font-size: 9.2pt; line-height: 1.34; }
       .toolbar { display: none !important; }
       .sheet {
         max-width: 100% !important;
@@ -198,7 +198,22 @@
         box-shadow: none !important;
         border-radius: 0 !important;
       }
-      section { margin-bottom: 10px; }
+      header { padding-bottom: 8px; margin-bottom: 10px; }
+      h1 { font-size: 20px; margin-bottom: 3px; }
+      .role-line { font-size: 11.6px; margin-bottom: 5px; }
+      .contact-row { font-size: 9.8px; }
+      section { margin-bottom: 8px; }
+      h2 { margin: 0 0 5px; font-size: 10px; padding-bottom: 3px; }
+      .entry { margin-bottom: 6px; }
+      .entry-title { font-size: 11.8px; }
+      .entry-date { font-size: 9.8px; }
+      .entry-sub { font-size: 10.8px; }
+      .entry-body { font-size: 11px; margin-top: 2px; }
+      .entry-bullets { font-size: 10.9px; margin-top: 2px; }
+      .entry-bullets li { margin-bottom: 1px; }
+      .meta-links { font-size: 9.6px; margin-top: 2px; }
+      .skill-row { font-size: 11px; margin-bottom: 2.5px; }
+      .cert-row { padding: 4px 0; }
       a { color: #141518 !important; text-decoration: none !important; border-bottom: 0 !important; }
     }
   </style>
@@ -215,7 +230,7 @@
   <article id="resumeSheet" class="sheet">
     <header>
       <h1>{{ settings.full_name }}</h1>
-      <div class="role-line">Aspiring AI Engineer | Full-Stack Software Developer (Next.js, Django, FastAPI, ESP32-S3) · Cumilla / Dhaka, Bangladesh (UTC+6 · Remote-Ready)</div>
+      <div class="role-line">Full-Stack Software Engineer (Next.js, Django, FastAPI) | Applied AI &amp; Edge TinyML Builder · Remote (Evening/Night UTC+6)</div>
       <div class="contact-row">
         <a href="mailto:{{ settings.primary_email }}">{{ settings.primary_email }}</a>
         {% if settings.whatsapp_number %}<span class="sep">|</span><span>+880 1615-869724</span>{% endif %}
@@ -229,7 +244,7 @@
     <section>
       <h2>Summary</h2>
       <p class="entry-body" style="margin-top:0;">
-        Full-Stack Software Developer and CS undergraduate shipping production web applications (Next.js 16, TypeScript, Django 5, FastAPI, PostgreSQL), real-time ESP32-S3 embedded DSP hardware, and automated Python/Blender/FFmpeg media pipelines. Experienced in REST API design, JWT/OAuth2 authentication, Dockerized backends, and automated testing (Pytest, Playwright). Open to remote software roles, technical internships, and freelance projects (UTC+6).
+        Full-Stack Software Engineer and CS undergraduate shipping production web applications (Next.js 16, TypeScript, Django 5, FastAPI, PostgreSQL), applied AI &amp; workflow automation tools, and real-time ESP32-S3 TinyML hardware (87.08% 6-class acoustic accuracy, 100% bee-safe). Experienced in REST API design, JWT/OAuth2 auth, Dockerized backends, and automated testing (Pytest, Playwright). Available for remote part-time/contract roles (7 PM–3 AM UTC+6) and internships.
       </p>
     </section>
 
@@ -259,7 +274,7 @@
 
     <section>
       <h2>Selected Projects</h2>
-      {% for p in projects|slice:":6" %}
+      {% for p in projects|slice:":8" %}
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">{{ p.title }}</span>
@@ -292,8 +307,16 @@
         </ul>
         {% elif p.slug == 'bio-acoustic-mosquito-trap' %}
         <ul class="entry-bullets">
-          <li>Built a 16 kHz I2S DMA audio pipeline on ESP32-S3 running a 512-point Hann-windowed Radix-2 FFT to isolate 350–620 Hz female wingbeats and H2/H1 ratios.</li>
-          <li>Paired acoustic screening with 6x 395nm UV lures, dual LM393 IR entry gates, and selective fan relay actuation to avoid capturing non-target insects.</li>
+          <li>Trained and flashed a 7.18 KB QAT INT8 TinyML classifier (WingBeat-TinyNet v6.0) on ESP32-S3 achieving 87.08% 6-class accuracy and 100.00% bee safety across 13,256 real frames.</li>
+          <li>Built a 16 kHz I2S DMA 512-point Radix-2 FFT pipeline with spectral whitening, 6x 395nm UV lures, dual LM393 IR entry gates, and selective fan relay actuation.</li>
+        </ul>
+        {% elif p.slug == 'smartspend' %}
+        <ul class="entry-bullets">
+          <li>Built a Django personal finance ledger with authenticated category budgets, automated balance rollups, and interactive Chart.js analytics deployed on Vercel.</li>
+        </ul>
+        {% elif p.slug == 'cowork-api' %}
+        <ul class="entry-bullets">
+          <li>Built a containerized FastAPI + SQLAlchemy + PostgreSQL multi-tenant booking backend with RBAC, HS256 JWT token rotation, and Pytest integration suites.</li>
         </ul>
         {% else %}
         <p class="entry-body">{{ p.summary }}</p>
@@ -392,12 +415,28 @@
       });
 
       const plain = lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
-      navigator.clipboard.writeText(plain).then(() => {
+      const markCopied = () => {
         const orig = this.textContent;
         this.textContent = "Copied ✓";
         setTimeout(() => { this.textContent = orig; }, 2200);
-      }).catch(() => {});
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(plain).then(markCopied).catch(() => fallbackCopy(plain, markCopied));
+      } else {
+        fallbackCopy(plain, markCopied);
+      }
     });
+
+    function fallbackCopy(text, onDone) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); onDone(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
   </script>
 </body>
 </html>

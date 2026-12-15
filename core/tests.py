@@ -34,6 +34,10 @@ class PortfolioCoreTests(TestCase):
         response = self.client.get(reverse("printable_cv"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Md Najmus Sakib Rahatul")
+        self.assertContains(response, "87.08%")
+        self.assertContains(response, "mlpipeline-henna.vercel.app")
+        self.assertContains(response, "CoWork API")
+        self.assertContains(response, "UTC+6")
 
     def test_robots_and_sitemap(self):
         admin_slug = getattr(settings, "ADMIN_URL", "studio-7f3k").strip("/")
