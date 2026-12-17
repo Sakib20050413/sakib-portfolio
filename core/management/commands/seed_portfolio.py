@@ -173,6 +173,33 @@ def run_canonical_seed():
     Project.objects.all().delete()
     projects_data = [
         {
+            "title": "BakiBoi (বাকিবই) — AI & HMAC-SHA256 SME Ledger",
+            "slug": "bakiboi-dokanlens-ai",
+            "category": "WEB",
+            "summary": "Zero-typing FinTech ledger for Bangladeshi Mudir Dokans: Gemini MRP/Bangla voice billing, two-party QR HMAC-SHA256 chain, Trust Score, and CMSME bank PDF.",
+            "description": (
+                "Problem:\n"
+                "Millions of neighborhood Mudir Dokans in Bangladesh track credit on paper baki khatas. Rush-hour typing fails, "
+                "one-sided records trigger customer disputes, fake bKash/Nagad SMS scams hurt micro-merchants, and informal books block CMSME financing.\n\n"
+                "Role & Architecture:\n"
+                "Team Leader for Team Avengers (BCC-34, 4-member team) at GDG DevFest Sonargaon 2026 Hackathon (46 teams, BAIUST). "
+                "Architected on Next.js 16 (App Router, TypeScript), React 19, Tailwind CSS v4, Google Gemini 2.5 Flash, "
+                "Supabase PostgreSQL (BIGINT integer paisa + atomic SECURITY DEFINER RPCs), and Vercel HTTPS.\n\n"
+                "Implementation Details:\n"
+                "Shipped MRP packet photo scan and 16 kHz Bangla voice billing, live two-party QR customer confirmation sealing a "
+                "server-authenticated HMAC-SHA256 hash chain with tamper verification, Web Crypto AES-256-GCM encrypted vault backup, "
+                "a deterministic 0–100 Trust Score & due-recovery engine, simulated bKash/Nagad proof screening, and anonymized A4 CMSME bank PDFs (22 Vitest tests passing)."
+            ),
+            "tech_stack_csv": "Next.js 16, TypeScript, Gemini 2.5 Flash, Supabase PostgreSQL, HMAC-SHA256, AES-256-GCM, Tailwind v4, Vitest",
+            "repo_url": "https://github.com/Sakib20050413/bakiboi",
+            "live_url": "https://bakiboi.vercel.app/",
+            "cover_image_url": "/static/img/projects/bakiboi.webp",
+            "order": 1,
+            "featured": True,
+            "status": "Completed",
+            "upvotes": 56,
+        },
+        {
             "title": "Aloron Shop — Full-Stack E-Commerce Platform",
             "slug": "aloron-shop",
             "category": "WEB",
@@ -192,7 +219,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/aloron-shop",
             "live_url": "https://aloron-shop.vercel.app/",
             "cover_image_url": "/static/img/projects/aloron-shop.webp",
-            "order": 1,
+            "order": 2,
             "featured": True,
             "status": "Completed",
             "upvotes": 48,
@@ -217,7 +244,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/codequest-bd",
             "live_url": "https://codequest-bd.vercel.app/",
             "cover_image_url": "/static/img/projects/codequest-bd.webp",
-            "order": 2,
+            "order": 3,
             "featured": True,
             "status": "Completed",
             "upvotes": 39,
@@ -242,7 +269,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/baiust-campus-lost-and-found",
             "live_url": "https://baiust-campus-lost-and-found.vercel.app/",
             "cover_image_url": "/static/img/projects/campus-lost-found.webp",
-            "order": 3,
+            "order": 4,
             "featured": True,
             "status": "Completed",
             "upvotes": 44,
@@ -267,7 +294,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413",
             "live_url": "https://www.youtube.com/@VaultAndSignal",
             "cover_image_url": "/static/img/projects/ai-video-pipeline.webp",
-            "order": 4,
+            "order": 5,
             "featured": True,
             "status": "Completed",
             "upvotes": 34,
@@ -293,7 +320,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/IoT-Rural-Lightning-Early-Warning-System",
             "live_url": "",
             "cover_image_url": "/static/img/projects/stormnet-nano-3d.webp",
-            "order": 5,
+            "order": 6,
             "featured": True,
             "status": "Research",
             "upvotes": 41,
@@ -319,7 +346,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap",
             "live_url": "https://mlpipeline-henna.vercel.app/",
             "cover_image_url": "/static/img/projects/wingbeat-tinynet-3d.webp",
-            "order": 6,
+            "order": 7,
             "featured": True,
             "status": "Research",
             "upvotes": 52,
@@ -340,7 +367,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/smartspend_core",
             "live_url": "https://smartspendcore.vercel.app/",
             "cover_image_url": "/static/img/projects/smartspend.webp",
-            "order": 7,
+            "order": 8,
             "featured": False,
             "status": "Completed",
             "upvotes": 23,
@@ -362,7 +389,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/ICT_Fest_Hackathon_Preliminary",
             "live_url": "",
             "cover_image_url": "",
-            "order": 8,
+            "order": 9,
             "featured": False,
             "status": "Completed",
             "upvotes": 21,
@@ -383,7 +410,7 @@ def run_canonical_seed():
             "repo_url": "https://github.com/Sakib20050413/Library-Management-System",
             "live_url": "",
             "cover_image_url": "",
-            "order": 9,
+            "order": 10,
             "featured": False,
             "status": "Completed",
             "upvotes": 18,
@@ -395,6 +422,17 @@ def run_canonical_seed():
     Experience.objects.all().delete()
     experiences_data = [
         (
+            "Team Leader — Team Avengers (BCC-34), GDG DevFest 2026 Hackathon",
+            "GDG Sonargaon × BAIUST Computer Club",
+            "Dec 2026",
+            (
+                "Led a 4-member CSE team competing among 46 teams to architect, build, and deploy BakiBoi (DokanLens AI) — "
+                "a Next.js 16 + Gemini 2.5 Flash + Supabase FinTech ledger with two-party QR HMAC-SHA256 verification and AES-256-GCM vault backup."
+            ),
+            "Team Lead · 46 Teams",
+            1,
+        ),
+        (
             "Team Leader (Team 03) — Django Internship Program",
             "BAIUST Computer Club (10th Panel)",
             "May 2026 – Present",
@@ -403,7 +441,7 @@ def run_canonical_seed():
                 "covering PostgreSQL schema design, Git branch workflows, and cloud deployments."
             ),
             "Full-Stack Lead",
-            1,
+            2,
         ),
         (
             "Team Leader — Team BlackBerry (IoT & TinyML Research)",
@@ -414,7 +452,7 @@ def run_canonical_seed():
                 "WingBeat-TinyNet 512-pt FFT mosquito trap) on ESP32-S3 microcontrollers with KiCad schematics."
             ),
             "Hardware & Edge AI",
-            2,
+            3,
         ),
         (
             "Volunteer — CSE Spring Fest 2026",
@@ -424,7 +462,7 @@ def run_canonical_seed():
                 "Supported event operations, technical logistics, and coordination during BAIUST CSE Spring Fest 2026."
             ),
             "Event Volunteer",
-            3,
+            4,
         ),
         (
             "Internshala Student Partner (ISP)",
@@ -434,7 +472,7 @@ def run_canonical_seed():
                 "Campus student outreach representative sharing technical workshops and internship listings with CSE peers."
             ),
             "Campus Leadership",
-            4,
+            5,
         ),
         (
             "B.Sc. in Computer Science & Engineering (CSE)",
@@ -445,7 +483,7 @@ def run_canonical_seed():
                 "Data Communication, Microprocessors & Embedded Systems, DBMS, Algorithms, OS, and OOP."
             ),
             "Level 3 · Term 2",
-            5,
+            6,
         ),
     ]
 

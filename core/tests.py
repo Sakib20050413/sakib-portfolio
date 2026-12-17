@@ -15,6 +15,7 @@ class PortfolioCoreTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Md Najmus Sakib Rahatul")
+        self.assertContains(response, "BakiBoi")
         self.assertContains(response, "BAIUST Campus Lost")
         self.assertContains(response, "Bio-Acoustic Mosquito Vector Trap")
 
@@ -34,6 +35,7 @@ class PortfolioCoreTests(TestCase):
         response = self.client.get(reverse("printable_cv"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Md Najmus Sakib Rahatul")
+        self.assertContains(response, "BakiBoi")
         self.assertContains(response, "87.08%")
         self.assertContains(response, "mlpipeline-henna.vercel.app")
         self.assertContains(response, "CoWork API")

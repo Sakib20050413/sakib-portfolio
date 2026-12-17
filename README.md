@@ -95,15 +95,16 @@ I built it to serve two goals:
 
 | # | Project | Category | Status | Core Stack | Links |
 | :-: | :--- | :--- | :---: | :--- | :--- |
-| **01** | **Aloron Shop** — Full-Stack E-Commerce Platform | Web | Completed | Next.js 16, TypeScript, Prisma, Supabase PostgreSQL, NextAuth v5, Tailwind CSS | [Live](https://aloron-shop.vercel.app/) · [Code](https://github.com/Sakib20050413/aloron-shop) |
-| **02** | **CodeQuest BD** — Interactive Coding & 2D/3D Game LMS | Web | Completed | Django 5, Python, Three.js, HTML5 Canvas, Tailwind CSS, Piston API | [Live](https://codequest-bd.vercel.app/) · [Code](https://github.com/Sakib20050413/codequest-bd) |
-| **03** | **BAIUST Campus Lost & Found** | Web | Completed | Python, Django 5, PostgreSQL, Supabase, WhiteNoise | [Live](https://baiust-campus-lost-and-found.vercel.app/) · [Code](https://github.com/Sakib20050413/baiust-campus-lost-and-found) |
-| **04** | **Automated AI Video & 3D Motion Pipeline** | 3D & Video | Completed | Python, Blender 5.3 `bpy`, Skia 2D, FFmpeg `h264_nvenc`, `faster-whisper`, Node.js | [Channel](https://www.youtube.com/@VaultAndSignal) · [GitHub](https://github.com/Sakib20050413) |
-| **05** | **StormNet-Nano** — IoT Rural Lightning Early Warning Box | Embedded | Research | ESP32-S3 N16R8, AS3935 RF, BMP280, BH1750, SIM800L GSM, MAX98357A, `esp-dl`, KiCad | [Code](https://github.com/Sakib20050413/IoT-Rural-Lightning-Early-Warning-System) |
-| **06** | **Bio-Acoustic Mosquito Vector Trap (WingBeat-TinyNet)** | Embedded | Research | ESP32-S3, C++, INMP441 I2S DMA, 512-Pt FFT, 395nm UV, LM393 IR, TinyML | [Live](https://mlpipeline-henna.vercel.app/) · [Code](https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap) |
-| **07** | **SmartSpend** — Personal Expense & Budget Analytics | Web | Completed | Python, Django, Chart.js, SQLite, Bootstrap 5 | [Live](https://smartspendcore.vercel.app/) · [Code](https://github.com/Sakib20050413/smartspend_core) |
-| **08** | **CoWork API** — Multi-Tenant Booking Engine | Backend | Completed | Python 3.11, FastAPI, SQLAlchemy, PostgreSQL, Docker, JWT, Pytest | [Code](https://github.com/Sakib20050413/ICT_Fest_Hackathon_Preliminary) |
-| **09** | **Library Management System** | Web | Completed | Python, Django, Relational DB, HTML5, CSS3, JavaScript | [Code](https://github.com/Sakib20050413/Library-Management-System) |
+| **01** | **BakiBoi (বাকিবই)** — AI & HMAC-SHA256 SME Ledger *(GDG DevFest 2026 Team Lead)* | Web | Completed | Next.js 16, TypeScript, Gemini 2.5 Flash, Supabase PostgreSQL, HMAC-SHA256, AES-256-GCM, Tailwind v4 | [Live](https://bakiboi.vercel.app/) · [Code](https://github.com/Sakib20050413/bakiboi) |
+| **02** | **Aloron Shop** — Full-Stack E-Commerce Platform | Web | Completed | Next.js 16, TypeScript, Prisma, Supabase PostgreSQL, NextAuth v5, Tailwind CSS | [Live](https://aloron-shop.vercel.app/) · [Code](https://github.com/Sakib20050413/aloron-shop) |
+| **03** | **CodeQuest BD** — Interactive Coding & 2D/3D Game LMS | Web | Completed | Django 5, Python, Three.js, HTML5 Canvas, Tailwind CSS, Piston API | [Live](https://codequest-bd.vercel.app/) · [Code](https://github.com/Sakib20050413/codequest-bd) |
+| **04** | **BAIUST Campus Lost & Found** | Web | Completed | Python, Django 5, PostgreSQL, Supabase, WhiteNoise | [Live](https://baiust-campus-lost-and-found.vercel.app/) · [Code](https://github.com/Sakib20050413/baiust-campus-lost-and-found) |
+| **05** | **Automated AI Video & 3D Motion Pipeline** | 3D & Video | Completed | Python, Blender 5.3 `bpy`, Skia 2D, FFmpeg `h264_nvenc`, `faster-whisper`, Node.js | [Channel](https://www.youtube.com/@VaultAndSignal) · [GitHub](https://github.com/Sakib20050413) |
+| **06** | **StormNet-Nano** — IoT Rural Lightning Early Warning Box | Embedded | Research | ESP32-S3 N16R8, AS3935 RF, BMP280, BH1750, SIM800L GSM, MAX98357A, `esp-dl`, KiCad | [Code](https://github.com/Sakib20050413/IoT-Rural-Lightning-Early-Warning-System) |
+| **07** | **Bio-Acoustic Mosquito Vector Trap (WingBeat-TinyNet)** | Embedded | Research | ESP32-S3, C++, INMP441 I2S DMA, 512-Pt FFT, 395nm UV, LM393 IR, TinyML | [Live](https://mlpipeline-henna.vercel.app/) · [Code](https://github.com/Sakib20050413/Bio-Acoustic-Mosquito-AI-Trap) |
+| **08** | **SmartSpend** — Personal Expense & Budget Analytics | Web | Completed | Python, Django, Chart.js, SQLite, Bootstrap 5 | [Live](https://smartspendcore.vercel.app/) · [Code](https://github.com/Sakib20050413/smartspend_core) |
+| **09** | **CoWork API** — Multi-Tenant Booking Engine | Backend | Completed | Python 3.11, FastAPI, SQLAlchemy, PostgreSQL, Docker, JWT, Pytest | [Code](https://github.com/Sakib20050413/ICT_Fest_Hackathon_Preliminary) |
+| **10** | **Library Management System** | Web | Completed | Python, Django, Relational DB, HTML5, CSS3, JavaScript | [Code](https://github.com/Sakib20050413/Library-Management-System) |
 
 ---
 

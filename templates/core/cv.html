@@ -274,13 +274,18 @@
 
     <section>
       <h2>Selected Projects</h2>
-      {% for p in projects|slice:":8" %}
+      {% for p in projects|slice:":9" %}
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">{{ p.title }}</span>
           <span class="entry-date">{{ p.status }}</span>
         </div>
-        {% if p.slug == 'aloron-shop' %}
+        {% if p.slug == 'bakiboi-dokanlens-ai' %}
+        <ul class="entry-bullets">
+          <li>Led Team Avengers (BCC-34) at GDG DevFest Sonargaon 2026 Hackathon to ship a Next.js 16 + Gemini 2.5 Flash SME credit ledger with MRP photo scan and 16 kHz Bangla voice billing.</li>
+          <li>Implemented two-party QR confirmation sealing a server HMAC-SHA256 hash chain in Supabase (BIGINT paisa, atomic RPCs), Web Crypto AES-256-GCM backup, 0–100 Trust Score, and CMSME bank PDFs.</li>
+        </ul>
+        {% elif p.slug == 'aloron-shop' %}
         <ul class="entry-bullets">
           <li>Built a Bengali-first e-commerce storefront with Next.js 16 App Router, dynamic variant pricing, debounced search, and persistent cart state.</li>
           <li>Implemented NextAuth v5 JWT/Google auth, bKash/COD checkout validation, WhatsApp order handoff, and automated Node/TSX tests deployed on Vercel.</li>
